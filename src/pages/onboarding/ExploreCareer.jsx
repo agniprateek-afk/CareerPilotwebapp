@@ -1,5 +1,7 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
+  ArrowDown,
   ArrowLeft,
   ArrowRight,
   Briefcase,
@@ -8,12 +10,14 @@ import {
   Compass,
   FolderGit2,
   Layers,
+  Loader2,
   Map,
   Wrench,
+  X,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { getPredefinedCareerById, rankCareersForStudent } from '../../data/careerCatalog';
-import { getPredefinedRoadmapByCareerId } from '../../data/predefinedRoadmaps';
+import { getRoadmapDataByCareerId } from '../../data/roadmaps/index.js';
 import Button from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import Badge from '../../components/ui/Badge';
@@ -24,11 +28,36 @@ const ExploreCareer = () => {
   const { user, selectCareer } = useAuth();
 
   const career = getPredefinedCareerById(careerId);
-  const roadmap = getPredefinedRoadmapByCareerId(careerId);
+  const roadmap = getRoadmapDataByCareerId(careerId);
 
   const personalized = rankCareersForStudent(user?.onboardingData).find(
     (item) => item.id === careerId
   );
+
+  const [showFlowchartPreview, setShowFlowchartPreview] = useState(false);
+  const [visibleNodeCount, setVisibleNodeCount] = useState(0);
+  const timersRef = useRef([]);
+
+  const flowchartNodes = useMemo(() => {
+    if (Array.isArray(roadmap?.flowchart) && roadmap.flowchart.length > 0) {
+      return roadmap.flowchart;
+    }
+    return (roadmap?.phases || []).map((phase, idx) => ({
+      id: `preview-node-${idx + 1}`,
+      title: phase.title.replace(/^Phase \d+:\s*/i, ''),
+      phaseId: phase.id,
+      subtitle: phase.description,
+    }));
+  }, [roadmap]);
+
+  const clearTimers = () => {
+    timersRef.current.forEach((id) => clearTimeout(id));
+    timersRef.current = [];
+  };
+
+  useEffect(() => {
+    return () => clearTimers();
+  }, []);
 
   if (!career) {
     return (
@@ -49,19 +78,44 @@ const ExploreCareer = () => {
     );
   }
 
+  const totalNodes = flowchartNodes.length;
+  const isFlowchartReady = totalNodes > 0 && visibleNodeCount >= totalNodes;
+
   const handleGenerateRoadmap = () => {
     selectCareer(career.id);
+    clearTimers();
+    setShowFlowchartPreview(true);
+    setVisibleNodeCount(1);
+
+    const scheduled = [];
+    for (let i = 2; i <= totalNodes; i += 1) {
+      scheduled.push(
+        setTimeout(() => {
+          setVisibleNodeCount(i);
+        }, (i - 1) * 210)
+      );
+    }
+    timersRef.current = scheduled;
+  };
+
+  const handleClosePreview = () => {
+    clearTimers();
+    setShowFlowchartPreview(false);
+  };
+
+  const handleContinueToRoadmap = () => {
+    clearTimers();
     navigate(`/career-roadmap/${career.id}`);
   };
 
   return (
     <section className="relative py-10 sm:py-14 px-4 sm:px-6 lg:px-8 min-h-[calc(100vh-4rem)]">
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,_rgba(124,58,237,0.16),_transparent_65%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,_var(--cp-glow-primary),_transparent_65%)]"
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl">
+      <div className="relative z-10 w-full">
         <Link
           to="/career-recommendations"
           className="inline-flex items-center gap-2 text-sm font-medium text-primary-400 hover:text-primary-300 transition-colors mb-6"
@@ -78,6 +132,9 @@ const ExploreCareer = () => {
                 <Badge variant="primary" size="sm">{career.category}</Badge>
                 {personalized?.isDirectInterestMatch && (
                   <Badge variant="success" size="sm">Matches Your Interests</Badge>
+                )}
+                {user?.selectedCareerId === career.id && (
+                  <Badge variant="info" size="sm">Selected Target Career</Badge>
                 )}
                 {roadmap && (
                   <Badge variant="outline" size="sm">
@@ -155,6 +212,20 @@ const ExploreCareer = () => {
                   </div>
                 ))}
               </div>
+              {personalized?.matchedSkills?.length > 0 && (
+                <div className="mt-4 pt-4 border-t border-dark-700/80">
+                  <p className="text-xs font-medium text-emerald-400 mb-2">
+                    Your existing skills that align with this path:
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {personalized.matchedSkills.map((skill) => (
+                      <Badge key={skill} variant="success" size="sm">
+                        {skill}
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+              )}
             </Card>
 
             {/* Beginner-friendly project examples */}
@@ -246,6 +317,88 @@ const ExploreCareer = () => {
           </div>
         </div>
       </div>
+
+      {/* Animated Flowchart Generation Modal */}
+      {showFlowchartPreview && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-fade-in"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="roadmap-flowchart-modal-title"
+        >
+          <Card variant="elevated" className="gradient-border w-full max-w-md max-h-[90vh] flex flex-col p-0 overflow-hidden bg-dark-950 animate-scale-in">
+            {/* Modal Header */}
+            <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-dark-700 bg-dark-900/90">
+              <div className="flex items-center gap-2.5 min-w-0">
+                {isFlowchartReady ? (
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
+                ) : (
+                  <Loader2 className="w-4 h-4 text-primary-400 animate-spin shrink-0" aria-hidden="true" />
+                )}
+                <div className="min-w-0">
+                  <h2 id="roadmap-flowchart-modal-title" className="text-sm font-display font-bold text-dark-50 truncate">
+                    {career.title} Roadmap
+                  </h2>
+                  <p className="text-[11px] text-dark-400">
+                    {isFlowchartReady
+                      ? `${totalNodes} stages generated`
+                      : `Generating stage ${visibleNodeCount} of ${totalNodes}...`}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={handleClosePreview}
+                className="p-1.5 rounded-lg text-dark-400 hover:bg-dark-800 hover:text-dark-50 transition-colors cursor-pointer"
+                aria-label="Close roadmap preview"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Pure Centered Vertical Flowchart Reveal */}
+            <div className="flex-1 overflow-y-auto px-6 py-6">
+              <div className="flex flex-col items-center">
+                {flowchartNodes.slice(0, visibleNodeCount).map((node, idx) => {
+                  const isLastVisible = idx === visibleNodeCount - 1;
+                  const hasNext = idx < totalNodes - 1;
+                  return (
+                    <div key={node.id} className="flex flex-col items-center w-full animate-slide-up">
+                      <div className="cp-flowchart-node w-full max-w-xs rounded-xl px-5 py-3 text-center border border-primary-500/35 bg-dark-900 text-dark-50 shadow-sm">
+                        <span className="text-sm font-semibold tracking-tight leading-snug">
+                          {node.title}
+                        </span>
+                      </div>
+
+                      {hasNext && !isLastVisible && (
+                        <div className="my-1.5 flex flex-col items-center text-primary-400/70 animate-fade-in" aria-hidden="true">
+                          <div className="w-px h-3.5 bg-primary-500/40" />
+                          <ArrowDown className="w-3.5 h-3.5 -mt-1" />
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Bottom Continue Button (visible once all flowchart nodes are generated) */}
+            {isFlowchartReady && (
+              <div className="px-5 py-4 border-t border-dark-700 bg-dark-900/90 animate-slide-up">
+                <Button
+                  type="button"
+                  fullWidth
+                  size="lg"
+                  onClick={handleContinueToRoadmap}
+                  rightIcon={<ArrowRight className="w-4 h-4" />}
+                >
+                  Continue
+                </Button>
+              </div>
+            )}
+          </Card>
+        </div>
+      )}
     </section>
   );
 };

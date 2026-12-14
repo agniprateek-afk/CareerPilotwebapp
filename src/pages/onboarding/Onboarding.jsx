@@ -483,7 +483,7 @@ const Onboarding = () => {
                                 className={`
                                   px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors cursor-pointer
                                   ${currentLevel === level
-                                    ? 'bg-primary-600 border-primary-500 text-white'
+                                    ? 'cp-btn-primary border-primary-500 font-semibold'
                                     : 'bg-dark-950/60 border-dark-700 text-dark-400 hover:text-dark-100'
                                   }
                                 `}

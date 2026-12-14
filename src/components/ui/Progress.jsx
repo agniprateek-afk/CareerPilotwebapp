@@ -13,10 +13,10 @@ const Progress = forwardRef(({
   const percentage = Math.min(Math.max((value / max) * 100, 0), 100);
 
   const colors = {
-    primary: 'bg-gradient-to-r from-primary-500 to-primary-600',
-    success: 'bg-gradient-to-r from-emerald-500 to-teal-500',
-    warning: 'bg-gradient-to-r from-amber-500 to-orange-500',
-    danger: 'bg-gradient-to-r from-red-500 to-rose-500',
+    primary: 'bg-primary-500',
+    success: 'bg-emerald-500',
+    warning: 'bg-amber-500',
+    danger: 'bg-red-500',
   };
 
   const sizes = {
@@ -78,7 +78,7 @@ const CircularProgress = forwardRef(({
     <div ref={ref} className={`relative inline-flex items-center justify-center ${className}`} style={{ width: size, height: size }} {...props}>
       <svg className="transform -rotate-90" width={size} height={size}>
         <circle
-          className="text-dark-700"
+          className="text-dark-800"
           strokeWidth={strokeWidth}
           stroke="currentColor"
           fill="transparent"
@@ -87,7 +87,7 @@ const CircularProgress = forwardRef(({
           cy={size / 2}
         />
         <circle
-          className={`transition-all duration-500 ease-out ${colors[color]}`}
+          className={`transition-[stroke-dashoffset] duration-700 ease-out ${colors[color]}`}
           strokeWidth={strokeWidth}
           strokeDasharray={circumference}
           strokeDashoffset={offset}

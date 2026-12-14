@@ -9,13 +9,15 @@ import {
   Star,
   ClipboardCheck,
   Award,
-  CheckCircle2,
 } from 'lucide-react';
 import { features, howItWorksSteps, stats } from '../data/features';
+import { useAuth } from '../context/AuthContext';
 import Button from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import Badge from '../components/ui/Badge';
 import { getIcon } from '../components/ui/IconMap';
+import PhoneWebsitePreview from '../components/landing/PhoneWebsitePreview';
+import PilotMascot from '../components/landing/PilotMascot';
 
 const heroPillars = [
   {
@@ -92,119 +94,14 @@ const CareerPathCard = ({ path }) => {
   );
 };
 
-const HeroDashboardPreview = () => (
-  <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
-    <div className="cp-preview-tilt rounded-2xl border border-white/20 bg-white text-slate-900 shadow-2xl shadow-primary-950/60 overflow-hidden">
-      <div className="grid grid-cols-12 min-h-[340px]">
-        {/* Mini dark sidebar inside tilted preview (matches Image 1) */}
-        <div className="col-span-4 bg-[#0d0c1a] text-slate-200 p-4 flex flex-col justify-between">
-          <div>
-            <div className="flex items-center gap-2 mb-5">
-              <div className="h-6 w-6 rounded-md bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center">
-                <Sparkles className="w-3.5 h-3.5 text-white" />
-              </div>
-              <span className="font-display font-bold text-xs text-white">CareerPilot</span>
-            </div>
-            <div className="space-y-1.5 text-[11px]">
-              <div className="px-2.5 py-1.5 rounded-lg bg-violet-600/25 text-violet-300 font-medium">
-                Dashboard
-              </div>
-              <div className="px-2.5 py-1.5 rounded-lg text-slate-400">Assessment</div>
-              <div className="px-2.5 py-1.5 rounded-lg text-slate-400">Roadmaps</div>
-              <div className="px-2.5 py-1.5 rounded-lg text-slate-400">Skill Gaps</div>
-              <div className="px-2.5 py-1.5 rounded-lg text-slate-400">Mentors</div>
-            </div>
-          </div>
-
-          <div className="rounded-xl bg-gradient-to-br from-violet-600 to-indigo-700 p-3 text-white mt-4">
-            <p className="text-[10px] font-semibold opacity-90">Weekly Target</p>
-            <p className="text-xs font-bold mt-0.5">3 / 4 Milestones</p>
-            <div className="mt-2 h-1.5 rounded-full bg-white/20 overflow-hidden">
-              <div className="h-full w-3/4 rounded-full bg-white" />
-            </div>
-          </div>
-        </div>
-
-        {/* Crisp white dashboard body inside tilted preview */}
-        <div className="col-span-8 p-4 bg-slate-50 flex flex-col gap-3">
-          <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
-            <div>
-              <p className="text-xs font-bold text-slate-900">Welcome, Alex 👋</p>
-              <p className="text-[10px] text-slate-500">Career Readiness Overview</p>
-            </div>
-            <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-semibold">
-              94% Match
-            </span>
-          </div>
-
-          <div className="grid grid-cols-2 gap-2.5">
-            <div className="rounded-xl bg-white border border-slate-200 p-3 shadow-xs">
-              <p className="text-[10px] font-semibold text-slate-500">AI Readiness Score</p>
-              <div className="mt-2 flex items-center gap-3">
-                <div className="relative h-12 w-12 flex items-center justify-center rounded-full border-4 border-violet-600 border-t-slate-200">
-                  <span className="text-xs font-bold font-mono text-slate-900">78%</span>
-                </div>
-                <div className="space-y-1 text-[10px] text-slate-600">
-                  <div className="flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3 text-emerald-500" />
-                    <span>Python &amp; ML</span>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3 text-violet-500" />
-                    <span>System Design</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="rounded-xl bg-white border border-slate-200 p-3 shadow-xs">
-              <p className="text-[10px] font-semibold text-slate-500">Industry Benchmark</p>
-              <svg viewBox="0 0 140 56" className="w-full h-12 mt-2" aria-hidden="true">
-                <defs>
-                  <linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#7c3aed" stopOpacity="0.35" />
-                    <stop offset="100%" stopColor="#7c3aed" stopOpacity="0.02" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M 5 50 C 35 50, 45 10, 70 10 C 95 10, 105 50, 135 50 Z"
-                  fill="url(#curveFill)"
-                />
-                <path
-                  d="M 5 50 C 35 50, 45 10, 70 10 C 95 10, 105 50, 135 50"
-                  fill="none"
-                  stroke="#7c3aed"
-                  strokeWidth="2.5"
-                />
-                <circle cx="88" cy="24" r="3.5" fill="#2563eb" />
-              </svg>
-              <p className="text-[10px] text-slate-500 text-right">Top 15% cohort</p>
-            </div>
-          </div>
-
-          <div className="rounded-xl bg-white border border-slate-200 p-3 shadow-xs flex-1">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-[10px] font-semibold text-slate-700">Growth Recommendations</span>
-              <span className="text-[10px] font-medium text-blue-600">3 active</span>
-            </div>
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-blue-50 border border-blue-100">
-                <span className="text-[11px] font-medium text-slate-800">ML Engineer Path</span>
-                <span className="text-[10px] font-mono font-semibold text-blue-700">94%</span>
-              </div>
-              <div className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200">
-                <span className="text-[11px] font-medium text-slate-700">Full Stack Engineer</span>
-                <span className="text-[10px] font-mono font-semibold text-emerald-600">89%</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-);
-
 const Landing = () => {
+  const { user } = useAuth();
+  const primaryEntryPath = user
+    ? user.onboardingComplete === false
+      ? '/onboarding'
+      : '/dashboard'
+    : '/signup';
+
   const careerPaths = [
     { title: 'Machine Learning Engineer', category: 'AI / ML', icon: 'Sparkles', gradient: 'from-violet-500 to-purple-600' },
     { title: 'Full Stack Engineer', category: 'Software', icon: 'Zap', gradient: 'from-blue-500 to-cyan-500' },
@@ -220,10 +117,16 @@ const Landing = () => {
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[760px] cp-hero-aura" aria-hidden="true" />
 
       {/* Hero Section */}
-      <section className="relative pt-24 pb-14 lg:pt-32 lg:pb-20 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-            <div className="lg:col-span-6 text-left animate-slide-up">
+      <section className="relative pt-24 pb-14 lg:pt-32 lg:pb-20 px-4 sm:px-6 lg:px-10 xl:px-14">
+        <div className="w-full">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+            {/* Left Side: Phone Preview Card Showing Insides of CareerPilot */}
+            <div className="lg:col-span-4 order-2 lg:order-1">
+              <PhoneWebsitePreview />
+            </div>
+
+            {/* Center: Hero Headline & CTAs */}
+            <div className="lg:col-span-5 order-1 lg:order-2 text-left animate-slide-up">
               <Link
                 to="/assessment"
                 className="inline-flex items-center gap-2 rounded-full border border-dark-700 bg-dark-900/80 px-4 py-1.5 text-xs font-medium text-dark-300 hover:border-primary-500/50 hover:text-dark-50 transition-colors mb-6"
@@ -233,7 +136,7 @@ const Landing = () => {
                 <ArrowRight className="w-3.5 h-3.5 text-primary-400" />
               </Link>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-display font-extrabold tracking-tight leading-[1.08] hero-headline-gradient text-balance">
+              <h1 className="text-4xl sm:text-5xl xl:text-[3.4rem] font-display font-extrabold tracking-tight leading-[1.08] hero-headline-gradient text-balance">
                 The smarter way to grow your career with AI
               </h1>
 
@@ -242,9 +145,9 @@ const Landing = () => {
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-5">
-                <Link to="/signup">
+                <Link to={primaryEntryPath}>
                   <Button size="lg" rightIcon={<ArrowRight className="w-4 h-4" />}>
-                    Get Your Free Career Score
+                    {user ? 'Go to Overview' : 'Get Your Free Career Score'}
                   </Button>
                 </Link>
                 <Link
@@ -275,8 +178,9 @@ const Landing = () => {
               </div>
             </div>
 
-            <div className="lg:col-span-6 animate-fade-in" style={{ animationDelay: '150ms' }}>
-              <HeroDashboardPreview />
+            {/* Right Side: Pilot Man Doll Tipping His Cap */}
+            <div className="lg:col-span-3 order-3 flex justify-center animate-fade-in" style={{ animationDelay: '150ms' }}>
+              <PilotMascot />
             </div>
           </div>
 
@@ -309,8 +213,8 @@ const Landing = () => {
       </section>
 
       {/* Stats */}
-      <section className="relative py-14 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
+      <section className="relative py-14 px-4 sm:px-6 lg:px-10 xl:px-14">
+        <div className="w-full">
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
             {stats.map((stat) => (
               <StatCard key={stat.label} stat={stat} />
@@ -320,8 +224,8 @@ const Landing = () => {
       </section>
 
       {/* Features */}
-      <section id="features" className="relative py-16 lg:py-24 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
+      <section id="features" className="relative py-16 lg:py-24 px-4 sm:px-6 lg:px-10 xl:px-14">
+        <div className="w-full">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <Badge variant="primary" className="mb-4">Key Features</Badge>
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-dark-50">
@@ -341,8 +245,8 @@ const Landing = () => {
       </section>
 
       {/* Process */}
-      <section id="how-it-works" className="relative py-16 lg:py-24 px-4 sm:px-6 lg:px-8 bg-dark-900/40 border-y border-dark-700/60">
-        <div className="mx-auto max-w-7xl">
+      <section id="how-it-works" className="relative py-16 lg:py-24 px-4 sm:px-6 lg:px-10 xl:px-14 bg-dark-900/40 border-y border-dark-700/60">
+        <div className="w-full">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <Badge variant="outline" className="mb-4">Process</Badge>
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-dark-50">
@@ -361,8 +265,8 @@ const Landing = () => {
       </section>
 
       {/* Career Paths */}
-      <section className="relative py-16 lg:py-24 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
+      <section className="relative py-16 lg:py-24 px-4 sm:px-6 lg:px-10 xl:px-14">
+        <div className="w-full">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <Badge variant="outline" className="mb-4">Career Paths</Badge>
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-dark-50">
@@ -388,8 +292,8 @@ const Landing = () => {
       </section>
 
       {/* Final CTA */}
-      <section className="relative py-16 lg:py-24 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-4xl">
+      <section className="relative py-16 lg:py-24 px-4 sm:px-6 lg:px-10 xl:px-14">
+        <div className="w-full">
           <Card className="gradient-border p-8 sm:p-12 text-center">
             <Badge variant="primary" className="mb-5" dot>
               Ready to start your journey?
@@ -401,9 +305,9 @@ const Landing = () => {
               Your dream career is closer than you think. Take the free assessment today.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link to="/signup">
+              <Link to={primaryEntryPath}>
                 <Button size="lg" rightIcon={<ArrowRight className="w-4 h-4" />}>
-                  Get Started Free
+                  {user ? 'Go to Overview' : 'Get Started Free'}
                 </Button>
               </Link>
               <Link to="/dashboard">

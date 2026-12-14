@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight,
   Compass,
@@ -16,6 +16,8 @@ import Badge from '../../components/ui/Badge';
 
 const CareerRecommendations = () => {
   const { user } = useAuth();
+  const [searchParams] = useSearchParams();
+  const searchQuery = (searchParams.get('q') || '').trim().toLowerCase();
   const [filterMode, setFilterMode] = useState('all');
 
   const rankedCareers = useMemo(
@@ -24,24 +26,41 @@ const CareerRecommendations = () => {
   );
 
   const selectedInterests = user?.onboardingData?.interests?.selectedInterests || [];
+  const otherInterest = user?.onboardingData?.interests?.otherInterest?.trim() || '';
   const studentName = user?.onboardingData?.academic?.fullName || user?.name || 'Student';
   const hasInterestMatches = rankedCareers.some((career) => career.isDirectInterestMatch);
+  const onboardingDone = Boolean(user?.onboardingComplete);
 
   const displayedCareers = useMemo(() => {
+    let list = rankedCareers;
     if (filterMode === 'matched' && hasInterestMatches) {
-      return rankedCareers.filter((career) => career.isDirectInterestMatch);
+      list = list.filter((career) => career.isDirectInterestMatch);
     }
-    return rankedCareers;
-  }, [filterMode, hasInterestMatches, rankedCareers]);
+    if (searchQuery) {
+      list = list.filter((career) =>
+        [
+          career.title,
+          career.category,
+          career.shortDescription,
+          ...(career.requiredSkills || []),
+          ...(career.technologies || []),
+        ]
+          .join(' ')
+          .toLowerCase()
+          .includes(searchQuery)
+      );
+    }
+    return list;
+  }, [filterMode, hasInterestMatches, rankedCareers, searchQuery]);
 
   return (
     <section className="relative py-10 sm:py-14 px-4 sm:px-6 lg:px-8 min-h-[calc(100vh-4rem)]">
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,_rgba(124,58,237,0.16),_transparent_65%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,_var(--cp-glow-primary),_transparent_65%)]"
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl">
+      <div className="relative z-10 w-full">
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-6 animate-fade-in">
           <div>
@@ -57,9 +76,9 @@ const CareerRecommendations = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <Link to="/onboarding?edit=1">
+            <Link to={onboardingDone ? '/onboarding?edit=1' : '/onboarding'}>
               <Button variant="secondary" size="sm" leftIcon={<Edit3 className="w-4 h-4" />}>
-                Edit Profile
+                {onboardingDone ? 'Edit Profile' : 'Complete Onboarding'}
               </Button>
             </Link>
             <Link to="/dashboard">
@@ -80,7 +99,7 @@ const CareerRecommendations = () => {
             {selectedInterests.length > 0 ? (
               selectedInterests.map((interest) => (
                 <Badge key={interest} variant="primary" size="sm">
-                  {interest}
+                  {interest === 'Other' && otherInterest ? `Other: ${otherInterest}` : interest}
                 </Badge>
               ))
             ) : (
@@ -95,7 +114,7 @@ const CareerRecommendations = () => {
                 onClick={() => setFilterMode('all')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
                   filterMode === 'all'
-                    ? 'bg-primary-600 text-white border-primary-500'
+                    ? 'cp-btn-primary border-primary-500 font-semibold'
                     : 'bg-dark-950/60 text-dark-300 border-dark-700 hover:text-dark-50'
                 }`}
               >
@@ -106,7 +125,7 @@ const CareerRecommendations = () => {
                 onClick={() => setFilterMode('matched')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
                   filterMode === 'matched'
-                    ? 'bg-primary-600 text-white border-primary-500'
+                    ? 'cp-btn-primary border-primary-500 font-semibold'
                     : 'bg-dark-950/60 text-dark-300 border-dark-700 hover:text-dark-50'
                 }`}
               >
@@ -136,11 +155,18 @@ const CareerRecommendations = () => {
                     {career.title}
                   </h2>
                 </div>
-                {career.isDirectInterestMatch && (
-                  <Badge variant="success" size="sm" className="shrink-0">
-                    Interest Match
-                  </Badge>
-                )}
+                <div className="flex flex-col items-end gap-1 shrink-0">
+                  {career.isDirectInterestMatch && (
+                    <Badge variant="success" size="sm">
+                      Interest Match
+                    </Badge>
+                  )}
+                  {user?.selectedCareerId === career.id && (
+                    <Badge variant="primary" size="sm">
+                      Target Career
+                    </Badge>
+                  )}
+                </div>
               </div>
 
               {/* Short Description */}

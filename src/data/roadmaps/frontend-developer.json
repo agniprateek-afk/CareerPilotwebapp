@@ -1,0 +1,372 @@
+{
+  "careerId": "frontend-developer",
+  "title": "Frontend Developer Roadmap",
+  "summary": "Specialize in modern HTML/CSS, TypeScript, React architecture, state management, accessibility, and web performance.",
+  "estimatedDuration": "16–22 weeks",
+  "flowchart": [
+    {
+      "id": "fe-node-1",
+      "title": "Internet, HTML5 & Accessibility",
+      "phaseId": "fe-phase-1",
+      "subtitle": "Semantic landmarks, forms & WCAG ARIA"
+    },
+    {
+      "id": "fe-node-2",
+      "title": "Modern CSS, Flexbox & Grid",
+      "phaseId": "fe-phase-1",
+      "subtitle": "Responsive layouts, Tailwind & theming"
+    },
+    {
+      "id": "fe-node-3",
+      "title": "JavaScript & Browser DOM",
+      "phaseId": "fe-phase-2",
+      "subtitle": "Event loop, fetch, AbortController & storage"
+    },
+    {
+      "id": "fe-node-4",
+      "title": "TypeScript Fundamentals",
+      "phaseId": "fe-phase-2",
+      "subtitle": "Strict types, generics & API contracts"
+    },
+    {
+      "id": "fe-node-5",
+      "title": "React & State Management",
+      "phaseId": "fe-phase-3",
+      "subtitle": "Hooks, Context, Router & TanStack Query"
+    },
+    {
+      "id": "fe-node-6",
+      "title": "Next.js & Design Systems",
+      "phaseId": "fe-phase-4",
+      "subtitle": "SSR/SSG, reusable primitives & SEO"
+    },
+    {
+      "id": "fe-node-7",
+      "title": "Testing & Core Web Vitals",
+      "phaseId": "fe-phase-5",
+      "subtitle": "Vitest, Playwright & Lighthouse optimization"
+    },
+    {
+      "id": "fe-node-8",
+      "title": "Frontend Portfolio & Interview Prep",
+      "phaseId": "fe-phase-5",
+      "subtitle": "Audited apps & UI engineering showcase"
+    }
+  ],
+  "phases": [
+    {
+      "id": "fe-phase-1",
+      "order": 1,
+      "title": "Phase 1: Semantic HTML, Modern CSS & Accessibility",
+      "description": "Master layout systems, responsive typography, CSS architecture, and WCAG accessibility basics.",
+      "estimatedDuration": "3–4 weeks",
+      "topics": [
+        {
+          "id": "fe-p1-t1",
+          "title": "Semantic HTML5 landmarks & forms"
+        },
+        {
+          "id": "fe-p1-t2",
+          "title": "CSS Flexbox, Grid, and Custom Properties"
+        },
+        {
+          "id": "fe-p1-t3",
+          "title": "Responsive breakpoints & fluid spacing"
+        },
+        {
+          "id": "fe-p1-t4",
+          "title": "Keyboard navigation, focus states & ARIA"
+        }
+      ],
+      "technologies": [
+        "HTML5",
+        "CSS3",
+        "Tailwind CSS",
+        "Figma"
+      ],
+      "tasks": [
+        {
+          "id": "fe-p1-task-1",
+          "title": "Recreate a SaaS pricing page using CSS Grid with zero horizontal overflow on mobile",
+          "type": "assignment"
+        },
+        {
+          "id": "fe-p1-task-2",
+          "title": "Audit a form page for keyboard-only navigation and ARIA error announcements",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "fe-p1-proj-1",
+          "title": "Accessible Multi-Theme Design Showcase",
+          "level": "mini",
+          "description": "Build a responsive landing page supporting CSS variable light/dark themes and keyboard focus rings."
+        }
+      ],
+      "milestone": "Build pixel-accurate, responsive, and accessible layouts without relying on brittle CSS hacks.",
+      "resources": [
+        {
+          "title": "web.dev Learn CSS",
+          "url": "https://web.dev/learn/css"
+        },
+        {
+          "title": "WAI-ARIA Authoring Practices",
+          "url": "https://www.w3.org/WAI/ARIA/apg/"
+        }
+      ]
+    },
+    {
+      "id": "fe-phase-2",
+      "order": 2,
+      "title": "Phase 2: JavaScript Deep Dive & TypeScript",
+      "description": "Understand browser execution, async data flows, DOM events, and strict TypeScript typing.",
+      "estimatedDuration": "4 weeks",
+      "topics": [
+        {
+          "id": "fe-p2-t1",
+          "title": "Event loop, closures, and ES modules"
+        },
+        {
+          "id": "fe-p2-t2",
+          "title": "Fetch API, AbortController & async error handling"
+        },
+        {
+          "id": "fe-p2-t3",
+          "title": "TypeScript types, generics, and narrowing"
+        },
+        {
+          "id": "fe-p2-t4",
+          "title": "Browser storage & URLSearchParams state"
+        }
+      ],
+      "technologies": [
+        "JavaScript ES6+",
+        "TypeScript",
+        "Vite"
+      ],
+      "tasks": [
+        {
+          "id": "fe-p2-task-1",
+          "title": "Implement debounced search and AbortController cancellation for rapid typing",
+          "type": "assignment"
+        },
+        {
+          "id": "fe-p2-task-2",
+          "title": "Type API response schemas and generic table helpers in TypeScript",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "fe-p2-proj-1",
+          "title": "GitHub User & Repo Finder",
+          "level": "mini",
+          "description": "TypeScript search app syncing filter parameters to the URL and handling API rate-limit errors."
+        }
+      ],
+      "milestone": "Write predictable, strongly typed frontend logic and clean async data handlers.",
+      "resources": [
+        {
+          "title": "MDN JavaScript Guide",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+        },
+        {
+          "title": "TypeScript for JS Programmers",
+          "url": "https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html"
+        }
+      ]
+    },
+    {
+      "id": "fe-phase-3",
+      "order": 3,
+      "title": "Phase 3: React, Routing & State Management",
+      "description": "Build scalable component hierarchies, custom hooks, forms, and server-state caching.",
+      "estimatedDuration": "5–6 weeks",
+      "topics": [
+        {
+          "id": "fe-p3-t1",
+          "title": "Thinking in React & lifting state cleanly"
+        },
+        {
+          "id": "fe-p3-t2",
+          "title": "Custom hooks & React Context"
+        },
+        {
+          "id": "fe-p3-t3",
+          "title": "React Router nested layouts & dynamic routes"
+        },
+        {
+          "id": "fe-p3-t4",
+          "title": "TanStack Query / Zustand for app & server state"
+        }
+      ],
+      "technologies": [
+        "React",
+        "React Router",
+        "TanStack Query",
+        "Zustand"
+      ],
+      "tasks": [
+        {
+          "id": "fe-p3-task-1",
+          "title": "Build a reusable multi-step wizard with per-step validation",
+          "type": "assignment"
+        },
+        {
+          "id": "fe-p3-task-2",
+          "title": "Implement optimistic UI updates and cache invalidation on mutations",
+          "type": "assignment"
+        },
+        {
+          "id": "fe-p3-task-3",
+          "title": "Eliminate unnecessary re-renders and prop drilling using clean composition",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "fe-p3-proj-1",
+          "title": "Course & Flashcard Learning Dashboard",
+          "level": "major",
+          "description": "Interactive React + TypeScript dashboard with search, filters, spaced-repetition cards, and progress charts."
+        }
+      ],
+      "milestone": "Structure medium-to-large React apps with clean state boundaries and smooth UX.",
+      "resources": [
+        {
+          "title": "React Official Reference",
+          "url": "https://react.dev/reference/react"
+        },
+        {
+          "title": "TanStack Query Docs",
+          "url": "https://tanstack.com/query/latest/docs/framework/react/overview"
+        }
+      ]
+    },
+    {
+      "id": "fe-phase-4",
+      "order": 4,
+      "title": "Phase 4: Next.js, Design Systems & UI Engineering",
+      "description": "Build production SSR/SSG apps and reusable component primitives.",
+      "estimatedDuration": "4 weeks",
+      "topics": [
+        {
+          "id": "fe-p4-t1",
+          "title": "Next.js App Router, SSR & Static Generation"
+        },
+        {
+          "id": "fe-p4-t2",
+          "title": "Component library tokens & variant APIs"
+        },
+        {
+          "id": "fe-p4-t3",
+          "title": "Micro-interactions & CSS transitions"
+        },
+        {
+          "id": "fe-p4-t4",
+          "title": "SEO metadata & OpenGraph tags"
+        }
+      ],
+      "technologies": [
+        "Next.js",
+        "Tailwind CSS",
+        "Storybook",
+        "Lucide Icons"
+      ],
+      "tasks": [
+        {
+          "id": "fe-p4-task-1",
+          "title": "Document 8 reusable UI primitives (Button, Card, Input, Badge, Modal) with variants",
+          "type": "assignment"
+        },
+        {
+          "id": "fe-p4-task-2",
+          "title": "Create dynamic SEO metadata and responsive image optimization in Next.js",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "fe-p4-proj-1",
+          "title": "SaaS Analytics & Billing Portal UI",
+          "level": "major",
+          "description": "Next.js + Tailwind multi-view interface with design-system components and responsive tables."
+        }
+      ],
+      "milestone": "Ship polished, SSR-capable frontend apps backed by reusable UI primitives.",
+      "resources": [
+        {
+          "title": "Next.js App Router Docs",
+          "url": "https://nextjs.org/docs"
+        },
+        {
+          "title": "Tailwind CSS Documentation",
+          "url": "https://tailwindcss.com/docs"
+        }
+      ]
+    },
+    {
+      "id": "fe-phase-5",
+      "order": 5,
+      "title": "Phase 5: Performance, Testing & Production Polish",
+      "description": "Measure and optimize Core Web Vitals and automate component & browser tests.",
+      "estimatedDuration": "3–4 weeks",
+      "topics": [
+        {
+          "id": "fe-p5-t1",
+          "title": "Core Web Vitals (LCP, INP, CLS) & Lighthouse audits"
+        },
+        {
+          "id": "fe-p5-t2",
+          "title": "Code splitting & lazy loading routes"
+        },
+        {
+          "id": "fe-p5-t3",
+          "title": "Component testing with Vitest & Testing Library"
+        },
+        {
+          "id": "fe-p5-t4",
+          "title": "E2E user flow testing with Playwright"
+        }
+      ],
+      "technologies": [
+        "Vitest",
+        "React Testing Library",
+        "Playwright",
+        "Chrome DevTools"
+      ],
+      "tasks": [
+        {
+          "id": "fe-p5-task-1",
+          "title": "Write unit/component tests for form validation and interactive filters",
+          "type": "assignment"
+        },
+        {
+          "id": "fe-p5-task-2",
+          "title": "Improve a Lighthouse score above 95 across Performance and Accessibility",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "fe-p5-proj-1",
+          "title": "Tested & Audited Frontend Portfolio Suite",
+          "level": "major",
+          "description": "Deployed React/Next.js application with automated Playwright E2E coverage and performance report."
+        }
+      ],
+      "milestone": "Verify UI reliability with automated tests and measurable web performance metrics.",
+      "resources": [
+        {
+          "title": "web.dev Core Web Vitals",
+          "url": "https://web.dev/articles/vitals"
+        },
+        {
+          "title": "Testing Library Docs",
+          "url": "https://testing-library.com/docs/react-testing-library/intro/"
+        }
+      ]
+    }
+  ]
+}

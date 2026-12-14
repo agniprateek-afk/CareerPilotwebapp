@@ -16,11 +16,11 @@ const Button = forwardRef(({
   const baseStyles = 'inline-flex items-center justify-center gap-2 font-medium rounded-xl transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-dark-950 disabled:opacity-50 disabled:cursor-not-allowed';
 
   const variants = {
-    primary: 'bg-primary-600 text-white hover:bg-primary-500 active:bg-primary-700 focus-visible:ring-primary-500 shadow-lg shadow-primary-500/25',
-    secondary: 'bg-dark-800 text-dark-100 border border-dark-700 hover:bg-dark-700 active:bg-dark-600 focus-visible:ring-dark-500',
-    ghost: 'bg-transparent text-dark-300 hover:bg-dark-800 hover:text-dark-100 active:bg-dark-700 focus-visible:ring-dark-500',
-    outline: 'border border-primary-500/60 text-primary-400 hover:bg-primary-500/10 hover:border-primary-400 active:bg-primary-500/20 focus-visible:ring-primary-500',
-    destructive: 'bg-red-600 text-white hover:bg-red-500 active:bg-red-700 focus-visible:ring-red-500 shadow-lg shadow-red-500/25',
+    primary: 'cp-btn-primary font-semibold focus-visible:ring-primary-500',
+    secondary: 'bg-dark-800 text-dark-100 border border-dark-700 hover:bg-dark-700/80 hover:border-primary-500/35 focus-visible:ring-dark-500',
+    ghost: 'bg-transparent text-dark-300 hover:bg-dark-800 hover:text-dark-50 focus-visible:ring-dark-500',
+    outline: 'border border-primary-500/45 text-primary-400 hover:bg-primary-500/10 hover:border-primary-400 focus-visible:ring-primary-500',
+    destructive: 'bg-red-600 text-white hover:bg-red-500 active:bg-red-700 focus-visible:ring-red-500',
   };
 
   const sizes = {

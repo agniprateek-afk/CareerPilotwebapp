@@ -361,26 +361,47 @@ export const PREDEFINED_CAREERS = [
   },
 ];
 
-export const getPredefinedCareerById = (careerId) =>
-  PREDEFINED_CAREERS.find((career) => career.id === careerId) || null;
+const OTHER_INTEREST_KEYWORDS = {
+  'full-stack-developer': ['full stack', 'fullstack', 'web', 'mern', 'software'],
+  'frontend-developer': ['frontend', 'front-end', 'ui', 'ux', 'react', 'css', 'design'],
+  'backend-developer': ['backend', 'back-end', 'api', 'server', 'database', 'microservices'],
+  'machine-learning-engineer': ['machine learning', 'ml', 'deep learning', 'computer vision', 'pytorch', 'tensorflow'],
+  'data-scientist': ['data science', 'data scientist', 'data analysis', 'analytics', 'statistics', 'bi'],
+  'ai-engineer': ['ai', 'llm', 'generative', 'rag', 'agent', 'nlp', 'chatbot'],
+  'cybersecurity-analyst': ['cyber', 'security', 'infosec', 'soc', 'pentest', 'ethical hacking', 'network'],
+  'cloud-engineer': ['cloud', 'aws', 'azure', 'gcp', 'devops', 'sre', 'kubernetes', 'docker', 'terraform'],
+};
 
-export const rankCareersForStudent = (onboardingData) => {
-  const selectedInterests = onboardingData?.interests?.selectedInterests || [];
-  const otherInterest = onboardingData?.interests?.otherInterest?.trim() || '';
+export const getStudentSkillsList = (onboardingData) => {
   const skillsBlock = onboardingData?.skills || {};
-  const studentSkills = Array.from(
+  return Array.from(
     new Set([
       ...(skillsBlock.programmingLanguages || []),
       ...(skillsBlock.technicalSkills || []),
       ...(skillsBlock.frameworksAndTools || []),
     ])
   );
+};
+
+export const getPredefinedCareerById = (careerId) =>
+  PREDEFINED_CAREERS.find((career) => career.id === careerId) || null;
+
+export const rankCareersForStudent = (onboardingData) => {
+  const selectedInterests = onboardingData?.interests?.selectedInterests || [];
+  const otherInterest = onboardingData?.interests?.otherInterest?.trim() || '';
+  const otherLower = otherInterest.toLowerCase();
+  const studentSkills = getStudentSkillsList(onboardingData);
   const branch = onboardingData?.academic?.branch?.trim() || '';
 
   return PREDEFINED_CAREERS.map((career, index) => {
     const matchedInterests = career.matchingInterests.filter((interest) =>
       selectedInterests.includes(interest)
     );
+    const matchesOtherKeyword =
+      selectedInterests.includes('Other') &&
+      otherLower.length > 0 &&
+      (OTHER_INTEREST_KEYWORDS[career.id] || []).some((kw) => otherLower.includes(kw));
+
     const primaryInterestHit = selectedInterests.includes(career.category);
     const matchedSkills = career.relatedSkills.filter((skill) =>
       studentSkills.includes(skill)
@@ -389,6 +410,7 @@ export const rankCareersForStudent = (onboardingData) => {
     const priorityScore =
       (primaryInterestHit ? 40 : 0) +
       matchedInterests.length * 25 +
+      (matchesOtherKeyword ? 20 : 0) +
       matchedSkills.length * 4 -
       index * 0.1;
 
@@ -397,6 +419,8 @@ export const rankCareersForStudent = (onboardingData) => {
       matchReason = `Matches your interest in ${matchedInterests.join(' & ')} and aligns with your ${matchedSkills.slice(0, 3).join(', ')} skills.`;
     } else if (matchedInterests.length > 0) {
       matchReason = `Directly aligns with your selected interest in ${matchedInterests.join(' & ')}${branch ? ` and complements your ${branch} studies` : ''}.`;
+    } else if (matchesOtherKeyword) {
+      matchReason = `Aligns with your stated interest in "${otherInterest}"${matchedSkills.length > 0 ? ` and builds on your ${matchedSkills.slice(0, 3).join(', ')} skills` : ''}.`;
     } else if (matchedSkills.length > 0) {
       matchReason = `Builds on your existing skills (${matchedSkills.slice(0, 3).join(', ')}) as an adjacent technical path.`;
     } else {
@@ -406,7 +430,7 @@ export const rankCareersForStudent = (onboardingData) => {
     return {
       ...career,
       priorityScore,
-      isDirectInterestMatch: matchedInterests.length > 0,
+      isDirectInterestMatch: matchedInterests.length > 0 || matchesOtherKeyword,
       matchedInterests,
       matchedSkills,
       matchReason,

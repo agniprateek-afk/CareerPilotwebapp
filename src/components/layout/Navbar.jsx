@@ -33,7 +33,7 @@ const Navbar = () => {
         ${scrolled ? 'glass shadow-lg shadow-black/10' : 'bg-transparent'}
       `}
     >
-      <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
+      <nav className="w-full px-4 sm:px-6 lg:px-10" aria-label="Main navigation">
         <div className="flex h-16 items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-2.5 shrink-0" aria-label="CareerPilot Home">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 shadow-md shadow-primary-500/25">
@@ -70,10 +70,11 @@ const Navbar = () => {
 
             <div className="hidden sm:flex sm:items-center sm:gap-2">
               {user ? (
-                <Link
-                  to="/dashboard"
-                  className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-dark-200 rounded-xl border border-dark-700 bg-dark-900/70 hover:border-primary-500/40 hover:text-dark-50 transition-colors"
-                >
+                  <Link
+                    to="/dashboard"
+                    title="Go to Overview"
+                    className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-dark-200 rounded-xl border border-dark-700 bg-dark-900/70 hover:border-primary-500/40 hover:text-dark-50 transition-colors"
+                  >
                   <Avatar name={user.name} size="xs" />
                   <span className="hidden lg:block">{user.name}</span>
                 </Link>

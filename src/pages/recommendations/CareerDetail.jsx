@@ -1,5 +1,4 @@
 import { useParams, Link } from 'react-router-dom';
-import { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   DollarSign,
@@ -16,8 +15,9 @@ import {
   Star,
   ArrowRight,
 } from 'lucide-react';
-import { careerRecommendations, getCareerById } from '../../data/careers';
-import { learningRoadmaps, getRoadmapByCareerId } from '../../data/roadmaps';
+import { getCareerById } from '../../data/careers';
+import { learningRoadmaps } from '../../data/roadmaps';
+import { getRoadmapDataByCareerId } from '../../data/roadmaps/index.js';
 import Button from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import Badge from '../../components/ui/Badge';
@@ -26,25 +26,11 @@ import Avatar from '../../components/ui/Avatar';
 
 const CareerDetail = () => {
   const { id } = useParams();
-  const [career, setCareer] = useState(null);
-  const [roadmap, setRoadmap] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const found = getCareerById(id);
-    const foundRoadmap = getRoadmapByCareerId(id);
-    setCareer(found || null);
-    setRoadmap(foundRoadmap || null);
-    setLoading(false);
-  }, [id]);
-
-  if (loading) {
-    return (
-      <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-500" />
-      </div>
-    );
-  }
+  const career = getCareerById(id) || null;
+  const roadmap =
+    getRoadmapDataByCareerId(id) ||
+    (career?.roadmapId ? learningRoadmaps[career.roadmapId] : null) ||
+    null;
 
   if (!career) {
     return (
@@ -247,23 +233,29 @@ const CareerDetail = () => {
             <Card>
               <div className="p-6">
                 <h2 className="text-lg font-semibold text-dark-50 mb-4">Learning Roadmap Preview</h2>
-                <p className="text-dark-400 text-sm mb-4">{roadmap.description}</p>
+                <p className="text-dark-400 text-sm mb-4">{roadmap.summary || roadmap.description}</p>
                 <div className="space-y-3">
-                  {roadmap.phases.slice(0, 3).map((phase) => (
-                    <div key={phase.id} className="p-3 rounded-lg bg-dark-800/50 border border-dark-700">
-                      <div className="flex items-center justify-between mb-2">
-                        <h4 className="font-medium text-dark-50">{phase.title}</h4>
-                        <span className="text-xs text-dark-500">{phase.duration}</span>
+                  {roadmap.phases.slice(0, 3).map((phase) => {
+                    const previewItems = phase.topics || phase.skills || [];
+                    return (
+                      <div key={phase.id} className="p-3 rounded-lg bg-dark-800/50 border border-dark-700">
+                        <div className="flex items-center justify-between mb-2">
+                          <h4 className="font-medium text-dark-50">{phase.title}</h4>
+                          <span className="text-xs text-dark-500">{phase.estimatedDuration || phase.duration}</span>
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {previewItems.slice(0, 3).map((item) => {
+                            const label = typeof item === 'string' ? item : item.title || item.name;
+                            return (
+                              <Badge key={label} variant={item.completed ? 'success' : 'outline'} size="sm">
+                                {label}
+                              </Badge>
+                            );
+                          })}
+                        </div>
                       </div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {phase.skills.slice(0, 3).map((skill) => (
-                          <Badge key={skill.name} variant={skill.completed ? 'success' : 'outline'} size="sm">
-                            {skill.name}
-                          </Badge>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
                 <Link to={`/roadmap/${career.id}`}>
                   <Button variant="outline" className="w-full mt-4">

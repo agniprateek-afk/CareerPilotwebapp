@@ -1,0 +1,462 @@
+{
+  "careerId": "machine-learning-engineer",
+  "title": "Machine Learning Engineer Roadmap",
+  "summary": "Build strong foundations in Python, mathematics, data analysis, classical ML, deep learning, and end-to-end model deployment.",
+  "estimatedDuration": "24–30 weeks",
+  "flowchart": [
+    {
+      "id": "ml-node-1",
+      "title": "Python Fundamentals",
+      "phaseId": "ml-phase-1",
+      "subtitle": "Syntax, OOP, data structures & clean scripts"
+    },
+    {
+      "id": "ml-node-2",
+      "title": "Mathematics and Statistics",
+      "phaseId": "ml-phase-2",
+      "subtitle": "Linear algebra, calculus, probability & Bayes"
+    },
+    {
+      "id": "ml-node-3",
+      "title": "NumPy and Pandas",
+      "phaseId": "ml-phase-3",
+      "subtitle": "Data cleaning, EDA & Matplotlib visualization"
+    },
+    {
+      "id": "ml-node-4",
+      "title": "Machine Learning",
+      "phaseId": "ml-phase-4",
+      "subtitle": "Supervised/unsupervised models & Scikit-learn"
+    },
+    {
+      "id": "ml-node-5",
+      "title": "Deep Learning",
+      "phaseId": "ml-phase-5",
+      "subtitle": "Neural networks, CNNs, PyTorch & TensorFlow"
+    },
+    {
+      "id": "ml-node-6",
+      "title": "Generative AI & Transformers",
+      "phaseId": "ml-phase-5",
+      "subtitle": "Attention mechanisms & Hugging Face fine-tuning"
+    },
+    {
+      "id": "ml-node-7",
+      "title": "AI Projects & Deployment",
+      "phaseId": "ml-phase-6",
+      "subtitle": "FastAPI inference, Docker & end-to-end pipelines"
+    },
+    {
+      "id": "ml-node-8",
+      "title": "Portfolio and Internship Preparation",
+      "phaseId": "ml-phase-6",
+      "subtitle": "Documented repos, benchmarks & ML interviews"
+    }
+  ],
+  "phases": [
+    {
+      "id": "ml-phase-1",
+      "order": 1,
+      "title": "Phase 1: Python Programming",
+      "description": "Master clean Python programming, object-oriented design, data structures, and numerical arrays.",
+      "estimatedDuration": "3–4 weeks",
+      "topics": [
+        {
+          "id": "ml-p1-t1",
+          "title": "Python fundamentals"
+        },
+        {
+          "id": "ml-p1-t2",
+          "title": "Functions and OOP"
+        },
+        {
+          "id": "ml-p1-t3",
+          "title": "Data structures"
+        },
+        {
+          "id": "ml-p1-t4",
+          "title": "NumPy basics"
+        }
+      ],
+      "technologies": [
+        "Python 3",
+        "NumPy",
+        "VS Code",
+        "Jupyter Notebook"
+      ],
+      "tasks": [
+        {
+          "id": "ml-p1-task-1",
+          "title": "Implement list, dict, and set utilities without built-in shortcuts",
+          "type": "assignment"
+        },
+        {
+          "id": "ml-p1-task-2",
+          "title": "Write a modular OOP class hierarchy for dataset preprocessing",
+          "type": "assignment"
+        },
+        {
+          "id": "ml-p1-task-3",
+          "title": "Complete vectorized matrix operations and broadcasting drills in NumPy",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "ml-p1-proj-1",
+          "title": "CLI CSV Data Profiler",
+          "level": "mini",
+          "description": "Build a Python CLI tool using OOP and NumPy to compute summary stats and detect missing values."
+        }
+      ],
+      "milestone": "Write clean, vectorized Python scripts and manipulate multi-dimensional NumPy arrays confidently.",
+      "resources": [
+        {
+          "title": "Official Python Tutorial",
+          "url": "https://docs.python.org/3/tutorial/"
+        },
+        {
+          "title": "NumPy Quickstart Guide",
+          "url": "https://numpy.org/doc/stable/user/quickstart.html"
+        }
+      ]
+    },
+    {
+      "id": "ml-phase-2",
+      "order": 2,
+      "title": "Phase 2: Mathematics and Statistics",
+      "description": "Understand the linear algebra, probability, statistics, and calculus behind how ML algorithms learn.",
+      "estimatedDuration": "4–5 weeks",
+      "topics": [
+        {
+          "id": "ml-p2-t1",
+          "title": "Linear algebra"
+        },
+        {
+          "id": "ml-p2-t2",
+          "title": "Probability"
+        },
+        {
+          "id": "ml-p2-t3",
+          "title": "Statistics"
+        },
+        {
+          "id": "ml-p2-t4",
+          "title": "Calculus fundamentals"
+        }
+      ],
+      "technologies": [
+        "NumPy",
+        "SciPy",
+        "Matplotlib"
+      ],
+      "tasks": [
+        {
+          "id": "ml-p2-task-1",
+          "title": "Compute dot products, eigenvalues, and matrix projections in Python",
+          "type": "assignment"
+        },
+        {
+          "id": "ml-p2-task-2",
+          "title": "Simulate probability distributions and Bayes rule with NumPy",
+          "type": "assignment"
+        },
+        {
+          "id": "ml-p2-task-3",
+          "title": "Implement gradient descent for a 2-variable loss function from scratch",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "ml-p2-proj-1",
+          "title": "Gradient Descent Visualizer",
+          "level": "mini",
+          "description": "Plot cost convergence across learning rates for linear regression using only NumPy and Matplotlib."
+        }
+      ],
+      "milestone": "Explain gradients, variance, Bayes theorem, and matrix multiplication intuitively and in code.",
+      "resources": [
+        {
+          "title": "Khan Academy Linear Algebra",
+          "url": "https://www.khanacademy.org/math/linear-algebra"
+        },
+        {
+          "title": "3Blue1Brown Essence of Linear Algebra",
+          "url": "https://www.3blue1brown.com/topics/linear-algebra"
+        }
+      ]
+    },
+    {
+      "id": "ml-phase-3",
+      "order": 3,
+      "title": "Phase 3: Data Analysis",
+      "description": "Learn real-world data wrangling, cleaning, exploratory analysis, and visualization.",
+      "estimatedDuration": "3–4 weeks",
+      "topics": [
+        {
+          "id": "ml-p3-t1",
+          "title": "NumPy"
+        },
+        {
+          "id": "ml-p3-t2",
+          "title": "Pandas"
+        },
+        {
+          "id": "ml-p3-t3",
+          "title": "Matplotlib"
+        },
+        {
+          "id": "ml-p3-t4",
+          "title": "Data cleaning and visualization"
+        }
+      ],
+      "technologies": [
+        "NumPy",
+        "Pandas",
+        "Matplotlib",
+        "Seaborn"
+      ],
+      "tasks": [
+        {
+          "id": "ml-p3-task-1",
+          "title": "Clean a raw CSV with missing values, duplicates, and mixed date formats",
+          "type": "assignment"
+        },
+        {
+          "id": "ml-p3-task-2",
+          "title": "Build groupby aggregations and pivot summaries in Pandas",
+          "type": "assignment"
+        },
+        {
+          "id": "ml-p3-task-3",
+          "title": "Create correlation heatmaps and distribution charts in Matplotlib",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "ml-p3-proj-1",
+          "title": "Student Placement Dataset EDA Notebook",
+          "level": "mini",
+          "description": "Produce an insight-driven exploratory notebook identifying factors correlated with placement outcomes."
+        }
+      ],
+      "milestone": "Transform messy tabular datasets into clean, visualization-backed analytical notebooks.",
+      "resources": [
+        {
+          "title": "Pandas Getting Started Tutorials",
+          "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html"
+        },
+        {
+          "title": "Matplotlib Tutorials",
+          "url": "https://matplotlib.org/stable/tutorials/index.html"
+        }
+      ]
+    },
+    {
+      "id": "ml-phase-4",
+      "order": 4,
+      "title": "Phase 4: Machine Learning",
+      "description": "Master classical supervised and unsupervised algorithms, feature engineering, and model validation.",
+      "estimatedDuration": "5–6 weeks",
+      "topics": [
+        {
+          "id": "ml-p4-t1",
+          "title": "Supervised learning"
+        },
+        {
+          "id": "ml-p4-t2",
+          "title": "Unsupervised learning"
+        },
+        {
+          "id": "ml-p4-t3",
+          "title": "Regression and classification"
+        },
+        {
+          "id": "ml-p4-t4",
+          "title": "Model evaluation"
+        },
+        {
+          "id": "ml-p4-t5",
+          "title": "Scikit-learn"
+        }
+      ],
+      "technologies": [
+        "Scikit-learn",
+        "XGBoost",
+        "Pandas",
+        "Joblib"
+      ],
+      "tasks": [
+        {
+          "id": "ml-p4-task-1",
+          "title": "Build Scikit-learn ColumnTransformer + Pipeline without data leakage",
+          "type": "assignment"
+        },
+        {
+          "id": "ml-p4-task-2",
+          "title": "Compare Logistic Regression, Random Forest, and Gradient Boosting with k-fold CV",
+          "type": "assignment"
+        },
+        {
+          "id": "ml-p4-task-3",
+          "title": "Run K-Means clustering and PCA dimensionality reduction on customer data",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "ml-p4-proj-1",
+          "title": "Customer Churn Prediction System",
+          "level": "major",
+          "description": "Train, tune (ROC-AUC / F1), and export a Scikit-learn classification pipeline on imbalanced churn data."
+        }
+      ],
+      "milestone": "Build leakage-free Scikit-learn pipelines and select models using cross-validated metrics.",
+      "resources": [
+        {
+          "title": "Scikit-learn User Guide",
+          "url": "https://scikit-learn.org/stable/user_guide.html"
+        },
+        {
+          "title": "Google Machine Learning Crash Course",
+          "url": "https://developers.google.com/machine-learning/crash-course"
+        }
+      ]
+    },
+    {
+      "id": "ml-phase-5",
+      "order": 5,
+      "title": "Phase 5: Deep Learning",
+      "description": "Build neural networks, convolutional vision models, and transformer fundamentals.",
+      "estimatedDuration": "5–6 weeks",
+      "topics": [
+        {
+          "id": "ml-p5-t1",
+          "title": "Neural networks"
+        },
+        {
+          "id": "ml-p5-t2",
+          "title": "TensorFlow or PyTorch"
+        },
+        {
+          "id": "ml-p5-t3",
+          "title": "CNN fundamentals"
+        },
+        {
+          "id": "ml-p5-t4",
+          "title": "Transformer fundamentals"
+        }
+      ],
+      "technologies": [
+        "PyTorch",
+        "TensorFlow",
+        "Hugging Face Transformers"
+      ],
+      "tasks": [
+        {
+          "id": "ml-p5-task-1",
+          "title": "Write a PyTorch training loop with Dataset, DataLoader, loss, and backprop",
+          "type": "assignment"
+        },
+        {
+          "id": "ml-p5-task-2",
+          "title": "Apply transfer learning with a pretrained ResNet model on custom images",
+          "type": "assignment"
+        },
+        {
+          "id": "ml-p5-task-3",
+          "title": "Fine-tune a pretrained Transformer text classifier using Hugging Face",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "ml-p5-proj-1",
+          "title": "Plant Disease Image Classifier",
+          "level": "major",
+          "description": "Train and evaluate a CNN classifier with data augmentation and confusion matrix diagnostics."
+        }
+      ],
+      "milestone": "Train custom PyTorch/TensorFlow models and understand CNN and self-attention architectures.",
+      "resources": [
+        {
+          "title": "PyTorch Learn the Basics",
+          "url": "https://pytorch.org/tutorials/beginner/basics/intro.html"
+        },
+        {
+          "title": "Hugging Face NLP Course",
+          "url": "https://huggingface.co/learn/nlp-course/chapter1/1"
+        }
+      ]
+    },
+    {
+      "id": "ml-phase-6",
+      "order": 6,
+      "title": "Phase 6: Deployment and Projects",
+      "description": "Serve ML models as APIs, version code properly, and ship complete end-to-end ML applications.",
+      "estimatedDuration": "4–5 weeks",
+      "topics": [
+        {
+          "id": "ml-p6-t1",
+          "title": "FastAPI"
+        },
+        {
+          "id": "ml-p6-t2",
+          "title": "Model deployment"
+        },
+        {
+          "id": "ml-p6-t3",
+          "title": "Git and GitHub"
+        },
+        {
+          "id": "ml-p6-t4",
+          "title": "End-to-end ML projects"
+        }
+      ],
+      "technologies": [
+        "FastAPI",
+        "Pydantic",
+        "Docker",
+        "Git & GitHub"
+      ],
+      "tasks": [
+        {
+          "id": "ml-p6-task-1",
+          "title": "Wrap a trained model in a FastAPI /predict endpoint with Pydantic validation",
+          "type": "assignment"
+        },
+        {
+          "id": "ml-p6-task-2",
+          "title": "Containerize the inference API with a clean Dockerfile and healthcheck",
+          "type": "assignment"
+        },
+        {
+          "id": "ml-p6-task-3",
+          "title": "Publish project documentation, evaluation metrics, and reproducible setup on GitHub",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "ml-p6-proj-1",
+          "title": "End-to-End Loan Default Predictor Web Service",
+          "level": "major",
+          "description": "Full pipeline from data preprocessing and model training to a FastAPI backend and live web demo."
+        }
+      ],
+      "milestone": "Ship a documented, containerized ML service ready for technical interviews and portfolio reviews.",
+      "resources": [
+        {
+          "title": "FastAPI Official Tutorial",
+          "url": "https://fastapi.tiangolo.com/tutorial/"
+        },
+        {
+          "title": "Docker Getting Started",
+          "url": "https://docs.docker.com/get-started/"
+        }
+      ]
+    }
+  ]
+}

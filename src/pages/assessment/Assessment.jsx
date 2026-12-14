@@ -27,7 +27,7 @@ const SkillRating = ({ skills, values, onChange, disabled }) => (
               className={`
                 flex-1 h-8 rounded-lg border-2 text-sm font-medium transition-all duration-200
                 ${values[skill] === level.value
-                  ? 'bg-primary-500 border-primary-500 text-white'
+                  ? 'cp-btn-primary border-primary-500 font-semibold'
                   : 'bg-dark-800 border-dark-600 text-dark-400 hover:border-primary-500/50 hover:text-primary-400'
                 }
                 ${disabled ? 'opacity-50 cursor-not-allowed' : ''}
@@ -350,7 +350,7 @@ const Assessment = () => {
                 <div key={s.id} className="flex items-center">
                   <div className={`
                     flex h-10 w-10 items-center justify-center rounded-full text-sm font-medium
-                    ${i < currentStep ? 'bg-primary-500 text-white' : i === currentStep ? 'bg-primary-500/20 text-primary-400 border border-primary-500' : 'bg-dark-800 text-dark-500 border border-dark-600'}
+                    ${i < currentStep ? 'cp-btn-primary font-semibold' : i === currentStep ? 'bg-primary-500/20 text-primary-400 border border-primary-500' : 'bg-dark-800 text-dark-500 border border-dark-600'}
                   `}>
                     {i < currentStep ? <Check className="w-5 h-5" /> : s.number}
                   </div>

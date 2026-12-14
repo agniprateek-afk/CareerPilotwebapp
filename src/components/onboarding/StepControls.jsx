@@ -115,7 +115,7 @@ export const OptionCardGroup = ({
                 className={`
                   mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors
                   ${active
-                    ? 'bg-primary-600 border-primary-500 text-white'
+                    ? 'cp-btn-primary border-primary-500 font-semibold'
                     : 'border-dark-600 bg-dark-900'
                   }
                 `}

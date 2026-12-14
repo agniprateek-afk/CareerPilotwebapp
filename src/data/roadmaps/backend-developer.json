@@ -1,0 +1,378 @@
+{
+  "careerId": "backend-developer",
+  "title": "Backend Developer Roadmap",
+  "summary": "Master server-side programming, relational & NoSQL databases, secure authentication, caching, system design, and container deployment.",
+  "estimatedDuration": "20–24 weeks",
+  "flowchart": [
+    {
+      "id": "be-node-1",
+      "title": "Internet, HTTP & Git",
+      "phaseId": "be-phase-1",
+      "subtitle": "HTTP methods, status codes & CLI tooling"
+    },
+    {
+      "id": "be-node-2",
+      "title": "Backend Language (Python / Node.js)",
+      "phaseId": "be-phase-1",
+      "subtitle": "Modular services, data structures & async I/O"
+    },
+    {
+      "id": "be-node-3",
+      "title": "REST APIs & Schema Validation",
+      "phaseId": "be-phase-2",
+      "subtitle": "FastAPI / Express, OpenAPI & error handling"
+    },
+    {
+      "id": "be-node-4",
+      "title": "Relational Databases & SQL",
+      "phaseId": "be-phase-3",
+      "subtitle": "Normalization, transactions, migrations & indexes"
+    },
+    {
+      "id": "be-node-5",
+      "title": "Redis Caching & Performance",
+      "phaseId": "be-phase-3",
+      "subtitle": "Query tuning (EXPLAIN) & TTL caching"
+    },
+    {
+      "id": "be-node-6",
+      "title": "Authentication, JWT & Security",
+      "phaseId": "be-phase-4",
+      "subtitle": "Argon2 hashing, RBAC, rate limits & queues"
+    },
+    {
+      "id": "be-node-7",
+      "title": "Docker, Testing & Observability",
+      "phaseId": "be-phase-5",
+      "subtitle": "Pytest, containers, structured logs & CI"
+    },
+    {
+      "id": "be-node-8",
+      "title": "System Design & Capstone API",
+      "phaseId": "be-phase-5",
+      "subtitle": "Load balancing, replication & scalable projects"
+    }
+  ],
+  "phases": [
+    {
+      "id": "be-phase-1",
+      "order": 1,
+      "title": "Phase 1: Backend Language, HTTP & Git Fundamentals",
+      "description": "Understand how servers handle HTTP requests, routing, and modular application structure.",
+      "estimatedDuration": "3–4 weeks",
+      "topics": [
+        {
+          "id": "be-p1-t1",
+          "title": "Python or Node.js backend fundamentals"
+        },
+        {
+          "id": "be-p1-t2",
+          "title": "HTTP methods, status codes, headers & JSON"
+        },
+        {
+          "id": "be-p1-t3",
+          "title": "Data structures & algorithmic complexity"
+        },
+        {
+          "id": "be-p1-t4",
+          "title": "Git workflows & environment configuration"
+        }
+      ],
+      "technologies": [
+        "Python / Node.js",
+        "Git",
+        "HTTP / curl",
+        "Linux CLI"
+      ],
+      "tasks": [
+        {
+          "id": "be-p1-task-1",
+          "title": "Build a clean CLI and JSON file processor using modular packages",
+          "type": "assignment"
+        },
+        {
+          "id": "be-p1-task-2",
+          "title": "Inspect HTTP request/response headers and status codes with curl",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "be-p1-proj-1",
+          "title": "Log Parser & Rate Report CLI",
+          "level": "mini",
+          "description": "Parse server access logs to summarize slowest endpoints, error codes, and top routes."
+        }
+      ],
+      "milestone": "Structure clean backend modules and debug HTTP traffic confidently.",
+      "resources": [
+        {
+          "title": "MDN Overview of HTTP",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+        },
+        {
+          "title": "Node.js Learn Docs",
+          "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"
+        }
+      ]
+    },
+    {
+      "id": "be-phase-2",
+      "order": 2,
+      "title": "Phase 2: REST API Engineering & Validation",
+      "description": "Design clean, documented, schema-validated APIs using FastAPI or Express.",
+      "estimatedDuration": "4 weeks",
+      "topics": [
+        {
+          "id": "be-p2-t1",
+          "title": "RESTful resource modeling & versioning"
+        },
+        {
+          "id": "be-p2-t2",
+          "title": "Request/response validation (Pydantic / Zod)"
+        },
+        {
+          "id": "be-p2-t3",
+          "title": "Middleware, error handling & OpenAPI docs"
+        },
+        {
+          "id": "be-p2-t4",
+          "title": "Pagination, filtering & sorting patterns"
+        }
+      ],
+      "technologies": [
+        "FastAPI",
+        "Express",
+        "OpenAPI / Swagger",
+        "Postman"
+      ],
+      "tasks": [
+        {
+          "id": "be-p2-task-1",
+          "title": "Build a multi-router API with global exception handlers and structured JSON errors",
+          "type": "assignment"
+        },
+        {
+          "id": "be-p2-task-2",
+          "title": "Generate and test OpenAPI documentation for every endpoint",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "be-p2-proj-1",
+          "title": "Bookmark & Tagging REST Service",
+          "level": "mini",
+          "description": "Validated REST API supporting nested tags, full-text search filters, and cursor pagination."
+        }
+      ],
+      "milestone": "Design predictable, self-documented APIs with strict input/output validation.",
+      "resources": [
+        {
+          "title": "FastAPI User Guide",
+          "url": "https://fastapi.tiangolo.com/tutorial/"
+        },
+        {
+          "title": "RESTful API Design Best Practices",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design"
+        }
+      ]
+    },
+    {
+      "id": "be-phase-3",
+      "order": 3,
+      "title": "Phase 3: Databases, SQL & Performance",
+      "description": "Model relational data, write migrations, optimize queries, and introduce caching.",
+      "estimatedDuration": "5 weeks",
+      "topics": [
+        {
+          "id": "be-p3-t1",
+          "title": "Relational modeling, normalization & foreign keys"
+        },
+        {
+          "id": "be-p3-t2",
+          "title": "SQL joins, CTEs, transactions & ACID guarantees"
+        },
+        {
+          "id": "be-p3-t3",
+          "title": "Database migrations (Alembic / Prisma)"
+        },
+        {
+          "id": "be-p3-t4",
+          "title": "Query indexing (EXPLAIN ANALYZE) & Redis caching"
+        }
+      ],
+      "technologies": [
+        "PostgreSQL",
+        "SQLAlchemy / Prisma",
+        "Redis",
+        "Alembic"
+      ],
+      "tasks": [
+        {
+          "id": "be-p3-task-1",
+          "title": "Model an orders/inventory schema using database transactions to avoid race conditions",
+          "type": "assignment"
+        },
+        {
+          "id": "be-p3-task-2",
+          "title": "Use EXPLAIN ANALYZE to diagnose a slow query and speed it up with an index",
+          "type": "assignment"
+        },
+        {
+          "id": "be-p3-task-3",
+          "title": "Cache expensive read endpoints in Redis with explicit TTL invalidation",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "be-p3-proj-1",
+          "title": "URL Shortener with Postgres & Redis Cache",
+          "level": "major",
+          "description": "High-throughput link service storing analytics in PostgreSQL and caching hot redirects in Redis."
+        }
+      ],
+      "milestone": "Design transactional schemas, write safe migrations, and optimize slow database queries.",
+      "resources": [
+        {
+          "title": "PostgreSQL Indexes Documentation",
+          "url": "https://www.postgresql.org/docs/current/indexes.html"
+        },
+        {
+          "title": "Redis University / Docs",
+          "url": "https://redis.io/docs/latest/"
+        }
+      ]
+    },
+    {
+      "id": "be-phase-4",
+      "order": 4,
+      "title": "Phase 4: Authentication, Security & Background Jobs",
+      "description": "Protect user accounts, enforce permissions, and offload slow work to async queues.",
+      "estimatedDuration": "4–5 weeks",
+      "topics": [
+        {
+          "id": "be-p4-t1",
+          "title": "Argon2/bcrypt hashing, JWT & refresh token rotation"
+        },
+        {
+          "id": "be-p4-t2",
+          "title": "RBAC permissions & API rate limiting"
+        },
+        {
+          "id": "be-p4-t3",
+          "title": "Background queues & scheduled jobs (Celery / BullMQ)"
+        },
+        {
+          "id": "be-p4-t4",
+          "title": "Webhooks & third-party API integrations"
+        }
+      ],
+      "technologies": [
+        "OAuth2 / JWT",
+        "Argon2 / bcrypt",
+        "Celery / BullMQ",
+        "Pytest"
+      ],
+      "tasks": [
+        {
+          "id": "be-p4-task-1",
+          "title": "Implement login, refresh tokens, and role-protected admin endpoints",
+          "type": "assignment"
+        },
+        {
+          "id": "be-p4-task-2",
+          "title": "Move email notifications or PDF generation into a retryable background worker",
+          "type": "assignment"
+        },
+        {
+          "id": "be-p4-task-3",
+          "title": "Add IP/user rate limiting to auth and search endpoints",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "be-p4-proj-1",
+          "title": "Multi-Tenant Project & Webhook API",
+          "level": "major",
+          "description": "Secure backend with RBAC teams, rate limiting, background job processing, and webhook delivery logs."
+        }
+      ],
+      "milestone": "Secure APIs end-to-end and run reliable asynchronous background tasks.",
+      "resources": [
+        {
+          "title": "OWASP API Security Top 10",
+          "url": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
+        },
+        {
+          "title": "JWT Introduction",
+          "url": "https://jwt.io/introduction"
+        }
+      ]
+    },
+    {
+      "id": "be-phase-5",
+      "order": 5,
+      "title": "Phase 5: Testing, Observability & System Design",
+      "description": "Build production-ready reliability with automated tests, Docker, structured logs, and scaling patterns.",
+      "estimatedDuration": "4–5 weeks",
+      "topics": [
+        {
+          "id": "be-p5-t1",
+          "title": "Automated API integration tests (Pytest / Supertest)"
+        },
+        {
+          "id": "be-p5-t2",
+          "title": "Docker multi-stage builds & healthchecks"
+        },
+        {
+          "id": "be-p5-t3",
+          "title": "Structured logging, metrics & graceful shutdown"
+        },
+        {
+          "id": "be-p5-t4",
+          "title": "System design basics (load balancers, replication, queues)"
+        }
+      ],
+      "technologies": [
+        "Pytest",
+        "Docker",
+        "GitHub Actions",
+        "Nginx"
+      ],
+      "tasks": [
+        {
+          "id": "be-p5-task-1",
+          "title": "Achieve 80%+ integration test coverage against a test Postgres container",
+          "type": "assignment"
+        },
+        {
+          "id": "be-p5-task-2",
+          "title": "Add correlation request IDs and JSON structured logging to all routes",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "be-p5-proj-1",
+          "title": "Scalable Job Board Backend System",
+          "level": "major",
+          "description": "Containerized, tested API service with Redis caching, worker queue, CI pipeline, and architecture doc."
+        }
+      ],
+      "milestone": "Deliver tested, observable, containerized backend services ready for system design interviews.",
+      "resources": [
+        {
+          "title": "System Design Primer",
+          "url": "https://github.com/donnemartin/system-design-primer"
+        },
+        {
+          "title": "Pytest Documentation",
+          "url": "https://docs.pytest.org/en/stable/"
+        }
+      ]
+    }
+  ]
+}

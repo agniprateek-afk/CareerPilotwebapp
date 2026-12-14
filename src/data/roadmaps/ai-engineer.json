@@ -1,0 +1,359 @@
+{
+  "careerId": "ai-engineer",
+  "title": "AI Engineer Roadmap",
+  "summary": "Learn how to design LLM-powered software systems using structured prompting, embeddings, RAG, tool calling, evaluations, and production APIs.",
+  "estimatedDuration": "18–24 weeks",
+  "flowchart": [
+    {
+      "id": "ai-node-1",
+      "title": "Python, Async APIs & LLMs",
+      "phaseId": "ai-phase-1",
+      "subtitle": "FastAPI, Pydantic, tokens & streaming SSE"
+    },
+    {
+      "id": "ai-node-2",
+      "title": "Prompt & Context Engineering",
+      "phaseId": "ai-phase-2",
+      "subtitle": "System instructions, few-shot & context design"
+    },
+    {
+      "id": "ai-node-3",
+      "title": "Structured Outputs & Schemas",
+      "phaseId": "ai-phase-2",
+      "subtitle": "JSON Schema enforcement & validation retries"
+    },
+    {
+      "id": "ai-node-4",
+      "title": "Embeddings & Vector Databases",
+      "phaseId": "ai-phase-3",
+      "subtitle": "Chunking, cosine similarity & pgvector/Chroma"
+    },
+    {
+      "id": "ai-node-5",
+      "title": "Retrieval-Augmented Generation (RAG)",
+      "phaseId": "ai-phase-3",
+      "subtitle": "Hybrid search, reranking & grounded citations"
+    },
+    {
+      "id": "ai-node-6",
+      "title": "AI Agents & Function Calling",
+      "phaseId": "ai-phase-4",
+      "subtitle": "Typed tool use, MCP & multi-step workflows"
+    },
+    {
+      "id": "ai-node-7",
+      "title": "Evaluations, Guardrails & Caching",
+      "phaseId": "ai-phase-5",
+      "subtitle": "Automated eval suites, safety & cost control"
+    },
+    {
+      "id": "ai-node-8",
+      "title": "Production AI Apps & Portfolio",
+      "phaseId": "ai-phase-5",
+      "subtitle": "Containerized deployments & telemetry"
+    }
+  ],
+  "phases": [
+    {
+      "id": "ai-phase-1",
+      "order": 1,
+      "title": "Phase 1: Python, Async APIs & Foundation Model Basics",
+      "description": "Build strong Python backend fundamentals and understand how modern LLMs work at an API level.",
+      "estimatedDuration": "3–4 weeks",
+      "topics": [
+        {
+          "id": "ai-p1-t1",
+          "title": "Python typing, Pydantic schemas & async/await"
+        },
+        {
+          "id": "ai-p1-t2",
+          "title": "Tokens, context windows, temperature & embeddings"
+        },
+        {
+          "id": "ai-p1-t3",
+          "title": "REST APIs & streaming responses (SSE)"
+        },
+        {
+          "id": "ai-p1-t4",
+          "title": "Git, virtual environments & secret management"
+        }
+      ],
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "Pydantic",
+        "httpx"
+      ],
+      "tasks": [
+        {
+          "id": "ai-p1-task-1",
+          "title": "Build a FastAPI service with strict Pydantic request/response contracts",
+          "type": "assignment"
+        },
+        {
+          "id": "ai-p1-task-2",
+          "title": "Measure token counts and latency across sample prompts locally",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "ai-p1-proj-1",
+          "title": "Structured Text Extractor API",
+          "level": "mini",
+          "description": "FastAPI endpoint that validates messy text inputs and returns clean, schema-checked JSON records."
+        }
+      ],
+      "milestone": "Build clean async Python APIs and understand LLM tokenization, limits, and cost tradeoffs.",
+      "resources": [
+        {
+          "title": "FastAPI Async & Tutorials",
+          "url": "https://fastapi.tiangolo.com/async/"
+        },
+        {
+          "title": "Google Gemini API Docs",
+          "url": "https://ai.google.dev/gemini-api/docs"
+        }
+      ]
+    },
+    {
+      "id": "ai-phase-2",
+      "order": 2,
+      "title": "Phase 2: Prompt Engineering & Structured Outputs",
+      "description": "Design reliable prompts, system instructions, JSON schemas, and deterministic fallback logic.",
+      "estimatedDuration": "3–4 weeks",
+      "topics": [
+        {
+          "id": "ai-p2-t1",
+          "title": "System instructions, few-shot examples & delimiters"
+        },
+        {
+          "id": "ai-p2-t2",
+          "title": "Schema-constrained JSON generation & validation retries"
+        },
+        {
+          "id": "ai-p2-t3",
+          "title": "Prompt injection risks & input sanitization"
+        }
+      ],
+      "technologies": [
+        "JSON Schema",
+        "Pydantic",
+        "Gemini / OpenAI SDKs"
+      ],
+      "tasks": [
+        {
+          "id": "ai-p2-task-1",
+          "title": "Design a 10-case prompt test suite comparing zero-shot vs few-shot reliability",
+          "type": "assignment"
+        },
+        {
+          "id": "ai-p2-task-2",
+          "title": "Implement schema validation with automatic retry/repair on malformed outputs",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "ai-p2-proj-1",
+          "title": "Syllabus-to-Study-Plan JSON Parser",
+          "level": "mini",
+          "description": "Convert unstructured course syllabi into structured weekly topic and milestone JSON objects."
+        }
+      ],
+      "milestone": "Produce consistent, schema-valid AI outputs instead of fragile free-form text.",
+      "resources": [
+        {
+          "title": "Prompt Engineering Guide",
+          "url": "https://www.promptingguide.ai/"
+        },
+        {
+          "title": "Google AI Structured Output Guide",
+          "url": "https://ai.google.dev/gemini-api/docs/structured-output"
+        }
+      ]
+    },
+    {
+      "id": "ai-phase-3",
+      "order": 3,
+      "title": "Phase 3: Embeddings & Retrieval-Augmented Generation (RAG)",
+      "description": "Ground model answers in real documents using chunking, vector search, and citations.",
+      "estimatedDuration": "4–5 weeks",
+      "topics": [
+        {
+          "id": "ai-p3-t1",
+          "title": "Text chunking strategies & metadata filtering"
+        },
+        {
+          "id": "ai-p3-t2",
+          "title": "Dense embeddings & cosine similarity search"
+        },
+        {
+          "id": "ai-p3-t3",
+          "title": "Vector databases (pgvector / Qdrant / Chroma)"
+        },
+        {
+          "id": "ai-p3-t4",
+          "title": "Hybrid search, reranking & source citations"
+        }
+      ],
+      "technologies": [
+        "pgvector / Chroma",
+        "PostgreSQL",
+        "Sentence Transformers",
+        "Python"
+      ],
+      "tasks": [
+        {
+          "id": "ai-p3-task-1",
+          "title": "Index markdown/PDF documents into chunks with page/section metadata",
+          "type": "assignment"
+        },
+        {
+          "id": "ai-p3-task-2",
+          "title": "Compare chunk sizes and top-k retrieval recall on 15 test questions",
+          "type": "assignment"
+        }
+      ],
+      "projects": [
+        {
+          "id": "ai-p3-proj-1",
+          "title": "Course & Documentation RAG Assistant",
+          "level": "major",
+          "description": "Document Q&A app retrieving top passages via vector similarity and citing exact sources."
+        }
+      ],
+      "milestone": "Build a working RAG pipeline with verifiable citations and metadata filtering.",
+      "resources": [
+        {
+          "title": "pgvector GitHub & Docs",
+          "url": "https://github.com/pgvector/pgvector"
+        },
+        {
+          "title": "Hugging Face Embeddings Guide",
+          "url": "https://huggingface.co/blog/getting-started-with-embeddings"
+        }
+      ]
+    },
+    {
+      "id": "ai-phase-4",
+      "order": 4,
+      "title": "Phase 4: Function Calling, Agents & Tool Use",
+      "description": "Enable models to invoke external tools safely with clear guardrails and human-in-the-loop checks.",
+      "estimatedDuration": "4–5 weeks",
+      "topics": [
+        {
+          "id": "ai-p4-t1",
+          "title": "Tool / function calling schemas"
+        },
+        {
+          "id": "ai-p4-t2",
+          "title": "Multi-step workflows & state management"
+        },
+        {
+          "id": "ai-p4-t3",
+          "title": "Safety guardrails, timeouts & permission boundaries"
+        },
+        {
+          "id": "ai-p4-t4",
+          "title": "Streaming UI integration in React"
+        }
+      ],
+      "technologies": [
+        "FastAPI",
+        "React",
+        "Function Calling",
+        "WebSockets / SSE"
+      ],
+      "tasks": [
+        {
+          "id": "ai-p4-task-1",
+          "title": "Define 3 typed tools (search, calculator, calendar lookup) with validation guards",
+          "type": "assignment"
+        },
+        {
+          "id": "ai-p4-task-2",
+          "title": "Stream step-by-step tool status updates cleanly to a React frontend",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "ai-p4-proj-1",
+          "title": "AI Study & Interview Prep Copilot",
+          "level": "major",
+          "description": "Tool-using assistant that queries saved notes, generates practice quizzes, and logs scores."
+        }
+      ],
+      "milestone": "Implement safe tool-calling workflows with clear state transitions and streaming UX.",
+      "resources": [
+        {
+          "title": "Gemini Function Calling Docs",
+          "url": "https://ai.google.dev/gemini-api/docs/function-calling"
+        },
+        {
+          "title": "Model Context Protocol (MCP) Intro",
+          "url": "https://modelcontextprotocol.io/introduction"
+        }
+      ]
+    },
+    {
+      "id": "ai-phase-5",
+      "order": 5,
+      "title": "Phase 5: Evaluation, Cost Control & Production Deployment",
+      "description": "Measure answer quality systematically, monitor latency/cost, and deploy reliably.",
+      "estimatedDuration": "4–5 weeks",
+      "topics": [
+        {
+          "id": "ai-p5-t1",
+          "title": "Automated eval datasets & LLM-as-a-judge checks"
+        },
+        {
+          "id": "ai-p5-t2",
+          "title": "Semantic caching, rate limiting & fallback models"
+        },
+        {
+          "id": "ai-p5-t3",
+          "title": "Tracing, logging & Docker deployment"
+        }
+      ],
+      "technologies": [
+        "Docker",
+        "Pytest",
+        "Redis",
+        "GitHub Actions"
+      ],
+      "tasks": [
+        {
+          "id": "ai-p5-task-1",
+          "title": "Build a 25-prompt regression eval script that runs in CI before merges",
+          "type": "assignment"
+        },
+        {
+          "id": "ai-p5-task-2",
+          "title": "Add response caching and request cost/token logging middleware",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "ai-p5-proj-1",
+          "title": "Evaluated Production AI Web App",
+          "level": "major",
+          "description": "Deployed RAG + tool-calling application complete with automated eval suite and latency telemetry."
+        }
+      ],
+      "milestone": "Ship AI software backed by automated quality evaluations, caching, and monitoring.",
+      "resources": [
+        {
+          "title": "OpenAI Evals & Evaluation Best Practices",
+          "url": "https://platform.openai.com/docs/guides/evals"
+        },
+        {
+          "title": "OWASP Top 10 for LLM Applications",
+          "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+        }
+      ]
+    }
+  ]
+}

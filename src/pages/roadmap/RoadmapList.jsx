@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Map, BookOpen, ArrowRight, Sparkles, Clock } from 'lucide-react';
-import { careerRecommendations } from '../../data/careers';
-import { getRoadmapByCareerId } from '../../data/roadmaps';
+import { useAuth } from '../../context/AuthContext';
+import { PREDEFINED_CAREERS } from '../../data/careerCatalog';
+import { getRoadmapDataByCareerId } from '../../data/roadmaps/index.js';
 import { Card } from '../../components/ui/Card';
 import Badge from '../../components/ui/Badge';
 import { Progress } from '../../components/ui/Progress';
@@ -15,13 +16,17 @@ const experienceOptions = [
   { value: 'advanced', label: 'Advanced' },
 ];
 
-const RoadmapCard = ({ career, roadmap }) => {
-  const totalSkills = roadmap.phases.reduce((acc, phase) => acc + phase.skills.length, 0);
-  const completedSkills = roadmap.phases.reduce((acc, phase) => acc + phase.skills.filter(s => s.completed).length, 0);
-  const progress = totalSkills > 0 ? (completedSkills / totalSkills) * 100 : 0;
+const RoadmapCard = ({ career, roadmap, completedIds }) => {
+  const allItemIds = roadmap.phases.flatMap((phase) => [
+    ...(phase.topics || []).map((t) => (typeof t === 'string' ? t : t.id)),
+    ...(phase.tasks || []).map((t) => (typeof t === 'string' ? t : t.id)),
+  ]);
+  const completedCount = allItemIds.filter((id) => completedIds.has(id)).length;
+  const totalItems = allItemIds.length;
+  const progress = totalItems > 0 ? (completedCount / totalItems) * 100 : 0;
 
   return (
-    <Link to={`/roadmap/${career.id}`} className="group block h-full">
+    <Link to={`/career-roadmap/${career.id}`} className="group block h-full">
       <Card className="card-hover h-full flex flex-col">
         <div className="flex items-start gap-4 mb-4">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 shadow-md shadow-primary-500/20">
@@ -35,7 +40,7 @@ const RoadmapCard = ({ career, roadmap }) => {
           </div>
         </div>
 
-        <p className="text-dark-400 text-sm mb-4 flex-1 line-clamp-2">{roadmap.description}</p>
+        <p className="text-dark-400 text-sm mb-4 flex-1 line-clamp-2">{roadmap.summary}</p>
 
         <div className="mb-4">
           <div className="flex items-center justify-between mb-2">
@@ -58,13 +63,13 @@ const RoadmapCard = ({ career, roadmap }) => {
 
         <div className="grid grid-cols-3 gap-3 pt-4 border-t border-dark-700 text-center">
           <div>
-            <div className="text-sm font-bold font-mono text-emerald-400">
-              ${career.salary.median.toLocaleString()}/yr
+            <div className="text-sm font-bold font-mono text-primary-400">
+              {roadmap.flowchart?.length || roadmap.phases.length} stages
             </div>
-            <div className="text-[11px] text-dark-400">Median Pay</div>
+            <div className="text-[11px] text-dark-400">Flowchart</div>
           </div>
           <div>
-            <div className="text-sm font-bold font-mono text-dark-50">{totalSkills} skills</div>
+            <div className="text-sm font-bold font-mono text-dark-50">{totalItems} items</div>
             <div className="text-[11px] text-dark-400">{roadmap.phases.length} phases</div>
           </div>
           <div>
@@ -77,7 +82,7 @@ const RoadmapCard = ({ career, roadmap }) => {
         </div>
 
         <div className="mt-4 pt-3 border-t border-dark-700/60 flex items-center justify-between">
-          <span className="text-xs font-medium text-primary-400 group-hover:underline">Continue Learning</span>
+          <span className="text-xs font-medium text-primary-400 group-hover:underline">Open Roadmap Flowchart</span>
           <ArrowRight className="w-4 h-4 text-dark-400 group-hover:text-primary-400 group-hover:translate-x-0.5 transition-all" />
         </div>
       </Card>
@@ -86,19 +91,23 @@ const RoadmapCard = ({ career, roadmap }) => {
 };
 
 const RoadmapList = () => {
-  const roadmapCareers = careerRecommendations.filter((c) => getRoadmapByCareerId(c.id));
-  const [selectedRole, setSelectedRole] = useState(roadmapCareers[0]?.id || '');
-  const [experienceLevel, setExperienceLevel] = useState('intermediate');
+  const { user } = useAuth();
+  const roadmapCareers = PREDEFINED_CAREERS.filter((c) => getRoadmapDataByCareerId(c.id));
+  const [selectedRole, setSelectedRole] = useState(
+    user?.selectedCareerId && getRoadmapDataByCareerId(user.selectedCareerId)
+      ? user.selectedCareerId
+      : roadmapCareers[0]?.id || ''
+  );
+  const [experienceLevel, setExperienceLevel] = useState('beginner');
 
   return (
-    <div className="p-6 lg:p-8 max-w-7xl mx-auto">
-      {/* Image 2 SkillSync-Inspired Header & Generator Card */}
+    <div className="p-6 lg:p-8 xl:px-10 w-full">
       <div className="mb-8 animate-slide-up">
         <h1 className="text-3xl sm:text-4xl font-display font-extrabold text-dark-50">
-          Generate Your <span className="gradient-text">Career Roadmap</span>
+          Explore Your <span className="gradient-text">Career Roadmap</span>
         </h1>
         <p className="mt-2 text-dark-400 max-w-2xl">
-          Select your target career goal and experience level to jump into a personalized, AI-powered learning path.
+          Select any of the 8 career paths below to open its interactive visual flowchart, expandable learning phases, projects, and progress tracker.
         </p>
 
         <Card className="mt-6 gradient-border p-6">
@@ -118,9 +127,9 @@ const RoadmapList = () => {
             />
           </div>
           <div className="mt-5 flex justify-center">
-            <Link to={selectedRole ? `/roadmap/${selectedRole}` : '/assessment'}>
+            <Link to={selectedRole ? `/career-roadmap/${selectedRole}` : '/career-recommendations'}>
               <Button size="lg" leftIcon={<Sparkles className="w-4 h-4" />}>
-                Open My Roadmap
+                Generate Roadmap
               </Button>
             </Link>
           </div>
@@ -129,8 +138,16 @@ const RoadmapList = () => {
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {roadmapCareers.map((career) => {
-          const roadmap = getRoadmapByCareerId(career.id);
-          return <RoadmapCard key={career.id} career={career} roadmap={roadmap} />;
+          const roadmap = getRoadmapDataByCareerId(career.id);
+          const completedIds = new Set(user?.roadmapProgress?.[career.id] || []);
+          return (
+            <RoadmapCard
+              key={career.id}
+              career={career}
+              roadmap={roadmap}
+              completedIds={completedIds}
+            />
+          );
         })}
       </div>
 
@@ -139,13 +156,13 @@ const RoadmapList = () => {
           <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-500 to-primary-700 mx-auto mb-4 shadow-lg shadow-primary-500/25">
             <BookOpen className="w-7 h-7 text-white" />
           </div>
-          <h2 className="text-xl font-bold text-dark-50">Don&apos;t see your target career?</h2>
+          <h2 className="text-xl font-bold text-dark-50">Want tailored career matches?</h2>
           <p className="mt-2 text-sm text-dark-400 max-w-md mx-auto">
-            Complete the assessment to unlock personalized roadmaps for all 500+ career paths.
+            Review your skills and interests to see which of these 8 paths match you best.
           </p>
-          <Link to="/assessment">
+          <Link to="/career-recommendations">
             <Button className="mt-6" rightIcon={<ArrowRight className="w-4 h-4" />}>
-              Take Assessment
+              View Career Recommendations
             </Button>
           </Link>
         </Card>

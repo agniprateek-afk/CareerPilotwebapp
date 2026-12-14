@@ -7,6 +7,12 @@ import Landing from './pages/Landing';
 import Login from './pages/auth/Login';
 import Signup from './pages/auth/Signup';
 import Dashboard from './pages/dashboard/Dashboard';
+import {
+  MyProgressView,
+  ProjectsView,
+  ResourcesView,
+  ProfileSettingsView,
+} from './pages/dashboard/DashboardViews';
 import Assessment from './pages/assessment/Assessment';
 import Recommendations from './pages/recommendations/Recommendations';
 import CareerDetail from './pages/recommendations/CareerDetail';
@@ -14,9 +20,8 @@ import RoadmapList from './pages/roadmap/RoadmapList';
 import RoadmapDetail from './pages/roadmap/RoadmapDetail';
 import Onboarding from './pages/onboarding/Onboarding';
 import CareerRecommendations from './pages/onboarding/CareerRecommendations';
-import RoadmapPlaceholder from './pages/onboarding/RoadmapPlaceholder';
-import ExploreCareer from './pages/explore-career/ExploreCareer';
-import RoadmapView from './pages/roadmap/RoadmapView';
+import ExploreCareer from './pages/onboarding/ExploreCareer';
+import CareerRoadmap from './pages/onboarding/CareerRoadmap';
 import './index.css';
 
 const RequireOnboarding = ({ children }) => {
@@ -53,8 +58,8 @@ function App() {
               <Route path="/onboarding" element={<OnboardingRoute />} />
               <Route path="/career-recommendations" element={<CareerRecommendations />} />
               <Route path="/explore-career/:careerId" element={<ExploreCareer />} />
-              <Route path="/career-roadmap/:careerId" element={<RoadmapView />} />
-              <Route path="/roadmap-generator/:careerId" element={<RoadmapPlaceholder />} />
+              <Route path="/career-roadmap/:careerId" element={<CareerRoadmap />} />
+              <Route path="/roadmap-generator/:careerId" element={<CareerRoadmap />} />
               <Route path="/features" element={<div className="p-8 text-center"><h1 className="text-2xl font-bold">Features Page</h1></div>} />
               <Route path="/how-it-works" element={<div className="p-8 text-center"><h1 className="text-2xl font-bold">How It Works Page</h1></div>} />
               <Route path="/pricing" element={<div className="p-8 text-center"><h1 className="text-2xl font-bold">Pricing Page</h1></div>} />
@@ -72,6 +77,11 @@ function App() {
               }
             >
               <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/progress" element={<MyProgressView />} />
+              <Route path="/projects" element={<ProjectsView />} />
+              <Route path="/resources" element={<ResourcesView />} />
+              <Route path="/profile" element={<ProfileSettingsView />} />
+              <Route path="/settings" element={<ProfileSettingsView />} />
               <Route path="/assessment" element={<Assessment />} />
             </Route>
 

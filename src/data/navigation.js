@@ -38,12 +38,13 @@ export const footerLinks = {
 };
 
 export const sidebarNav = [
-  { href: '/dashboard', label: 'Dashboard', icon: 'LayoutDashboard' },
-  { href: '/assessment', label: 'Assessment', icon: 'ClipboardList' },
-  { href: '/recommendations', label: 'Recommendations', icon: 'Target' },
-  { href: '/roadmap', label: 'Roadmap', icon: 'Map' },
-  { href: '/profile', label: 'Profile', icon: 'User' },
-  { href: '/settings', label: 'Settings', icon: 'Settings' },
+  { href: '/dashboard', label: 'Overview', icon: 'LayoutDashboard' },
+  { href: '/roadmap', label: 'My Roadmap', icon: 'Map' },
+  { href: '/progress', label: 'My Progress', icon: 'TrendingUp' },
+  { href: '/projects', label: 'Projects', icon: 'FolderGit2' },
+  { href: '/resources', label: 'Learning Resources', icon: 'BookOpen' },
+  { href: '/career-recommendations', label: 'Career Opportunities', icon: 'Target' },
+  { href: '/profile', label: 'Profile & Settings', icon: 'Settings' },
 ];
 
 export const userMenuItems = [

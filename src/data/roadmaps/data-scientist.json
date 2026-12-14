@@ -1,0 +1,362 @@
+{
+  "careerId": "data-scientist",
+  "title": "Data Scientist Roadmap",
+  "summary": "Develop strong statistical intuition, SQL mastery, Python data analysis, predictive modeling, experimentation, and business storytelling.",
+  "estimatedDuration": "22–26 weeks",
+  "flowchart": [
+    {
+      "id": "ds-node-1",
+      "title": "Python & SQL Foundations",
+      "phaseId": "ds-phase-1",
+      "subtitle": "CTEs, window functions & relational querying"
+    },
+    {
+      "id": "ds-node-2",
+      "title": "Data Wrangling with Pandas",
+      "phaseId": "ds-phase-1",
+      "subtitle": "Merging, reshaping & cleaning real datasets"
+    },
+    {
+      "id": "ds-node-3",
+      "title": "Probability & Statistics",
+      "phaseId": "ds-phase-2",
+      "subtitle": "Distributions, CLT & hypothesis testing"
+    },
+    {
+      "id": "ds-node-4",
+      "title": "A/B Testing & Experimentation",
+      "phaseId": "ds-phase-2",
+      "subtitle": "Power analysis, confidence intervals & product metrics"
+    },
+    {
+      "id": "ds-node-5",
+      "title": "Exploratory Data Visualization",
+      "phaseId": "ds-phase-3",
+      "subtitle": "Matplotlib, Seaborn, Plotly & Streamlit apps"
+    },
+    {
+      "id": "ds-node-6",
+      "title": "Applied Machine Learning & SHAP",
+      "phaseId": "ds-phase-4",
+      "subtitle": "Regression, XGBoost, clustering & explainability"
+    },
+    {
+      "id": "ds-node-7",
+      "title": "Time Series & Data Pipelines",
+      "phaseId": "ds-phase-5",
+      "subtitle": "Forecasting, backtesting & DuckDB workflows"
+    },
+    {
+      "id": "ds-node-8",
+      "title": "Data Storytelling & Case Studies",
+      "phaseId": "ds-phase-5",
+      "subtitle": "Executive insights & portfolio presentations"
+    }
+  ],
+  "phases": [
+    {
+      "id": "ds-phase-1",
+      "order": 1,
+      "title": "Phase 1: Python & SQL for Data Analysis",
+      "description": "Query relational databases cleanly and manipulate datasets efficiently in Python.",
+      "estimatedDuration": "4–5 weeks",
+      "topics": [
+        {
+          "id": "ds-p1-t1",
+          "title": "Python data structures & scripting"
+        },
+        {
+          "id": "ds-p1-t2",
+          "title": "SQL SELECT, JOINs, GROUP BY & CTEs"
+        },
+        {
+          "id": "ds-p1-t3",
+          "title": "SQL Window Functions (RANK, LAG, rolling averages)"
+        },
+        {
+          "id": "ds-p1-t4",
+          "title": "Pandas DataFrames, merging & reshaping"
+        }
+      ],
+      "technologies": [
+        "Python",
+        "PostgreSQL / SQLite",
+        "Pandas",
+        "Jupyter"
+      ],
+      "tasks": [
+        {
+          "id": "ds-p1-task-1",
+          "title": "Solve 20 SQL window function and cohort aggregation queries",
+          "type": "assignment"
+        },
+        {
+          "id": "ds-p1-task-2",
+          "title": "Clean and merge 3 multi-source CSV tables into an analysis-ready DataFrame",
+          "type": "assignment"
+        }
+      ],
+      "projects": [
+        {
+          "id": "ds-p1-proj-1",
+          "title": "Retail Revenue & Customer Cohort SQL Report",
+          "level": "mini",
+          "description": "Analyze order history with SQL CTEs and Pandas to measure monthly retention and top segments."
+        }
+      ],
+      "milestone": "Extract and prepare complex multi-table datasets independently with SQL and Pandas.",
+      "resources": [
+        {
+          "title": "Mode SQL Tutorial",
+          "url": "https://mode.com/sql-tutorial/"
+        },
+        {
+          "title": "Pandas Documentation",
+          "url": "https://pandas.pydata.org/docs/"
+        }
+      ]
+    },
+    {
+      "id": "ds-phase-2",
+      "order": 2,
+      "title": "Phase 2: Probability, Statistics & Experimentation",
+      "description": "Apply descriptive statistics, probability distributions, hypothesis testing, and A/B testing.",
+      "estimatedDuration": "5 weeks",
+      "topics": [
+        {
+          "id": "ds-p2-t1",
+          "title": "Descriptive statistics, variance & sampling"
+        },
+        {
+          "id": "ds-p2-t2",
+          "title": "Probability distributions & Central Limit Theorem"
+        },
+        {
+          "id": "ds-p2-t3",
+          "title": "Confidence intervals & hypothesis tests (t-test, chi-square)"
+        },
+        {
+          "id": "ds-p2-t4",
+          "title": "A/B testing design, sample size & p-value pitfalls"
+        }
+      ],
+      "technologies": [
+        "SciPy",
+        "Statsmodels",
+        "NumPy"
+      ],
+      "tasks": [
+        {
+          "id": "ds-p2-task-1",
+          "title": "Calculate statistical power and minimum sample size for a product A/B test",
+          "type": "assignment"
+        },
+        {
+          "id": "ds-p2-task-2",
+          "title": "Run two-sample t-tests and chi-square independence checks in SciPy",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "ds-p2-proj-1",
+          "title": "Checkout Funnel A/B Experiment Audit",
+          "level": "mini",
+          "description": "Evaluate conversion lift, guardrail metrics, and statistical significance for a simulated product launch."
+        }
+      ],
+      "milestone": "Design sound experiments and avoid false conclusions from noisy data.",
+      "resources": [
+        {
+          "title": "Seeing Theory: Visual Probability & Statistics",
+          "url": "https://seeing-theory.brown.edu/"
+        },
+        {
+          "title": "Statsmodels User Guide",
+          "url": "https://www.statsmodels.org/stable/user-guide.html"
+        }
+      ]
+    },
+    {
+      "id": "ds-phase-3",
+      "order": 3,
+      "title": "Phase 3: Exploratory Data Visualization & Storytelling",
+      "description": "Communicate quantitative patterns clearly through charts, dashboards, and executive summaries.",
+      "estimatedDuration": "3–4 weeks",
+      "topics": [
+        {
+          "id": "ds-p3-t1",
+          "title": "Choosing the right chart for distributions & comparisons"
+        },
+        {
+          "id": "ds-p3-t2",
+          "title": "Matplotlib, Seaborn & interactive Plotly charts"
+        },
+        {
+          "id": "ds-p3-t3",
+          "title": "Outlier detection & missing-data diagnostics"
+        },
+        {
+          "id": "ds-p3-t4",
+          "title": "Writing clear executive insight summaries"
+        }
+      ],
+      "technologies": [
+        "Matplotlib",
+        "Seaborn",
+        "Plotly",
+        "Streamlit"
+      ],
+      "tasks": [
+        {
+          "id": "ds-p3-task-1",
+          "title": "Redesign 3 cluttered charts into clean, annotated visual stories",
+          "type": "assignment"
+        },
+        {
+          "id": "ds-p3-task-2",
+          "title": "Build an interactive metric explorer using Plotly or Streamlit",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "ds-p3-proj-1",
+          "title": "Public Transit / Bike-Share Demand Dashboard",
+          "level": "mini",
+          "description": "Interactive Streamlit dashboard uncovering weather, rush-hour, and seasonal usage patterns."
+        }
+      ],
+      "milestone": "Turn raw EDA findings into clear, decision-ready visual narratives.",
+      "resources": [
+        {
+          "title": "Seaborn Tutorial",
+          "url": "https://seaborn.pydata.org/tutorial.html"
+        },
+        {
+          "title": "Streamlit Documentation",
+          "url": "https://docs.streamlit.io/"
+        }
+      ]
+    },
+    {
+      "id": "ds-phase-4",
+      "order": 4,
+      "title": "Phase 4: Applied Machine Learning & Interpretability",
+      "description": "Build predictive models and explain why predictions happen using feature importance and SHAP.",
+      "estimatedDuration": "5–6 weeks",
+      "topics": [
+        {
+          "id": "ds-p4-t1",
+          "title": "Linear & Logistic Regression diagnostics"
+        },
+        {
+          "id": "ds-p4-t2",
+          "title": "Tree ensembles (Random Forest, XGBoost, LightGBM)"
+        },
+        {
+          "id": "ds-p4-t3",
+          "title": "Clustering & Customer Segmentation"
+        },
+        {
+          "id": "ds-p4-t4",
+          "title": "Model explainability (SHAP values & partial dependence)"
+        }
+      ],
+      "technologies": [
+        "Scikit-learn",
+        "XGBoost",
+        "SHAP"
+      ],
+      "tasks": [
+        {
+          "id": "ds-p4-task-1",
+          "title": "Compare baseline linear models against XGBoost using cross-validation",
+          "type": "assignment"
+        },
+        {
+          "id": "ds-p4-task-2",
+          "title": "Generate global and per-user SHAP explanations for a churn model",
+          "type": "assignment"
+        }
+      ],
+      "projects": [
+        {
+          "id": "ds-p4-proj-1",
+          "title": "Explainable Credit Risk & Churn Case Study",
+          "level": "major",
+          "description": "End-to-end modeling study translating SHAP feature drivers into concrete business actions."
+        }
+      ],
+      "milestone": "Build accurate, interpretable predictive models tied to measurable business metrics.",
+      "resources": [
+        {
+          "title": "An Introduction to Statistical Learning",
+          "url": "https://www.statlearning.com/"
+        },
+        {
+          "title": "SHAP Documentation",
+          "url": "https://shap.readthedocs.io/en/latest/"
+        }
+      ]
+    },
+    {
+      "id": "ds-phase-5",
+      "order": 5,
+      "title": "Phase 5: Time Series, Pipelines & Portfolio Case Studies",
+      "description": "Tackle forecasting problems, reproducible workflows, and interview-ready case studies.",
+      "estimatedDuration": "4–5 weeks",
+      "topics": [
+        {
+          "id": "ds-p5-t1",
+          "title": "Time-series decomposition, seasonality & backtesting"
+        },
+        {
+          "id": "ds-p5-t2",
+          "title": "Reproducible data pipelines (DuckDB / dbt basics)"
+        },
+        {
+          "id": "ds-p5-t3",
+          "title": "Product sense & metric tree case studies"
+        }
+      ],
+      "technologies": [
+        "DuckDB",
+        "Statsmodels",
+        "Scikit-learn",
+        "Git & GitHub"
+      ],
+      "tasks": [
+        {
+          "id": "ds-p5-task-1",
+          "title": "Perform rolling-origin time-series validation without future leakage",
+          "type": "assignment"
+        },
+        {
+          "id": "ds-p5-task-2",
+          "title": "Publish 3 structured case studies with clear Problem → Method → Impact READMEs",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "ds-p5-proj-1",
+          "title": "Weekly Demand Forecasting & KPI Simulator",
+          "level": "major",
+          "description": "Forecast store/product demand with seasonal baselines and present scenario recommendations."
+        }
+      ],
+      "milestone": "Present a cohesive Data Science portfolio combining SQL, statistics, ML, and product impact.",
+      "resources": [
+        {
+          "title": "Forecasting: Principles and Practice",
+          "url": "https://otexts.com/fpp3/"
+        },
+        {
+          "title": "DuckDB Documentation",
+          "url": "https://duckdb.org/docs/"
+        }
+      ]
+    }
+  ]
+}

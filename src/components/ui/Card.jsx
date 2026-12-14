@@ -8,19 +8,19 @@ const Card = forwardRef(({
   ...props
 }, ref) => {
   const variants = {
-    default: 'bg-dark-900/90 border border-dark-700 shadow-sm',
-    elevated: 'bg-dark-900 border border-dark-700 shadow-xl shadow-primary-500/10',
-    outlined: 'bg-transparent border border-dark-600',
-    glass: 'bg-dark-900/80 backdrop-blur-xl border border-dark-700/70',
+    default: 'bg-dark-900 border border-dark-700 shadow-sm',
+    elevated: 'bg-dark-900 border border-dark-700 shadow-lg shadow-black/25',
+    outlined: 'bg-transparent border border-dark-700',
+    glass: 'bg-dark-900/80 backdrop-blur-md border border-dark-700/80',
   };
 
   return (
     <div
       ref={ref}
       className={`
-        rounded-2xl p-6 transition-all duration-300
+        rounded-2xl p-6 transition-all duration-200
         ${variants[variant]}
-        ${hover ? 'hover:border-primary-500/40 hover:bg-dark-900 hover:shadow-xl hover:shadow-primary-500/10' : ''}
+        ${hover ? 'hover:-translate-y-0.5 hover:border-primary-500/35 hover:shadow-lg hover:shadow-primary-500/10' : ''}
         ${className}
       `}
       {...props}

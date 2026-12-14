@@ -1,0 +1,361 @@
+{
+  "careerId": "cybersecurity-analyst",
+  "title": "Cybersecurity Analyst Roadmap",
+  "summary": "Build strong foundations in networking, Linux, web & API security, threat detection, cryptography basics, and defensive labs.",
+  "estimatedDuration": "20–24 weeks",
+  "flowchart": [
+    {
+      "id": "sec-node-1",
+      "title": "Networking & TCP/IP Fundamentals",
+      "phaseId": "sec-phase-1",
+      "subtitle": "OSI layers, DNS, ports & Wireshark captures"
+    },
+    {
+      "id": "sec-node-2",
+      "title": "Linux & OS Internals",
+      "phaseId": "sec-phase-1",
+      "subtitle": "Permissions, systemd, firewalls & host hardening"
+    },
+    {
+      "id": "sec-node-3",
+      "title": "Security Principles & Cryptography",
+      "phaseId": "sec-phase-2",
+      "subtitle": "CIA triad, PKI, TLS certificates & Argon2"
+    },
+    {
+      "id": "sec-node-4",
+      "title": "Web Security & OWASP Top 10",
+      "phaseId": "sec-phase-3",
+      "subtitle": "SQLi, XSS, IDOR & broken access control fixes"
+    },
+    {
+      "id": "sec-node-5",
+      "title": "Vulnerability Scanning & Burp Suite",
+      "phaseId": "sec-phase-3",
+      "subtitle": "OWASP ZAP, Juice Shop labs & remediation reports"
+    },
+    {
+      "id": "sec-node-6",
+      "title": "SOC Monitoring & Log Analysis",
+      "phaseId": "sec-phase-4",
+      "subtitle": "SIEM rules, brute-force detection & log parsing"
+    },
+    {
+      "id": "sec-node-7",
+      "title": "Incident Response & MITRE ATT&CK",
+      "phaseId": "sec-phase-4",
+      "subtitle": "Alert triage, threat mapping & playbooks"
+    },
+    {
+      "id": "sec-node-8",
+      "title": "Cloud IAM & DevSecOps Automation",
+      "phaseId": "sec-phase-5",
+      "subtitle": "Least-privilege IAM, Trivy & CI security scans"
+    }
+  ],
+  "phases": [
+    {
+      "id": "sec-phase-1",
+      "order": 1,
+      "title": "Phase 1: Computer Networks & Linux Foundations",
+      "description": "Understand how packets travel across networks and how to administer Linux systems safely.",
+      "estimatedDuration": "4–5 weeks",
+      "topics": [
+        {
+          "id": "sec-p1-t1",
+          "title": "OSI & TCP/IP models, IPv4, subnets & ports"
+        },
+        {
+          "id": "sec-p1-t2",
+          "title": "DNS, DHCP, HTTP/HTTPS & TLS handshakes"
+        },
+        {
+          "id": "sec-p1-t3",
+          "title": "Linux file permissions, processes & systemd"
+        },
+        {
+          "id": "sec-p1-t4",
+          "title": "Packet inspection with Wireshark & tcpdump"
+        }
+      ],
+      "technologies": [
+        "Linux (Ubuntu/Kali)",
+        "Wireshark",
+        "tcpdump",
+        "Bash"
+      ],
+      "tasks": [
+        {
+          "id": "sec-p1-task-1",
+          "title": "Capture and inspect DNS, HTTP, and TLS handshake packets in Wireshark",
+          "type": "assignment"
+        },
+        {
+          "id": "sec-p1-task-2",
+          "title": "Audit Linux file permissions, open ports (ss/netstat), and SSH config",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "sec-p1-proj-1",
+          "title": "Hardened Linux VM Baseline Lab",
+          "level": "mini",
+          "description": "Configure UFW firewall rules, key-only SSH, fail2ban, and document the security checklist."
+        }
+      ],
+      "milestone": "Read packet captures and lock down a Linux host with minimal exposed attack surface.",
+      "resources": [
+        {
+          "title": "Linux Journey",
+          "url": "https://linuxjourney.com/"
+        },
+        {
+          "title": "Wireshark User Guide",
+          "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+        }
+      ]
+    },
+    {
+      "id": "sec-phase-2",
+      "order": 2,
+      "title": "Phase 2: Security Principles & Applied Cryptography",
+      "description": "Learn core security models, hashing, encryption, TLS certificates, and identity concepts.",
+      "estimatedDuration": "3–4 weeks",
+      "topics": [
+        {
+          "id": "sec-p2-t1",
+          "title": "CIA Triad, least privilege & defense in depth"
+        },
+        {
+          "id": "sec-p2-t2",
+          "title": "Symmetric vs Asymmetric encryption & PKI"
+        },
+        {
+          "id": "sec-p2-t3",
+          "title": "Password hashing (Argon2/bcrypt) & digital signatures"
+        },
+        {
+          "id": "sec-p2-t4",
+          "title": "OAuth2, MFA & session management risks"
+        }
+      ],
+      "technologies": [
+        "OpenSSL",
+        "Python",
+        "SSH / TLS"
+      ],
+      "tasks": [
+        {
+          "id": "sec-p2-task-1",
+          "title": "Inspect X.509 certificate chains and verify signatures using OpenSSL",
+          "type": "assignment"
+        },
+        {
+          "id": "sec-p2-task-2",
+          "title": "Compare salted Argon2 hashing against unsalted SHA-256 in Python",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "sec-p2-proj-1",
+          "title": "TLS & Certificate Health Checker Script",
+          "level": "mini",
+          "description": "Python tool that inspects domain TLS versions, cipher suites, and certificate expiration dates."
+        }
+      ],
+      "milestone": "Apply cryptography and identity principles accurately without rolling unsafe custom crypto.",
+      "resources": [
+        {
+          "title": "NIST Cybersecurity Framework",
+          "url": "https://www.nist.gov/cyberframework"
+        },
+        {
+          "title": "How HTTPS Works",
+          "url": "https://howhttps.works/"
+        }
+      ]
+    },
+    {
+      "id": "sec-phase-3",
+      "order": 3,
+      "title": "Phase 3: Web Application & API Security (OWASP)",
+      "description": "Identify, reproduce, and remediate the most common web and API vulnerabilities.",
+      "estimatedDuration": "5 weeks",
+      "topics": [
+        {
+          "id": "sec-p3-t1",
+          "title": "Broken Access Control & IDOR vulnerabilities"
+        },
+        {
+          "id": "sec-p3-t2",
+          "title": "SQL Injection & parameterized query fixes"
+        },
+        {
+          "id": "sec-p3-t3",
+          "title": "XSS, CSRF & Content Security Policy (CSP)"
+        },
+        {
+          "id": "sec-p3-t4",
+          "title": "Security scanning with OWASP ZAP & Burp Suite"
+        }
+      ],
+      "technologies": [
+        "OWASP ZAP",
+        "Burp Suite Community",
+        "Chrome DevTools"
+      ],
+      "tasks": [
+        {
+          "id": "sec-p3-task-1",
+          "title": "Complete SQLi, XSS, and Broken Access Control labs in a local legal sandbox",
+          "type": "assignment"
+        },
+        {
+          "id": "sec-p3-task-2",
+          "title": "Write developer-friendly remediation notes for each discovered vulnerability",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "sec-p3-proj-1",
+          "title": "OWASP Juice Shop Vulnerability & Patch Report",
+          "level": "major",
+          "description": "Perform an authorized assessment on OWASP Juice Shop and publish a structured remediation report."
+        }
+      ],
+      "milestone": "Spot OWASP Top 10 flaws in web apps and explain exact code-level fixes.",
+      "resources": [
+        {
+          "title": "PortSwigger Web Security Academy",
+          "url": "https://portswigger.net/web-security"
+        },
+        {
+          "title": "OWASP Top 10 Project",
+          "url": "https://owasp.org/www-project-top-ten/"
+        }
+      ]
+    },
+    {
+      "id": "sec-phase-4",
+      "order": 4,
+      "title": "Phase 4: SOC Monitoring, Log Analysis & Incident Response",
+      "description": "Detect suspicious behavior in logs, triage alerts, and follow incident response playbooks.",
+      "estimatedDuration": "4–5 weeks",
+      "topics": [
+        {
+          "id": "sec-p4-t1",
+          "title": "SIEM concepts, log ingestion & correlation rules"
+        },
+        {
+          "id": "sec-p4-t2",
+          "title": "Windows/Linux event logs & brute-force detection"
+        },
+        {
+          "id": "sec-p4-t3",
+          "title": "MITRE ATT&CK framework & threat intelligence"
+        },
+        {
+          "id": "sec-p4-t4",
+          "title": "Incident response lifecycle (Preparation → Recovery)"
+        }
+      ],
+      "technologies": [
+        "Wazuh / Elastic SIEM",
+        "Python",
+        "Sigma Rules"
+      ],
+      "tasks": [
+        {
+          "id": "sec-p4-task-1",
+          "title": "Write a Python parser to extract suspicious IPs and spikes from auth/nginx logs",
+          "type": "assignment"
+        },
+        {
+          "id": "sec-p4-task-2",
+          "title": "Map 5 sample attack behaviors to MITRE ATT&CK tactics and techniques",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "sec-p4-proj-1",
+          "title": "Mini-SOC Log Triage & Alert Pipeline",
+          "level": "major",
+          "description": "Ingest simulated web and SSH logs, trigger alert rules, and write an incident triage summary."
+        }
+      ],
+      "milestone": "Investigate security logs, classify alerts accurately, and follow structured triage playbooks.",
+      "resources": [
+        {
+          "title": "MITRE ATT&CK Matrix",
+          "url": "https://attack.mitre.org/"
+        },
+        {
+          "title": "Wazuh Documentation",
+          "url": "https://documentation.wazuh.com/"
+        }
+      ]
+    },
+    {
+      "id": "sec-phase-5",
+      "order": 5,
+      "title": "Phase 5: Cloud Security & Security Automation",
+      "description": "Secure cloud IAM, storage, containers, and automate security checks in CI pipelines.",
+      "estimatedDuration": "4 weeks",
+      "topics": [
+        {
+          "id": "sec-p5-t1",
+          "title": "Cloud IAM least-privilege policies & secret scanning"
+        },
+        {
+          "id": "sec-p5-t2",
+          "title": "Container image scanning & dependency audits"
+        },
+        {
+          "id": "sec-p5-t3",
+          "title": "Automated security checks in GitHub Actions"
+        }
+      ],
+      "technologies": [
+        "AWS IAM",
+        "Trivy",
+        "GitHub Actions",
+        "Python"
+      ],
+      "tasks": [
+        {
+          "id": "sec-p5-task-1",
+          "title": "Scan a Docker container and npm/pip dependencies with Trivy",
+          "type": "assignment"
+        },
+        {
+          "id": "sec-p5-task-2",
+          "title": "Audit a sample IAM JSON policy for overly permissive wildcards",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "sec-p5-proj-1",
+          "title": "DevSecOps CI Pipeline Template",
+          "level": "major",
+          "description": "GitHub Actions pipeline running secret scanning, dependency checks, and container CVE scans."
+        }
+      ],
+      "milestone": "Combine defensive cloud hygiene and automated security checks for entry-level security roles.",
+      "resources": [
+        {
+          "title": "AWS Security Best Practices",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+        },
+        {
+          "title": "Trivy Security Scanner Docs",
+          "url": "https://aquasecurity.github.io/trivy/"
+        }
+      ]
+    }
+  ]
+}

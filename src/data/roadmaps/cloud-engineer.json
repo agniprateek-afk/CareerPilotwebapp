@@ -1,0 +1,365 @@
+{
+  "careerId": "cloud-engineer",
+  "title": "Cloud Engineer Roadmap",
+  "summary": "Master Linux, cloud networking, core AWS/GCP services, Docker containers, Terraform Infrastructure as Code, CI/CD, and observability.",
+  "estimatedDuration": "20–24 weeks",
+  "flowchart": [
+    {
+      "id": "cl-node-1",
+      "title": "Linux, Bash & Networking",
+      "phaseId": "cl-phase-1",
+      "subtitle": "Shell automation, CIDR, DNS & Nginx proxies"
+    },
+    {
+      "id": "cl-node-2",
+      "title": "Core Cloud Services (AWS)",
+      "phaseId": "cl-phase-2",
+      "subtitle": "Compute, S3 object storage & managed RDS"
+    },
+    {
+      "id": "cl-node-3",
+      "title": "VPC Networking & IAM Security",
+      "phaseId": "cl-phase-2",
+      "subtitle": "Subnets, security groups & least-privilege IAM"
+    },
+    {
+      "id": "cl-node-4",
+      "title": "Docker & Containerization",
+      "phaseId": "cl-phase-3",
+      "subtitle": "Multi-stage Dockerfiles & Docker Compose"
+    },
+    {
+      "id": "cl-node-5",
+      "title": "Kubernetes Orchestration",
+      "phaseId": "cl-phase-3",
+      "subtitle": "Pods, Deployments, Services & health probes"
+    },
+    {
+      "id": "cl-node-6",
+      "title": "Infrastructure as Code (Terraform)",
+      "phaseId": "cl-phase-4",
+      "subtitle": "Modules, state locking & reproducible stacks"
+    },
+    {
+      "id": "cl-node-7",
+      "title": "CI/CD Pipelines (GitHub Actions)",
+      "phaseId": "cl-phase-4",
+      "subtitle": "Automated builds, OIDC auth & deployments"
+    },
+    {
+      "id": "cl-node-8",
+      "title": "Observability, SRE & Cloud Projects",
+      "phaseId": "cl-phase-5",
+      "subtitle": "Prometheus, Grafana, SLOs & FinOps"
+    }
+  ],
+  "phases": [
+    {
+      "id": "cl-phase-1",
+      "order": 1,
+      "title": "Phase 1: Linux, Bash Scripting & Networking",
+      "description": "Build fluency with Linux administration, shell automation, DNS, HTTP, and firewalls.",
+      "estimatedDuration": "4 weeks",
+      "topics": [
+        {
+          "id": "cl-p1-t1",
+          "title": "Linux filesystem, users, services & systemd"
+        },
+        {
+          "id": "cl-p1-t2",
+          "title": "Bash scripting, pipes & cron automation"
+        },
+        {
+          "id": "cl-p1-t3",
+          "title": "IP addressing, CIDR subnets, DNS & load balancing"
+        },
+        {
+          "id": "cl-p1-t4",
+          "title": "Reverse proxies & TLS with Nginx"
+        }
+      ],
+      "technologies": [
+        "Linux",
+        "Bash",
+        "Nginx",
+        "SSH",
+        "Git"
+      ],
+      "tasks": [
+        {
+          "id": "cl-p1-task-1",
+          "title": "Write a Bash backup & disk-health script scheduled with cron",
+          "type": "assignment"
+        },
+        {
+          "id": "cl-p1-task-2",
+          "title": "Configure Nginx as a reverse proxy routing traffic to a local app server",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "cl-p1-proj-1",
+          "title": "Automated Linux Server Bootstrap Script",
+          "level": "mini",
+          "description": "Idempotent shell setup script configuring users, firewall rules, and Nginx reverse proxy."
+        }
+      ],
+      "milestone": "Administer Linux environments comfortably and troubleshoot DNS/routing issues.",
+      "resources": [
+        {
+          "title": "The Linux Command Line",
+          "url": "https://linuxcommand.org/"
+        },
+        {
+          "title": "Nginx Beginner Guide",
+          "url": "https://nginx.org/en/docs/beginners_guide.html"
+        }
+      ]
+    },
+    {
+      "id": "cl-phase-2",
+      "order": 2,
+      "title": "Phase 2: Core Cloud Services & Networking (AWS)",
+      "description": "Understand IAM, VPC subnets, compute instances, object storage, and managed databases.",
+      "estimatedDuration": "5 weeks",
+      "topics": [
+        {
+          "id": "cl-p2-t1",
+          "title": "IAM users, roles, policies & billing alarms"
+        },
+        {
+          "id": "cl-p2-t2",
+          "title": "VPCs, public/private subnets, NAT & security groups"
+        },
+        {
+          "id": "cl-p2-t3",
+          "title": "Compute (EC2 / Cloud Run) & Object Storage (S3)"
+        },
+        {
+          "id": "cl-p2-t4",
+          "title": "Managed RDS databases & CloudFront CDN"
+        }
+      ],
+      "technologies": [
+        "AWS (IAM, VPC, EC2, S3, RDS)",
+        "AWS CLI"
+      ],
+      "tasks": [
+        {
+          "id": "cl-p2-task-1",
+          "title": "Set up an AWS free-tier account with MFA and a zero-spend billing alert",
+          "type": "checklist"
+        },
+        {
+          "id": "cl-p2-task-2",
+          "title": "Design a VPC diagram separating public load balancer and private database tiers",
+          "type": "assignment"
+        }
+      ],
+      "projects": [
+        {
+          "id": "cl-p2-proj-1",
+          "title": "Static Web App + S3 + CDN Architecture",
+          "level": "mini",
+          "description": "Host a React build on object storage behind HTTPS CDN caching with least-privilege bucket policies."
+        }
+      ],
+      "milestone": "Architect secure multi-tier cloud networks and configure core cloud storage and compute.",
+      "resources": [
+        {
+          "title": "AWS Skill Builder & Free Training",
+          "url": "https://aws.amazon.com/training/digital/"
+        },
+        {
+          "title": "AWS VPC User Guide",
+          "url": "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+        }
+      ]
+    },
+    {
+      "id": "cl-phase-3",
+      "order": 3,
+      "title": "Phase 3: Docker & Container Orchestration",
+      "description": "Package applications into slim containers and understand Kubernetes scheduling concepts.",
+      "estimatedDuration": "4–5 weeks",
+      "topics": [
+        {
+          "id": "cl-p3-t1",
+          "title": "Dockerfiles, layers & multi-stage builds"
+        },
+        {
+          "id": "cl-p3-t2",
+          "title": "Docker Compose networking & volumes"
+        },
+        {
+          "id": "cl-p3-t3",
+          "title": "Kubernetes Pods, Deployments, Services & Ingress"
+        },
+        {
+          "id": "cl-p3-t4",
+          "title": "ConfigMaps, Secrets & readiness probes"
+        }
+      ],
+      "technologies": [
+        "Docker",
+        "Docker Compose",
+        "Kubernetes (kind / minikube)"
+      ],
+      "tasks": [
+        {
+          "id": "cl-p3-task-1",
+          "title": "Shrink a Node/Python Docker image size by 50%+ using multi-stage builds",
+          "type": "assignment"
+        },
+        {
+          "id": "cl-p3-task-2",
+          "title": "Deploy a 2-service app on local Kubernetes with liveness and readiness probes",
+          "type": "assignment"
+        }
+      ],
+      "projects": [
+        {
+          "id": "cl-p3-proj-1",
+          "title": "Multi-Service Kubernetes Local Cluster",
+          "level": "major",
+          "description": "Run frontend, API, and Postgres on local K8s with persistent volumes and rolling updates."
+        }
+      ],
+      "milestone": "Containerize apps cleanly and deploy resilient workloads on Kubernetes.",
+      "resources": [
+        {
+          "title": "Docker Official Guides",
+          "url": "https://docs.docker.com/guides/"
+        },
+        {
+          "title": "Kubernetes Basics Tutorial",
+          "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/"
+        }
+      ]
+    },
+    {
+      "id": "cl-phase-4",
+      "order": 4,
+      "title": "Phase 4: Infrastructure as Code (Terraform) & CI/CD",
+      "description": "Automate infrastructure provisioning and continuous deployment safely.",
+      "estimatedDuration": "4–5 weeks",
+      "topics": [
+        {
+          "id": "cl-p4-t1",
+          "title": "Terraform providers, state, variables & modules"
+        },
+        {
+          "id": "cl-p4-t2",
+          "title": "Plan/apply workflows & remote state locking"
+        },
+        {
+          "id": "cl-p4-t3",
+          "title": "CI/CD pipelines in GitHub Actions"
+        },
+        {
+          "id": "cl-p4-t4",
+          "title": "OIDC keyless cloud auth from CI runners"
+        }
+      ],
+      "technologies": [
+        "Terraform",
+        "GitHub Actions",
+        "AWS / GCP"
+      ],
+      "tasks": [
+        {
+          "id": "cl-p4-task-1",
+          "title": "Write reusable Terraform modules for a VPC + compute + storage stack",
+          "type": "assignment"
+        },
+        {
+          "id": "cl-p4-task-2",
+          "title": "Automate terraform fmt, validate, and plan on pull requests",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "cl-p4-proj-1",
+          "title": "Terraform-Managed Cloud API Stack",
+          "level": "major",
+          "description": "Provision networking, container registry, and service deployment reproducibly via Terraform and CI."
+        }
+      ],
+      "milestone": "Provision and tear down cloud environments repeatably from version-controlled IaC.",
+      "resources": [
+        {
+          "title": "HashiCorp Terraform Tutorials",
+          "url": "https://developer.hashicorp.com/terraform/tutorials"
+        },
+        {
+          "title": "GitHub Actions Docs",
+          "url": "https://docs.github.com/en/actions"
+        }
+      ]
+    },
+    {
+      "id": "cl-phase-5",
+      "order": 5,
+      "title": "Phase 5: Observability, Reliability & FinOps",
+      "description": "Monitor system health with metrics, logs, alerts, and cloud cost controls.",
+      "estimatedDuration": "3–4 weeks",
+      "topics": [
+        {
+          "id": "cl-p5-t1",
+          "title": "Metrics & dashboards (Prometheus & Grafana)"
+        },
+        {
+          "id": "cl-p5-t2",
+          "title": "Centralized logging & alert thresholds"
+        },
+        {
+          "id": "cl-p5-t3",
+          "title": "SLIs, SLOs, backups & disaster recovery basics"
+        },
+        {
+          "id": "cl-p5-t4",
+          "title": "Cloud cost tagging & autoscaling policies"
+        }
+      ],
+      "technologies": [
+        "Prometheus",
+        "Grafana",
+        "CloudWatch",
+        "Python"
+      ],
+      "tasks": [
+        {
+          "id": "cl-p5-task-1",
+          "title": "Set up a Prometheus + Grafana dashboard tracking request rate, errors, and latency",
+          "type": "assignment"
+        },
+        {
+          "id": "cl-p5-task-2",
+          "title": "Document an SLO and incident runbook for high API error rate",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "cl-p5-proj-1",
+          "title": "Observable Cloud Service with Auto-Dashboards",
+          "level": "major",
+          "description": "Complete cloud project featuring IaC provisioning, CI/CD deploy, and live Prometheus/Grafana metrics."
+        }
+      ],
+      "milestone": "Operate cloud workloads with full visibility into performance, reliability, and cost.",
+      "resources": [
+        {
+          "title": "Prometheus Getting Started",
+          "url": "https://prometheus.io/docs/prometheus/latest/getting_started/"
+        },
+        {
+          "title": "Google SRE Book (Free Online)",
+          "url": "https://sre.google/sre-book/table-of-contents/"
+        }
+      ]
+    }
+  ]
+}

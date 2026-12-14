@@ -1,0 +1,397 @@
+{
+  "careerId": "full-stack-developer",
+  "title": "Full Stack Developer Roadmap",
+  "summary": "Go from web fundamentals and React interfaces to relational databases, secure APIs, testing, and production cloud deployment.",
+  "estimatedDuration": "20–26 weeks",
+  "flowchart": [
+    {
+      "id": "fs-node-1",
+      "title": "HTML, CSS & Git Fundamentals",
+      "phaseId": "fs-phase-1",
+      "subtitle": "Semantic markup, responsive layouts & version control"
+    },
+    {
+      "id": "fs-node-2",
+      "title": "Modern JavaScript (ES6+)",
+      "phaseId": "fs-phase-1",
+      "subtitle": "Async/await, closures, DOM & fetch APIs"
+    },
+    {
+      "id": "fs-node-3",
+      "title": "React & TypeScript",
+      "phaseId": "fs-phase-2",
+      "subtitle": "Components, hooks, routing & type-safe UI"
+    },
+    {
+      "id": "fs-node-4",
+      "title": "Backend APIs (Node.js / Express)",
+      "phaseId": "fs-phase-3",
+      "subtitle": "REST endpoints, validation & middleware"
+    },
+    {
+      "id": "fs-node-5",
+      "title": "PostgreSQL & Relational Databases",
+      "phaseId": "fs-phase-3",
+      "subtitle": "Schema design, joins, indexes & ORMs"
+    },
+    {
+      "id": "fs-node-6",
+      "title": "Authentication & Web Security",
+      "phaseId": "fs-phase-4",
+      "subtitle": "Sessions, JWT, RBAC & OWASP protections"
+    },
+    {
+      "id": "fs-node-7",
+      "title": "Testing, Docker & CI/CD",
+      "phaseId": "fs-phase-5",
+      "subtitle": "Vitest, Playwright, containers & GitHub Actions"
+    },
+    {
+      "id": "fs-node-8",
+      "title": "Full Stack Projects & Portfolio",
+      "phaseId": "fs-phase-5",
+      "subtitle": "Deployed capstone & interview readiness"
+    }
+  ],
+  "phases": [
+    {
+      "id": "fs-phase-1",
+      "order": 1,
+      "title": "Phase 1: Web Foundations & Modern JavaScript",
+      "description": "Build solid semantic HTML, responsive CSS layouts, and asynchronous JavaScript fluency.",
+      "estimatedDuration": "4 weeks",
+      "topics": [
+        {
+          "id": "fs-p1-t1",
+          "title": "Semantic HTML5 & Accessibility"
+        },
+        {
+          "id": "fs-p1-t2",
+          "title": "CSS Flexbox, Grid & Responsive Design"
+        },
+        {
+          "id": "fs-p1-t3",
+          "title": "JavaScript ES6+, Closures & Async/Await"
+        },
+        {
+          "id": "fs-p1-t4",
+          "title": "Git & GitHub branching workflows"
+        }
+      ],
+      "technologies": [
+        "HTML5",
+        "CSS3",
+        "Tailwind CSS",
+        "JavaScript ES6+",
+        "Git"
+      ],
+      "tasks": [
+        {
+          "id": "fs-p1-task-1",
+          "title": "Build a responsive 3-section landing page using CSS Grid and Flexbox",
+          "type": "assignment"
+        },
+        {
+          "id": "fs-p1-task-2",
+          "title": "Practice fetch, promises, and error handling with a public REST API",
+          "type": "assignment"
+        },
+        {
+          "id": "fs-p1-task-3",
+          "title": "Push clean feature-branch commits and pull requests on GitHub",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "fs-p1-proj-1",
+          "title": "Interactive Weather & Travel Planner",
+          "level": "mini",
+          "description": "Responsive web app fetching live forecast data with saved favorite cities in localStorage."
+        }
+      ],
+      "milestone": "Build mobile-first static & API-connected web pages with clean version control.",
+      "resources": [
+        {
+          "title": "MDN Web Docs: Learn Web Development",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn"
+        },
+        {
+          "title": "JavaScript.info Modern Tutorial",
+          "url": "https://javascript.info/"
+        }
+      ]
+    },
+    {
+      "id": "fs-phase-2",
+      "order": 2,
+      "title": "Phase 2: Frontend Architecture with React & TypeScript",
+      "description": "Master component composition, React hooks, client-side routing, and type-safe UI code.",
+      "estimatedDuration": "4–5 weeks",
+      "topics": [
+        {
+          "id": "fs-p2-t1",
+          "title": "React components, props, and state"
+        },
+        {
+          "id": "fs-p2-t2",
+          "title": "Hooks (useState, useEffect, custom hooks)"
+        },
+        {
+          "id": "fs-p2-t3",
+          "title": "React Router & protected layouts"
+        },
+        {
+          "id": "fs-p2-t4",
+          "title": "TypeScript interfaces & form validation"
+        }
+      ],
+      "technologies": [
+        "React",
+        "TypeScript",
+        "React Router",
+        "Tailwind CSS",
+        "Vite"
+      ],
+      "tasks": [
+        {
+          "id": "fs-p2-task-1",
+          "title": "Build reusable form input, modal, and filter components in React",
+          "type": "assignment"
+        },
+        {
+          "id": "fs-p2-task-2",
+          "title": "Convert a multi-page React app to strict TypeScript types",
+          "type": "assignment"
+        },
+        {
+          "id": "fs-p2-task-3",
+          "title": "Handle loading, empty, and error UI states cleanly on API fetches",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "fs-p2-proj-1",
+          "title": "Kanban Study Board",
+          "level": "mini",
+          "description": "Multi-column task board with filtering, priority tags, and persistent local state."
+        }
+      ],
+      "milestone": "Architect modular, type-safe React applications with client-side routing.",
+      "resources": [
+        {
+          "title": "React Official Documentation",
+          "url": "https://react.dev/learn"
+        },
+        {
+          "title": "TypeScript Handbook",
+          "url": "https://www.typescriptlang.org/docs/handbook/intro.html"
+        }
+      ]
+    },
+    {
+      "id": "fs-phase-3",
+      "order": 3,
+      "title": "Phase 3: Backend APIs & Relational Databases",
+      "description": "Build structured server endpoints and model relational data in PostgreSQL.",
+      "estimatedDuration": "5–6 weeks",
+      "topics": [
+        {
+          "id": "fs-p3-t1",
+          "title": "Node.js & Express (or FastAPI) REST APIs"
+        },
+        {
+          "id": "fs-p3-t2",
+          "title": "Request validation & error middleware"
+        },
+        {
+          "id": "fs-p3-t3",
+          "title": "PostgreSQL schema design, joins & indexes"
+        },
+        {
+          "id": "fs-p3-t4",
+          "title": "ORM workflows (Prisma / SQLAlchemy)"
+        }
+      ],
+      "technologies": [
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "Prisma",
+        "Postman"
+      ],
+      "tasks": [
+        {
+          "id": "fs-p3-task-1",
+          "title": "Design a normalized 3-table schema (users, projects, tasks) with foreign keys",
+          "type": "assignment"
+        },
+        {
+          "id": "fs-p3-task-2",
+          "title": "Implement CRUD endpoints with Zod/Pydantic payload validation",
+          "type": "assignment"
+        },
+        {
+          "id": "fs-p3-task-3",
+          "title": "Write pagination, sorting, and parameterized SQL queries",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "fs-p3-proj-1",
+          "title": "Campus Event & Registration API",
+          "level": "mini",
+          "description": "REST API backed by PostgreSQL supporting event creation, capacity limits, and registrations."
+        }
+      ],
+      "milestone": "Create well-structured, validated REST APIs connected to a relational database.",
+      "resources": [
+        {
+          "title": "Express.js Guide",
+          "url": "https://expressjs.com/en/guide/routing.html"
+        },
+        {
+          "title": "PostgreSQL Tutorial",
+          "url": "https://www.postgresql.org/docs/current/tutorial.html"
+        }
+      ]
+    },
+    {
+      "id": "fs-phase-4",
+      "order": 4,
+      "title": "Phase 4: Authentication, Security & Full-Stack Integration",
+      "description": "Connect frontend and backend securely with sessions/JWT, role checks, and file/media flows.",
+      "estimatedDuration": "4 weeks",
+      "topics": [
+        {
+          "id": "fs-p4-t1",
+          "title": "Password hashing (bcrypt/Argon2) & JWT/Cookie sessions"
+        },
+        {
+          "id": "fs-p4-t2",
+          "title": "Role-based authorization & CORS configuration"
+        },
+        {
+          "id": "fs-p4-t3",
+          "title": "Connecting React frontend to backend APIs"
+        },
+        {
+          "id": "fs-p4-t4",
+          "title": "OWASP web security basics (XSS, CSRF, SQLi)"
+        }
+      ],
+      "technologies": [
+        "JWT / HTTP-Only Cookies",
+        "bcrypt",
+        "CORS",
+        "React Query"
+      ],
+      "tasks": [
+        {
+          "id": "fs-p4-task-1",
+          "title": "Implement signup, login, logout, and protected route middleware",
+          "type": "assignment"
+        },
+        {
+          "id": "fs-p4-task-2",
+          "title": "Configure environment variables cleanly without committing secrets",
+          "type": "checklist"
+        },
+        {
+          "id": "fs-p4-task-3",
+          "title": "Audit endpoints for SQL injection and unauthorized resource access",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "fs-p4-proj-1",
+          "title": "Student Internship Tracker (Full Stack)",
+          "level": "major",
+          "description": "Authenticated React + Express + PostgreSQL app to track internship applications, statuses, and notes."
+        }
+      ],
+      "milestone": "Ship an end-to-end authenticated web application with secure database persistence.",
+      "resources": [
+        {
+          "title": "OWASP Top 10 Web Security",
+          "url": "https://owasp.org/www-project-top-ten/"
+        },
+        {
+          "title": "MDN HTTP Cookies & Auth",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies"
+        }
+      ]
+    },
+    {
+      "id": "fs-phase-5",
+      "order": 5,
+      "title": "Phase 5: Testing, Docker & Production Deployment",
+      "description": "Automate tests, containerize full-stack services, and deploy to production with CI/CD.",
+      "estimatedDuration": "3–4 weeks",
+      "topics": [
+        {
+          "id": "fs-p5-t1",
+          "title": "Unit & End-to-End testing (Vitest & Playwright)"
+        },
+        {
+          "id": "fs-p5-t2",
+          "title": "Docker & Docker Compose for local/prod parity"
+        },
+        {
+          "id": "fs-p5-t3",
+          "title": "CI/CD pipelines with GitHub Actions"
+        },
+        {
+          "id": "fs-p5-t4",
+          "title": "Production hosting & environment management"
+        }
+      ],
+      "technologies": [
+        "Vitest",
+        "Playwright",
+        "Docker",
+        "GitHub Actions",
+        "Netlify / Render"
+      ],
+      "tasks": [
+        {
+          "id": "fs-p5-task-1",
+          "title": "Write integration tests for core auth and CRUD API routes",
+          "type": "assignment"
+        },
+        {
+          "id": "fs-p5-task-2",
+          "title": "Create a Docker Compose setup running frontend, backend, and Postgres together",
+          "type": "assignment"
+        },
+        {
+          "id": "fs-p5-task-3",
+          "title": "Set up a GitHub Actions workflow that runs lint, tests, and build on every PR",
+          "type": "checklist"
+        }
+      ],
+      "projects": [
+        {
+          "id": "fs-p5-proj-1",
+          "title": "Peer Code Review & Mentorship Platform",
+          "level": "major",
+          "description": "Deployed full-stack capstone with automated tests, CI checks, and clean README architecture docs."
+        }
+      ],
+      "milestone": "Deploy a tested, CI-verified full-stack capstone ready for internship and placement interviews.",
+      "resources": [
+        {
+          "title": "Playwright Testing Docs",
+          "url": "https://playwright.dev/docs/intro"
+        },
+        {
+          "title": "GitHub Actions Quickstart",
+          "url": "https://docs.github.com/en/actions/quickstart"
+        }
+      ]
+    }
+  ]
+}

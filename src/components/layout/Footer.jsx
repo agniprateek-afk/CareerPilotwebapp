@@ -14,7 +14,7 @@ const Footer = () => {
 
   return (
     <footer className="bg-dark-950 border-t border-dark-700" role="contentinfo">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <div className="w-full px-4 sm:px-6 lg:px-10 py-12 lg:py-16">
         <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-5">
           <div className="col-span-2 lg:col-span-1">
             <Link to="/" className="flex items-center gap-2.5" aria-label="CareerPilot Home">
