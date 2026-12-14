@@ -1,20 +1,62 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { mockUser } from '../data/user';
+import { resolveRoadmapCareerId } from '../data/roadmaps/index.js';
 
 const AuthContext = createContext(null);
+
+const SESSION_KEY = 'careerpilot_user';
+const EMAIL_INDEX_KEY = 'careerpilot_users_index';
+const STUDENT_RECORD_PREFIX = 'careerpilot_student_';
+
+const readJson = (key, fallback) => {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+};
+
+const writeStudentRecord = (student) => {
+  if (!student || !student.id) return;
+  localStorage.setItem(SESSION_KEY, JSON.stringify(student));
+  localStorage.setItem(`${STUDENT_RECORD_PREFIX}${student.id}`, JSON.stringify(student));
+
+  if (student.email) {
+    const index = readJson(EMAIL_INDEX_KEY, {});
+    index[student.email.trim().toLowerCase()] = student.id;
+    localStorage.setItem(EMAIL_INDEX_KEY, JSON.stringify(index));
+  }
+};
+
+const createEmptyStudent = ({ id, name, email, onboardingComplete = false }) => ({
+  id: id || `user_${Date.now()}`,
+  name: name || '',
+  email: email || '',
+  avatar: null,
+  university: '',
+  onboardingComplete,
+  onboardingStep: 0,
+  onboardingData: {
+    academic: {
+      fullName: name || '',
+    },
+  },
+  selectedCareerId: null,
+  roadmapProgress: {},
+  roadmapTaskTimestamps: {},
+  projectProgress: {},
+  createdAt: new Date().toISOString(),
+});
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const storedUser = localStorage.getItem('careerpilot_user');
-    if (storedUser) {
-      try {
-        setUser(JSON.parse(storedUser));
-      } catch {
-        localStorage.removeItem('careerpilot_user');
-      }
+    const storedUser = readJson(SESSION_KEY, null);
+    if (storedUser && storedUser.id) {
+      const isolatedRecord = readJson(`${STUDENT_RECORD_PREFIX}${storedUser.id}`, null);
+      setUser(isolatedRecord || storedUser);
     }
     setLoading(false);
   }, []);
@@ -22,41 +64,46 @@ export const AuthProvider = ({ children }) => {
   const persistUser = useCallback((nextUser) => {
     setUser(nextUser);
     if (nextUser) {
-      localStorage.setItem('careerpilot_user', JSON.stringify(nextUser));
+      writeStudentRecord(nextUser);
     } else {
-      localStorage.removeItem('careerpilot_user');
+      localStorage.removeItem(SESSION_KEY);
     }
   }, []);
 
   const login = useCallback((userData) => {
     const { password: _password, confirmPassword: _confirmPassword, ...safeUserData } = userData || {};
-    const userWithDefaults = {
-      ...mockUser,
-      ...safeUserData,
+    const emailKey = (safeUserData.email || '').trim().toLowerCase();
+    const index = readJson(EMAIL_INDEX_KEY, {});
+    const existingId = emailKey ? index[emailKey] : null;
+    const existingRecord = existingId ? readJson(`${STUDENT_RECORD_PREFIX}${existingId}`, null) : null;
+
+    if (existingRecord) {
+      const restored = {
+        ...existingRecord,
+        name: existingRecord.name || safeUserData.name || '',
+      };
+      persistUser(restored);
+      return Promise.resolve(restored);
+    }
+
+    const newReturningUser = createEmptyStudent({
+      id: `user_${Date.now()}`,
+      name: safeUserData.name || 'Student',
+      email: safeUserData.email || '',
       onboardingComplete: true,
-      assessmentComplete: false,
-    };
-    persistUser(userWithDefaults);
-    return Promise.resolve(userWithDefaults);
+    });
+    persistUser(newReturningUser);
+    return Promise.resolve(newReturningUser);
   }, [persistUser]);
 
   const signup = useCallback((userData) => {
     const { password: _password, confirmPassword: _confirmPassword, ...safeUserData } = userData || {};
-    const newUser = {
-      ...mockUser,
-      ...safeUserData,
+    const newUser = createEmptyStudent({
       id: `user_${Date.now()}`,
-      createdAt: new Date().toISOString(),
+      name: safeUserData.name || '',
+      email: safeUserData.email || '',
       onboardingComplete: false,
-      onboardingStep: 0,
-      onboardingData: {
-        academic: {
-          fullName: safeUserData.name || '',
-        },
-      },
-      selectedCareerId: null,
-      assessmentComplete: false,
-    };
+    });
     persistUser(newUser);
     return Promise.resolve(newUser);
   }, [persistUser]);
@@ -69,7 +116,7 @@ export const AuthProvider = ({ children }) => {
     setUser((prev) => {
       if (!prev) return null;
       const updated = { ...prev, ...updates };
-      localStorage.setItem('careerpilot_user', JSON.stringify(updated));
+      writeStudentRecord(updated);
       return updated;
     });
   }, []);
@@ -83,14 +130,17 @@ export const AuthProvider = ({ children }) => {
         onboardingData,
         onboardingStep,
       };
-      localStorage.setItem('careerpilot_user', JSON.stringify(updated));
+      writeStudentRecord(updated);
       return updated;
     });
   }, []);
 
   const completeOnboarding = useCallback((onboardingData) => {
     setUser((prev) => {
-      const base = prev || { ...mockUser, id: `user_${Date.now()}` };
+      const base = prev || createEmptyStudent({
+        name: onboardingData?.academic?.fullName?.trim() || 'Student',
+        onboardingComplete: true,
+      });
       const updated = {
         ...base,
         name: onboardingData?.academic?.fullName?.trim() || base.name,
@@ -99,60 +149,121 @@ export const AuthProvider = ({ children }) => {
         onboardingStep: 3,
         onboardingData,
       };
-      localStorage.setItem('careerpilot_user', JSON.stringify(updated));
+      writeStudentRecord(updated);
       return updated;
     });
   }, []);
 
   const selectCareer = useCallback((careerId) => {
+    const resolvedId = resolveRoadmapCareerId(careerId);
     setUser((prev) => {
-      const base = prev || { ...mockUser, id: `user_${Date.now()}`, onboardingComplete: true };
+      if (!prev) return null;
       const updated = {
-        ...base,
-        selectedCareerId: careerId,
+        ...prev,
+        selectedCareerId: resolvedId,
       };
-      localStorage.setItem('careerpilot_user', JSON.stringify(updated));
+      writeStudentRecord(updated);
       return updated;
     });
   }, []);
 
   const toggleRoadmapTask = useCallback((careerId, taskId) => {
+    const resolvedId = resolveRoadmapCareerId(careerId);
     setUser((prev) => {
       if (!prev) return null;
       const existingProgress = prev.roadmapProgress || {};
-      const currentTasks = existingProgress[careerId] || [];
-      const nextTasks = currentTasks.includes(taskId)
-        ? currentTasks.filter((id) => id !== taskId)
-        : [...currentTasks, taskId];
+      const existingTimestamps = prev.roadmapTaskTimestamps || {};
+      const currentTasks = existingProgress[resolvedId] || [];
+      const currentCareerTimestamps = { ...(existingTimestamps[resolvedId] || {}) };
+      const isAlreadyDone = currentTasks.includes(taskId);
+
+      let nextTasks;
+      if (isAlreadyDone) {
+        nextTasks = currentTasks.filter((id) => id !== taskId);
+        delete currentCareerTimestamps[taskId];
+      } else {
+        nextTasks = [...currentTasks, taskId];
+        currentCareerTimestamps[taskId] = new Date().toISOString();
+      }
+
       const updated = {
         ...prev,
         roadmapProgress: {
           ...existingProgress,
-          [careerId]: nextTasks,
+          [resolvedId]: nextTasks,
+        },
+        roadmapTaskTimestamps: {
+          ...existingTimestamps,
+          [resolvedId]: currentCareerTimestamps,
         },
       };
-      localStorage.setItem('careerpilot_user', JSON.stringify(updated));
+      writeStudentRecord(updated);
       return updated;
     });
   }, []);
 
   const setRoadmapTasks = useCallback((careerId, taskIds, shouldComplete) => {
+    const resolvedId = resolveRoadmapCareerId(careerId);
+    const nowIso = new Date().toISOString();
+
     setUser((prev) => {
       if (!prev) return null;
       const existingProgress = prev.roadmapProgress || {};
-      const currentSet = new Set(existingProgress[careerId] || []);
+      const existingTimestamps = prev.roadmapTaskTimestamps || {};
+      const currentSet = new Set(existingProgress[resolvedId] || []);
+      const currentCareerTimestamps = { ...(existingTimestamps[resolvedId] || {}) };
+
       taskIds.forEach((id) => {
-        if (shouldComplete) currentSet.add(id);
-        else currentSet.delete(id);
+        if (shouldComplete) {
+          if (!currentSet.has(id)) {
+            currentCareerTimestamps[id] = nowIso;
+          }
+          currentSet.add(id);
+        } else {
+          currentSet.delete(id);
+          delete currentCareerTimestamps[id];
+        }
       });
+
       const updated = {
         ...prev,
         roadmapProgress: {
           ...existingProgress,
-          [careerId]: Array.from(currentSet),
+          [resolvedId]: Array.from(currentSet),
+        },
+        roadmapTaskTimestamps: {
+          ...existingTimestamps,
+          [resolvedId]: currentCareerTimestamps,
         },
       };
-      localStorage.setItem('careerpilot_user', JSON.stringify(updated));
+      writeStudentRecord(updated);
+      return updated;
+    });
+  }, []);
+
+  const updateProjectProgress = useCallback((careerId, projectId, updates) => {
+    const resolvedId = resolveRoadmapCareerId(careerId);
+    setUser((prev) => {
+      if (!prev) return null;
+      const existingProjects = prev.projectProgress || {};
+      const careerProjects = existingProjects[resolvedId] || {};
+      const currentProject = careerProjects[projectId] || { status: 'not_started', repoUrl: '' };
+
+      const updated = {
+        ...prev,
+        projectProgress: {
+          ...existingProjects,
+          [resolvedId]: {
+            ...careerProjects,
+            [projectId]: {
+              ...currentProject,
+              ...updates,
+              updatedAt: new Date().toISOString(),
+            },
+          },
+        },
+      };
+      writeStudentRecord(updated);
       return updated;
     });
   }, []);
@@ -169,6 +280,7 @@ export const AuthProvider = ({ children }) => {
     selectCareer,
     toggleRoadmapTask,
     setRoadmapTasks,
+    updateProjectProgress,
     isAuthenticated: !!user,
   };
 

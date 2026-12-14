@@ -38,12 +38,12 @@ export const footerLinks = {
 };
 
 export const sidebarNav = [
-  { href: '/dashboard', label: 'Overview', icon: 'LayoutDashboard' },
-  { href: '/roadmap', label: 'My Roadmap', icon: 'Map' },
-  { href: '/progress', label: 'My Progress', icon: 'TrendingUp' },
+  { href: '/dashboard', label: 'Home', icon: 'Home' },
+  { href: '/roadmap', label: 'My Roadmaps', icon: 'Map' },
+  { href: '/smart-tutor', label: 'Smart Tutor', icon: 'Bot' },
   { href: '/projects', label: 'Projects', icon: 'FolderGit2' },
+  { href: '/progress', label: 'My Progress', icon: 'TrendingUp' },
   { href: '/resources', label: 'Learning Resources', icon: 'BookOpen' },
-  { href: '/career-recommendations', label: 'Career Opportunities', icon: 'Target' },
   { href: '/profile', label: 'Profile & Settings', icon: 'Settings' },
 ];
 

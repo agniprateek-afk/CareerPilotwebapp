@@ -1,7 +1,9 @@
-import { Link } from 'react-router-dom';
+import { useCallback, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
   ChevronRight,
+  RotateCcw,
   Sparkles,
   Shield,
   Users,
@@ -18,6 +20,8 @@ import Badge from '../components/ui/Badge';
 import { getIcon } from '../components/ui/IconMap';
 import PhoneWebsitePreview from '../components/landing/PhoneWebsitePreview';
 import PilotMascot from '../components/landing/PilotMascot';
+import FlightPathGraphic from '../components/landing/FlightPathGraphic';
+import FlightPathIntro from '../components/landing/FlightPathIntro';
 
 const heroPillars = [
   {
@@ -96,11 +100,27 @@ const CareerPathCard = ({ path }) => {
 
 const Landing = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
+  const [flightRunId, setFlightRunId] = useState(1);
+  const [launchingToSignup, setLaunchingToSignup] = useState(false);
   const primaryEntryPath = user
     ? user.onboardingComplete === false
       ? '/onboarding'
       : '/dashboard'
     : '/signup';
+
+  const handlePrimaryCtaClick = () => {
+    if (user) {
+      navigate(primaryEntryPath);
+      return;
+    }
+    setLaunchingToSignup(true);
+  };
+
+  const handleFlightComplete = useCallback(() => {
+    setLaunchingToSignup(false);
+    navigate('/signup');
+  }, [navigate]);
 
   const careerPaths = [
     { title: 'Machine Learning Engineer', category: 'AI / ML', icon: 'Sparkles', gradient: 'from-violet-500 to-purple-600' },
@@ -113,6 +133,7 @@ const Landing = () => {
 
   return (
     <div className="relative overflow-hidden">
+      <FlightPathIntro open={launchingToSignup} onComplete={handleFlightComplete} />
       {/* Luminous Hero Aura (Image 1 inspired) */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[760px] cp-hero-aura" aria-hidden="true" />
 
@@ -145,11 +166,14 @@ const Landing = () => {
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-5">
-                <Link to={primaryEntryPath}>
-                  <Button size="lg" rightIcon={<ArrowRight className="w-4 h-4" />}>
-                    {user ? 'Go to Overview' : 'Get Your Free Career Score'}
-                  </Button>
-                </Link>
+                <Button
+                  type="button"
+                  size="lg"
+                  rightIcon={<ArrowRight className="w-4 h-4" />}
+                  onClick={handlePrimaryCtaClick}
+                >
+                  {user ? 'Go to Overview' : 'Get Your Free Career Score'}
+                </Button>
                 <Link
                   to="/recommendations"
                   className="text-sm font-medium text-dark-200 underline decoration-dark-500 underline-offset-4 hover:text-primary-400 hover:decoration-primary-400 transition-colors"
@@ -182,6 +206,31 @@ const Landing = () => {
             <div className="lg:col-span-3 order-3 flex justify-center animate-fade-in" style={{ animationDelay: '150ms' }}>
               <PilotMascot />
             </div>
+          </div>
+
+          {/* Flight Path Hero Card (Departure to Arrival fast plane animation) */}
+          <div className="mt-12 rounded-2xl border border-dark-700 bg-[#071529] p-5 sm:p-7 shadow-xl">
+            <div className="flex items-center justify-between gap-3 mb-2">
+              <span className="text-[11px] font-mono uppercase tracking-widest text-primary-400">
+                Your Career Flight Plan
+              </span>
+              <button
+                type="button"
+                onClick={() => setFlightRunId((prev) => prev + 1)}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-white/15 bg-white/5 text-xs font-medium text-zinc-200 hover:border-primary-400/50 hover:text-primary-300 transition-colors cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                Replay Flight
+              </button>
+            </div>
+            <FlightPathGraphic
+              runId={flightRunId}
+              title="FLIGHT PATH"
+              subtitle="FROM A TO B"
+              departureLabel="DEPARTURE"
+              arrivalLabel="ARRIVAL"
+              compact
+            />
           </div>
 
           {/* 3-Step Hero Strip with Chevron Connectors (Image 1) */}

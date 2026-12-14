@@ -7,6 +7,8 @@ import Landing from './pages/Landing';
 import Login from './pages/auth/Login';
 import Signup from './pages/auth/Signup';
 import Dashboard from './pages/dashboard/Dashboard';
+import SmartTutor from './pages/dashboard/SmartTutor';
+import InternshipPlatforms from './pages/dashboard/InternshipPlatforms';
 import {
   MyProgressView,
   ProjectsView,
@@ -58,15 +60,11 @@ function App() {
               <Route path="/onboarding" element={<OnboardingRoute />} />
               <Route path="/career-recommendations" element={<CareerRecommendations />} />
               <Route path="/explore-career/:careerId" element={<ExploreCareer />} />
-              <Route path="/career-roadmap/:careerId" element={<CareerRoadmap />} />
-              <Route path="/roadmap-generator/:careerId" element={<CareerRoadmap />} />
               <Route path="/features" element={<div className="p-8 text-center"><h1 className="text-2xl font-bold">Features Page</h1></div>} />
               <Route path="/how-it-works" element={<div className="p-8 text-center"><h1 className="text-2xl font-bold">How It Works Page</h1></div>} />
               <Route path="/pricing" element={<div className="p-8 text-center"><h1 className="text-2xl font-bold">Pricing Page</h1></div>} />
               <Route path="/recommendations" element={<Recommendations />} />
               <Route path="/recommendations/:id" element={<CareerDetail />} />
-              <Route path="/roadmap" element={<RoadmapList />} />
-              <Route path="/roadmap/:id" element={<RoadmapDetail />} />
             </Route>
 
             <Route
@@ -77,6 +75,12 @@ function App() {
               }
             >
               <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/roadmap" element={<RoadmapList />} />
+              <Route path="/roadmap/:id" element={<RoadmapDetail />} />
+              <Route path="/career-roadmap/:careerId" element={<CareerRoadmap />} />
+              <Route path="/roadmap-generator/:careerId" element={<CareerRoadmap />} />
+              <Route path="/smart-tutor" element={<SmartTutor />} />
+              <Route path="/internships/:careerId" element={<InternshipPlatforms />} />
               <Route path="/progress" element={<MyProgressView />} />
               <Route path="/projects" element={<ProjectsView />} />
               <Route path="/resources" element={<ResourcesView />} />

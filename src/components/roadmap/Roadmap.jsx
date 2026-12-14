@@ -1,9 +1,11 @@
-import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
+  ArrowRight,
   Award,
   BookOpen,
+  Briefcase,
   Check,
   CheckCircle2,
   ChevronDown,
@@ -15,6 +17,7 @@ import {
   Map,
   Wrench,
 } from 'lucide-react';
+import { getInternshipPlatformsForCareer } from '../../data/internshipPlatforms';
 import Button from '../ui/Button';
 import { Card } from '../ui/Card';
 import Badge from '../ui/Badge';
@@ -50,15 +53,35 @@ const RoadmapInner = ({
   onSetMultipleItems,
   backLink,
 }) => {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const focusPhaseId = searchParams.get('phase');
+  const focusItemId = searchParams.get('item');
+
   const orderedPhases = useMemo(
     () => [...roadmap.phases].sort((a, b) => (a.order || 0) - (b.order || 0)),
     [roadmap.phases]
   );
 
-  const [expandedPhaseIds, setExpandedPhaseIds] = useState(() =>
-    orderedPhases[0]?.id ? [orderedPhases[0].id] : []
-  );
+  const [expandedPhaseIds, setExpandedPhaseIds] = useState(() => {
+    if (focusPhaseId && orderedPhases.some((p) => p.id === focusPhaseId)) {
+      return [focusPhaseId];
+    }
+    return orderedPhases[0]?.id ? [orderedPhases[0].id] : [];
+  });
   const [viewMode, setViewMode] = useState('all');
+
+  useEffect(() => {
+    if (!focusPhaseId && !focusItemId) return;
+    const targetId = focusItemId ? `item-${focusItemId}` : `phase-${focusPhaseId}`;
+    const timer = setTimeout(() => {
+      const el = document.getElementById(targetId) || document.getElementById(`phase-${focusPhaseId}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 120);
+    return () => clearTimeout(timer);
+  }, [focusPhaseId, focusItemId]);
 
   const phaseStatusById = useMemo(() => {
     const map = {};
@@ -132,6 +155,19 @@ const RoadmapInner = ({
   const resolvedBackTo = backLink?.to || (career?.id ? `/explore-career/${career.id}` : '/career-recommendations');
   const resolvedBackLabel =
     backLink?.label || (career?.title ? `Back to ${career.title} Overview` : 'Back to Career Recommendations');
+  const internshipInfo = getInternshipPlatformsForCareer(career?.id || roadmap?.careerId);
+
+  const handleMarkRoadmapAction = () => {
+    if (!onSetMultipleItems) return;
+    const willComplete = !allCompleted;
+    onSetMultipleItems(allCheckableIds, willComplete);
+    if (willComplete && (career?.id || roadmap?.careerId)) {
+      const targetCareerId = career?.id || roadmap?.careerId;
+      setTimeout(() => {
+        navigate(`/internships/${targetCareerId}`);
+      }, 250);
+    }
+  };
 
   return (
     <div className="relative z-10 w-full px-2 sm:px-4 lg:px-6 space-y-6">
@@ -195,7 +231,7 @@ const RoadmapInner = ({
                 variant={allCompleted ? 'secondary' : 'primary'}
                 size="sm"
                 leftIcon={<CheckCircle2 className="w-4 h-4" />}
-                onClick={() => onSetMultipleItems(allCheckableIds, !allCompleted)}
+                onClick={handleMarkRoadmapAction}
               >
                 {allCompleted ? 'Reset Roadmap Progress' : 'Mark Roadmap Completed'}
               </Button>
@@ -378,13 +414,17 @@ const RoadmapInner = ({
                       <div className="space-y-2">
                         {topics.map((topic) => {
                           const checked = completedSet.has(topic.id);
+                          const isFocused = focusItemId === topic.id;
                           return (
                             <label
                               key={topic.id}
+                              id={`item-${topic.id}`}
                               className={`flex items-start gap-3 rounded-xl border px-3.5 py-2.5 text-sm transition-colors cursor-pointer ${
-                                checked
-                                  ? 'border-emerald-500/35 bg-emerald-500/8'
-                                  : 'border-dark-700/80 bg-dark-950/60 hover:border-primary-500/40'
+                                isFocused
+                                  ? 'border-primary-400 ring-1 ring-primary-400/50 bg-primary-400/10'
+                                  : checked
+                                    ? 'border-emerald-500/35 bg-emerald-500/8'
+                                    : 'border-dark-700/80 bg-dark-950/60 hover:border-primary-500/40'
                               }`}
                             >
                               <input
@@ -447,13 +487,17 @@ const RoadmapInner = ({
                       <div className="space-y-2">
                         {tasks.map((task) => {
                           const checked = completedSet.has(task.id);
+                          const isFocused = focusItemId === task.id;
                           return (
                             <label
                               key={task.id}
+                              id={`item-${task.id}`}
                               className={`flex items-start justify-between gap-3 rounded-xl border px-4 py-3 transition-colors cursor-pointer ${
-                                checked
-                                  ? 'border-emerald-500/35 bg-emerald-500/8'
-                                  : 'border-dark-700 bg-dark-950/60 hover:border-primary-500/40'
+                                isFocused
+                                  ? 'border-primary-400 ring-1 ring-primary-400/50 bg-primary-400/10'
+                                  : checked
+                                    ? 'border-emerald-500/35 bg-emerald-500/8'
+                                    : 'border-dark-700 bg-dark-950/60 hover:border-primary-500/40'
                               }`}
                             >
                               <div className="flex items-start gap-3">
@@ -569,16 +613,45 @@ const RoadmapInner = ({
             {career?.title || roadmap.title} Completed
           </h2>
           <p className="mt-2 text-sm text-dark-400 max-w-lg mx-auto">
-            You&apos;ve completed every learning topic and task in this roadmap. Keep building your portfolio projects or explore another career path.
+            You&apos;ve completed every learning topic and task in this roadmap. You&apos;re ready to apply for{' '}
+            {internshipInfo?.domainTitle || career?.title || 'this domain'} internships.
           </p>
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+
+          {internshipInfo?.platforms?.length > 0 && (
+            <div className="mt-6 grid gap-3 sm:grid-cols-2 text-left max-w-2xl mx-auto">
+              {internshipInfo.platforms.map((platform) => (
+                <a
+                  key={platform.url}
+                  href={platform.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-dark-700 bg-dark-950/70 px-4 py-3 hover:border-primary-400/50 transition-colors group"
+                >
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-dark-50 group-hover:text-primary-400 truncate">
+                      {platform.name}
+                    </p>
+                    <p className="text-[11px] text-dark-400 truncate">{platform.tag}</p>
+                  </div>
+                  <ExternalLink className="w-4 h-4 text-dark-400 group-hover:text-primary-400 shrink-0" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          )}
+
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <Link to={`/internships/${career?.id || roadmap?.careerId}`}>
+              <Button size="sm" leftIcon={<Briefcase className="w-4 h-4" />} rightIcon={<ArrowRight className="w-4 h-4" />}>
+                Open {career?.title || 'Domain'} Internship Hub
+              </Button>
+            </Link>
             <Link to="/career-recommendations">
               <Button variant="secondary" size="sm">
                 Explore Other Careers
               </Button>
             </Link>
             <Link to="/dashboard">
-              <Button size="sm">
+              <Button variant="ghost" size="sm">
                 Return to Dashboard
               </Button>
             </Link>
