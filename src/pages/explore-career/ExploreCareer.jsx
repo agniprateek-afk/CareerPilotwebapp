@@ -74,7 +74,7 @@ const ExploreCareer = () => {
   return (
     <section className="relative py-10 sm:py-14 px-4 sm:px-6 lg:px-8 min-h-[calc(100vh-4rem)]">
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,_rgba(124,58,237,0.16),_transparent_65%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-80 cp-hero-aura"
         aria-hidden="true"
       />
 
@@ -91,8 +91,8 @@ const ExploreCareer = () => {
 
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 w-full sm:w-auto">
             <div className="flex items-start gap-4">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-500 to-primary-700 shadow-lg shadow-primary-500/25">
-                <Map className="w-8 h-8 text-white" aria-hidden="true" />
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-dark-800 border border-primary-400/35 text-primary-400">
+                <Map className="w-8 h-8" aria-hidden="true" />
               </div>
               <div>
                 <Badge variant="primary" size="sm" className="mb-2" dot>

@@ -62,8 +62,8 @@ const CareerDetail = () => {
           <Card className="gradient-border p-6">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-4">
-                <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-gradient-to-br from-primary-500 to-purple-600">
-                  <Brain className="w-8 h-8 text-white" />
+                <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-dark-800 border border-primary-400/35 text-primary-400">
+                  <Brain className="w-8 h-8" />
                 </div>
                 <div>
                   <h1 className="text-2xl font-bold text-dark-50">{career.title}</h1>

@@ -88,6 +88,7 @@ export const INITIAL_ONBOARDING_DATA = {
   interests: {
     selectedInterests: [],
     otherInterest: '',
+    interestList: [],
   },
 };
 

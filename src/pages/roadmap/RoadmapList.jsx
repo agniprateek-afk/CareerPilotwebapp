@@ -29,8 +29,8 @@ const RoadmapCard = ({ career, roadmap, completedIds }) => {
     <Link to={`/career-roadmap/${career.id}`} className="group block h-full">
       <Card className="card-hover h-full flex flex-col">
         <div className="flex items-start gap-4 mb-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 shadow-md shadow-primary-500/20">
-            <Map className="w-6 h-6 text-white" />
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-dark-800 border border-primary-400/35 text-primary-400">
+            <Map className="w-6 h-6" />
           </div>
           <div className="flex-1 min-w-0">
             <h3 className="font-semibold text-dark-50 group-hover:text-primary-400 transition-colors truncate">
@@ -153,8 +153,8 @@ const RoadmapList = () => {
 
       <div className="mt-12 animate-fade-in">
         <Card className="gradient-border p-8 text-center">
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-500 to-primary-700 mx-auto mb-4 shadow-lg shadow-primary-500/25">
-            <BookOpen className="w-7 h-7 text-white" />
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-dark-800 border border-primary-400/35 text-primary-400 mx-auto mb-4">
+            <BookOpen className="w-7 h-7" />
           </div>
           <h2 className="text-xl font-bold text-dark-50">Want tailored career matches?</h2>
           <p className="mt-2 text-sm text-dark-400 max-w-md mx-auto">

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "full-stack-developer",
+    "domainName": "Full Stack Developer",
+    "requiredSkills": [
+      "Web Development",
+      "JavaScript",
+      "React",
+      "Node.js",
+      "SQL",
+      "REST APIs"
+    ]
+  },
+  {
+    "id": "frontend-developer",
+    "domainName": "Frontend Developer",
+    "requiredSkills": [
+      "Web Development",
+      "HTML/CSS",
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "UI/UX Prototyping"
+    ]
+  },
+  {
+    "id": "backend-developer",
+    "domainName": "Backend Developer",
+    "requiredSkills": [
+      "Software Engineering",
+      "Python",
+      "Node.js",
+      "REST APIs",
+      "SQL",
+      "Database Management (DBMS)"
+    ]
+  },
+  {
+    "id": "machine-learning-engineer",
+    "domainName": "Machine Learning Engineer",
+    "requiredSkills": [
+      "Artificial Intelligence",
+      "Python",
+      "Machine Learning Basics",
+      "PyTorch",
+      "TensorFlow",
+      "Pandas / NumPy"
+    ]
+  },
+  {
+    "id": "data-scientist",
+    "domainName": "Data Scientist",
+    "requiredSkills": [
+      "Data Science",
+      "Python",
+      "SQL",
+      "Pandas / NumPy",
+      "Machine Learning Basics",
+      "Database Management (DBMS)"
+    ]
+  },
+  {
+    "id": "ai-engineer",
+    "domainName": "AI Engineer",
+    "requiredSkills": [
+      "Artificial Intelligence",
+      "Python",
+      "FastAPI",
+      "REST APIs",
+      "Machine Learning Basics",
+      "Docker"
+    ]
+  },
+  {
+    "id": "cybersecurity-analyst",
+    "domainName": "Cybersecurity Analyst",
+    "requiredSkills": [
+      "Cybersecurity",
+      "Cybersecurity Basics",
+      "Computer Networks",
+      "Operating Systems",
+      "Linux",
+      "Python"
+    ]
+  },
+  {
+    "id": "cloud-engineer",
+    "domainName": "Cloud Engineer",
+    "requiredSkills": [
+      "Cloud Computing",
+      "Cloud Fundamentals",
+      "AWS",
+      "Docker",
+      "Linux",
+      "Computer Networks"
+    ]
+  }
+]

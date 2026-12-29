@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { getPredefinedCareerById, rankCareersForStudent } from '../../data/careerCatalog';
+import { extractUserInterestList } from '../../services/recommendationEngine';
 import { getRoadmapDataByCareerId } from '../../data/roadmaps/index.js';
 import Button from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
@@ -30,9 +31,10 @@ const ExploreCareer = () => {
   const career = getPredefinedCareerById(careerId);
   const roadmap = getRoadmapDataByCareerId(careerId);
 
-  const personalized = rankCareersForStudent(user?.onboardingData).find(
-    (item) => item.id === careerId
-  );
+  const personalized = rankCareersForStudent(
+    user?.onboardingData,
+    extractUserInterestList(user)
+  ).find((item) => item.id === careerId);
 
   const [showFlowchartPreview, setShowFlowchartPreview] = useState(false);
   const [visibleNodeCount, setVisibleNodeCount] = useState(0);
@@ -130,8 +132,13 @@ const ExploreCareer = () => {
             <div className="space-y-3 max-w-3xl">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="primary" size="sm">{career.category}</Badge>
-                {personalized?.isDirectInterestMatch && (
-                  <Badge variant="success" size="sm">Matches Your Interests</Badge>
+                {personalized && (
+                  <Badge variant={personalized.isRecommended ? 'success' : 'outline'} size="sm">
+                    {personalized.matchScore}% Match
+                  </Badge>
+                )}
+                {personalized?.isRecommended && (
+                  <Badge variant="success" size="sm">Recommended Path</Badge>
                 )}
                 {user?.selectedCareerId === career.id && (
                   <Badge variant="info" size="sm">Selected Target Career</Badge>

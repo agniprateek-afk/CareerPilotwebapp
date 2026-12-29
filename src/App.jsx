@@ -4,6 +4,8 @@ import { ThemeProvider } from './context/ThemeContext';
 import PublicLayout from './layouts/PublicLayout';
 import DashboardLayout from './layouts/DashboardLayout';
 import Landing from './pages/Landing';
+import Features from './pages/Features';
+import HowItWorks from './pages/HowItWorks';
 import Login from './pages/auth/Login';
 import Signup from './pages/auth/Signup';
 import Dashboard from './pages/dashboard/Dashboard';
@@ -60,9 +62,9 @@ function App() {
               <Route path="/onboarding" element={<OnboardingRoute />} />
               <Route path="/career-recommendations" element={<CareerRecommendations />} />
               <Route path="/explore-career/:careerId" element={<ExploreCareer />} />
-              <Route path="/features" element={<div className="p-8 text-center"><h1 className="text-2xl font-bold">Features Page</h1></div>} />
-              <Route path="/how-it-works" element={<div className="p-8 text-center"><h1 className="text-2xl font-bold">How It Works Page</h1></div>} />
-              <Route path="/pricing" element={<div className="p-8 text-center"><h1 className="text-2xl font-bold">Pricing Page</h1></div>} />
+              <Route path="/features" element={<Features />} />
+              <Route path="/how-it-works" element={<HowItWorks />} />
+              <Route path="/pricing" element={<Navigate to="/career-recommendations" replace />} />
               <Route path="/recommendations" element={<Recommendations />} />
               <Route path="/recommendations/:id" element={<CareerDetail />} />
             </Route>

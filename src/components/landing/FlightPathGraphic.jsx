@@ -4,19 +4,19 @@ const PinMarker = ({ x, y, label, highlight = false }) => (
   <g transform={`translate(${x}, ${y})`}>
     <path
       d="M 0 -30 C -10 -30, -18 -22, -18 -12 C -18 -2, 0 12, 0 12 C 0 12, 18 -2, 18 -12 C 18 -22, 10 -30, 0 -30 Z"
-      fill={highlight ? '#a3e635' : '#ffffff'}
+      fill={highlight ? '#a3e635' : '#38bdf8'}
       className={highlight ? 'cp-arrival-pin' : ''}
     />
-    <circle cx="0" cy="-12" r="6" fill="#09090b" />
+    <circle cx="0" cy="-12" r="5.5" fill="#0b1220" />
     <text
       x="0"
       y="34"
       textAnchor="middle"
-      fill={highlight ? '#bef264' : '#d4d4d8'}
+      fill={highlight ? '#bef264' : '#cbd5e1'}
       fontSize="11"
       fontWeight="600"
       letterSpacing="1.6"
-      fontFamily="Plus Jakarta Sans, sans-serif"
+      fontFamily="Inter, sans-serif"
     >
       {label}
     </text>
@@ -26,26 +26,27 @@ const PinMarker = ({ x, y, label, highlight = false }) => (
 const FlightPathGraphic = ({
   runId = 1,
   title = 'FLIGHT PATH',
-  subtitle = 'FROM A TO B',
+  subtitle = 'FROM POINT A TO POINT B',
   departureLabel = 'DEPARTURE',
   arrivalLabel = 'ARRIVAL',
   compact = false,
 }) => {
   const maskId = `flight-reveal-${runId}`;
   const curveId = `flight-curve-${runId}`;
+  const gradId = `flight-grad-${runId}`;
 
   return (
     <div className="relative w-full select-none">
       <div className={compact ? 'mb-1' : 'mb-2'}>
         <h2
-          className={`font-display font-extrabold tracking-tight text-white ${
+          className={`font-display font-extrabold tracking-tight text-slate-100 ${
             compact ? 'text-lg sm:text-xl' : 'text-2xl sm:text-3xl'
           }`}
         >
           {title}
         </h2>
         <p
-          className={`font-mono font-semibold tracking-wider text-amber-400 ${
+          className={`font-mono font-semibold tracking-wider text-primary-400 ${
             compact ? 'text-xs' : 'text-sm'
           }`}
         >
@@ -58,10 +59,14 @@ const FlightPathGraphic = ({
         viewBox="0 0 640 230"
         className="w-full h-auto overflow-visible"
         role="img"
-        aria-label="Animated airplane flying fast along a curved flight path from departure to arrival"
+        aria-label="Animated airplane flying along a curved flight path from departure to arrival"
       >
         <defs>
           <path id={curveId} d={FLIGHT_CURVE} />
+          <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#38bdf8" />
+            <stop offset="100%" stopColor="#a3e635" />
+          </linearGradient>
           <mask id={maskId}>
             <path
               d={FLIGHT_CURVE}
@@ -78,17 +83,20 @@ const FlightPathGraphic = ({
         <path
           d={FLIGHT_CURVE}
           fill="none"
-          stroke="rgba(255,255,255,0.12)"
-          strokeWidth="4"
+          stroke="rgba(56,189,248,0.18)"
+          strokeWidth="3.5"
           strokeDasharray="10 10"
           strokeLinecap="round"
         />
 
-        {/* Fast progressively revealed orange dashed flight trail */}
+        {/* Midpoint navigation waypoint */}
+        <circle cx="316" cy="148" r="4" fill="#38bdf8" opacity="0.65" />
+
+        {/* Progressively revealed Aviation Blue -> Lime dashed flight trail */}
         <path
           d={FLIGHT_CURVE}
           fill="none"
-          stroke="#fb923c"
+          stroke={`url(#${gradId})`}
           strokeWidth="4.5"
           strokeDasharray="12 10"
           strokeLinecap="round"
@@ -99,10 +107,10 @@ const FlightPathGraphic = ({
         <PinMarker x={84} y={176} label={departureLabel} />
         <PinMarker x={554} y={78} label={arrivalLabel} highlight />
 
-        {/* Fast Plane moving along the exact curved path */}
+        {/* Airplane moving smoothly along the exact curved path */}
         <g>
           <animateMotion
-            dur="0.9s"
+            dur="0.95s"
             begin="0.05s"
             repeatCount="1"
             fill="freeze"
@@ -116,10 +124,10 @@ const FlightPathGraphic = ({
           </animateMotion>
 
           <path
-            d="M 16 0 C 16 -2.2, 11 -3.4, 4 -3.4 L -3 -16 L -7 -16 L -2.5 -3.4 L -11 -3.4 L -14 -8 L -17 -8 L -14.5 0 L -17 8 L -14 8 L -11 3.4 L -2.5 3.4 L -7 16 L -3 16 L 4 3.4 C 11 3.4, 16 2.2, 16 0 Z"
-            fill="#ffffff"
+            d="M 18 0 C 18 -2.3, 12.5 -3.6, 4.5 -3.6 L -3.5 -17 L -8 -17 L -3 -3.6 L -12 -3.6 L -15 -8.5 L -18.5 -8.5 L -15.5 0 L -18.5 8.5 L -15 8.5 L -12 3.6 L -3 3.6 L -8 17 L -3.5 17 L 4.5 3.6 C 12.5 3.6, 18 2.3, 18 0 Z"
+            fill="#f1f5f9"
             stroke="#a3e635"
-            strokeWidth="0.9"
+            strokeWidth="1"
           />
         </g>
       </svg>

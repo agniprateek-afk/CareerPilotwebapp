@@ -1,72 +1,66 @@
 export const features = [
   {
-    icon: 'Brain',
-    title: 'AI-Powered Assessment',
-    description: 'Our advanced algorithms analyze your skills, interests, and personality to provide personalized career matches with 94% accuracy.',
-    gradient: 'from-primary-500 to-purple-600',
+    icon: 'Compass',
+    title: 'Profile Calibration',
+    description: 'Capture your academic background, current programming skills, and interest areas in a clean 3-step student onboarding flow.',
   },
   {
     icon: 'Target',
-    title: 'Smart Recommendations',
-    description: 'Get matched with careers that align with your unique profile. Each recommendation includes salary data, growth projections, and required skills.',
-    gradient: 'from-blue-500 to-cyan-500',
+    title: 'Interest-Matched Careers',
+    description: 'Explore 8 curated engineering, AI, data, cybersecurity, and cloud tracks prioritized directly from your selected interests and skills.',
   },
   {
     icon: 'Map',
-    title: 'Learning Roadmaps',
-    description: 'Step-by-step learning paths with curated resources, projects, and milestones. Track your progress and adapt your journey in real-time.',
-    gradient: 'from-emerald-500 to-teal-500',
+    title: 'Phase-by-Phase Roadmaps',
+    description: 'Follow structured learning phases with topics, practical assignments, resources, mini-projects, and real task checkboxes.',
+  },
+  {
+    icon: 'Code',
+    title: 'Domain Project Workspace',
+    description: 'Pick any career course first, track domain projects from Not Started to Completed, and save your GitHub repository links.',
   },
   {
     icon: 'TrendingUp',
-    title: 'Skill Gap Analysis',
-    description: 'Identify exactly what skills you need for your target roles. Get prioritized learning recommendations based on market demand and your current level.',
-    gradient: 'from-amber-500 to-orange-500',
-  },
-  {
-    icon: 'Users',
-    title: 'Mentor Network',
-    description: 'Connect with industry professionals in your target field. Schedule informational interviews, get portfolio reviews, and build your network.',
-    gradient: 'from-rose-500 to-pink-500',
+    title: 'Real Learning Streaks',
+    description: 'Progress bars, completed task counts, and daily local-timezone streaks update dynamically only from your completed tasks.',
   },
   {
     icon: 'Briefcase',
-    title: 'Job Market Insights',
-    description: 'Real-time labor market data, hiring trends, and company intelligence. Know which companies are hiring and what they are looking for.',
-    gradient: 'from-indigo-500 to-purple-500',
+    title: 'Internship Platform Launch',
+    description: 'Reach 100% completion on a career roadmap to unlock direct links to curated internship platforms for that exact domain.',
   },
 ];
 
 export const howItWorksSteps = [
   {
     number: '01',
-    title: 'Complete Assessment',
-    description: 'Take our comprehensive 15-minute assessment covering your education, technical skills, interests, work preferences, and personality traits.',
+    title: 'Calibrate Your Profile',
+    description: 'Create your student account and complete the 3-step onboarding covering academic details, technical skills, and career interests.',
     icon: 'ClipboardList',
   },
   {
     number: '02',
-    title: 'Get Your Matches',
-    description: 'Our AI analyzes your profile against 500+ career paths and presents your top matches with detailed explanations and match scores.',
-    icon: 'Target',
+    title: 'Explore Career Paths',
+    description: 'Compare career tracks matched to your profile, inspect core responsibilities, required skills, technologies, and beginner projects.',
+    icon: 'Compass',
   },
   {
     number: '03',
-    title: 'Explore Roadmaps',
-    description: 'Dive into personalized learning roadmaps for your top career choices. Each roadmap includes courses, projects, certifications, and timelines.',
+    title: 'Follow Your Roadmap',
+    description: 'Open your generated roadmap, study curated resources phase by phase, and check off completed topics and assignments.',
     icon: 'Map',
   },
   {
     number: '04',
-    title: 'Track & Achieve',
-    description: 'Monitor your progress, earn badges, connect with mentors, and get job-ready. Update your profile as you grow to unlock new opportunities.',
-    icon: 'TrendingUp',
+    title: 'Build Projects & Apply',
+    description: 'Ship domain portfolio projects with GitHub tracking and launch directly into targeted internship portals once ready.',
+    icon: 'Rocket',
   },
 ];
 
 export const stats = [
-  { value: '500+', label: 'Career Paths Analyzed' },
-  { value: '94%', label: 'Match Accuracy' },
-  { value: '50K+', label: 'Students Guided' },
-  { value: '200+', label: 'Learning Resources' },
+  { value: '8', label: 'Curated Career Paths' },
+  { value: '3 Steps', label: 'Guided Onboarding' },
+  { value: 'Real-Time', label: 'Progress & Streaks' },
+  { value: 'Direct', label: 'Internship Portals' },
 ];

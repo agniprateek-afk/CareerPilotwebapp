@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Code, X, Briefcase, Mail } from 'lucide-react';
+import { Code, Compass, X, Briefcase, Mail } from 'lucide-react';
 import { footerLinks } from '../../data/navigation';
 
 const Footer = () => {
@@ -18,10 +18,8 @@ const Footer = () => {
         <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-5">
           <div className="col-span-2 lg:col-span-1">
             <Link to="/" className="flex items-center gap-2.5" aria-label="CareerPilot Home">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 shadow-md shadow-primary-500/20">
-                <svg className="h-5 w-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-dark-900 border border-primary-400/40 text-primary-400">
+                <Compass className="h-5 w-5" aria-hidden="true" />
               </div>
               <span className="font-display font-bold text-xl text-dark-50">CareerPilot</span>
             </Link>

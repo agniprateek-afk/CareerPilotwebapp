@@ -30,7 +30,7 @@ const RoadmapPlaceholder = () => {
   return (
     <section className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 min-h-[calc(100vh-4rem)]">
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,_rgba(124,58,237,0.18),_transparent_65%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-80 cp-hero-aura"
         aria-hidden="true"
       />
 
@@ -46,8 +46,8 @@ const RoadmapPlaceholder = () => {
         <Card variant="elevated" className="gradient-border p-6 sm:p-8 animate-scale-in">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 pb-6 border-b border-dark-700">
             <div className="flex items-start gap-4">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-500 to-primary-700 shadow-lg shadow-primary-500/25">
-                <Map className="w-7 h-7 text-white" aria-hidden="true" />
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-dark-800 border border-primary-400/35 text-primary-400">
+                <Map className="w-7 h-7" aria-hidden="true" />
               </div>
               <div>
                 <Badge variant="primary" size="sm" className="mb-2" dot>

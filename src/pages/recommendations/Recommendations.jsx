@@ -36,8 +36,8 @@ const CareerCard = ({ career }) => (
     <Card className="card-hover h-full flex flex-col">
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary-500 to-purple-600">
-            <Brain className="w-6 h-6 text-white" aria-hidden="true" />
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-dark-800 border border-primary-400/35 text-primary-400">
+            <Brain className="w-6 h-6" aria-hidden="true" />
           </div>
           <div>
             <h3 className="font-semibold text-dark-50 group-hover:text-primary-400 transition-colors">{career.title}</h3>

@@ -40,7 +40,8 @@ const RoadmapFlowchart = ({
           return (
             <div
               key={node.id}
-              className="flex flex-col items-center w-full max-w-md"
+              style={{ animationDelay: `${index * 55}ms` }}
+              className="flex flex-col items-center w-full max-w-md animate-slide-up"
             >
               <button
                 type="button"
@@ -53,16 +54,16 @@ const RoadmapFlowchart = ({
                   cp-flowchart-node group w-full max-w-sm rounded-xl px-5 py-3.5 text-center cursor-pointer border
                   focus:outline-none
                   ${isCompleted
-                    ? 'bg-emerald-500/10 border-emerald-500/40 text-dark-50'
+                    ? 'bg-lime-400/10 border-lime-400/45 text-dark-50'
                     : isInProgress
-                      ? 'bg-primary-500/10 border-primary-500/45 text-dark-50'
+                      ? 'bg-primary-400/12 border-primary-400/45 text-dark-50'
                       : 'bg-dark-800/80 border-dark-700 text-dark-100 hover:bg-dark-800'
                   }
                 `}
               >
                 <div className="flex items-center justify-center gap-2">
                   {isCompleted && (
-                    <span className="inline-flex h-4.5 w-4.5 items-center justify-center rounded-full bg-emerald-500 text-dark-950 shrink-0">
+                    <span className="inline-flex h-4.5 w-4.5 items-center justify-center rounded-full bg-lime-400 text-[#0B1220] shrink-0">
                       <Check className="w-3 h-3" aria-hidden="true" />
                     </span>
                   )}

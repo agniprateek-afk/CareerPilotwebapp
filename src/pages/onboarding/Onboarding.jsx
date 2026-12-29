@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { buildInterestList } from '../../services/recommendationEngine';
 import {
   DEGREE_OPTIONS,
   FRAMEWORKS_AND_TOOLS,
@@ -52,7 +53,7 @@ const mergeOnboardingData = (user) => {
   }
 
   const saved = user?.onboardingData || draft?.data || {};
-  return {
+  const merged = {
     academic: {
       ...INITIAL_ONBOARDING_DATA.academic,
       ...(saved.academic || {}),
@@ -61,6 +62,8 @@ const mergeOnboardingData = (user) => {
     skills: { ...INITIAL_ONBOARDING_DATA.skills, ...(saved.skills || {}) },
     interests: { ...INITIAL_ONBOARDING_DATA.interests, ...(saved.interests || {}) },
   };
+  merged.interests.interestList = buildInterestList(merged);
+  return merged;
 };
 
 const Onboarding = () => {
@@ -96,11 +99,18 @@ const Onboarding = () => {
 
   // Sync draft to localStorage & AuthContext automatically
   useEffect(() => {
+    const payload = {
+      ...formData,
+      interests: {
+        ...formData.interests,
+        interestList: buildInterestList(formData),
+      },
+    };
     localStorage.setItem(
       DRAFT_STORAGE_KEY,
-      JSON.stringify({ step: currentStep, data: formData })
+      JSON.stringify({ step: currentStep, data: payload })
     );
-    saveOnboardingProgress(formData, currentStep);
+    saveOnboardingProgress(payload, currentStep);
   }, [formData, currentStep, saveOnboardingProgress]);
 
   const clearError = (key) => {
@@ -246,11 +256,18 @@ const Onboarding = () => {
   };
 
   const handleSaveDraftClick = () => {
+    const payload = {
+      ...formData,
+      interests: {
+        ...formData.interests,
+        interestList: buildInterestList(formData),
+      },
+    };
     localStorage.setItem(
       DRAFT_STORAGE_KEY,
-      JSON.stringify({ step: currentStep, data: formData })
+      JSON.stringify({ step: currentStep, data: payload })
     );
-    saveOnboardingProgress(formData, currentStep);
+    saveOnboardingProgress(payload, currentStep);
     setSavedNotice('Progress saved locally');
     setTimeout(() => setSavedNotice(''), 2500);
   };
@@ -259,7 +276,14 @@ const Onboarding = () => {
     setSubmitting(true);
     try {
       await new Promise((resolve) => setTimeout(resolve, 600));
-      completeOnboarding(formData);
+      const payload = {
+        ...formData,
+        interests: {
+          ...formData.interests,
+          interestList: buildInterestList(formData),
+        },
+      };
+      completeOnboarding(payload);
       localStorage.removeItem(DRAFT_STORAGE_KEY);
       navigate('/career-recommendations');
     } finally {
@@ -270,7 +294,7 @@ const Onboarding = () => {
   return (
     <section className="relative py-10 sm:py-14 px-4 sm:px-6 lg:px-8 min-h-[calc(100vh-4rem)]">
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,_rgba(124,58,237,0.16),_transparent_65%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-80 cp-hero-aura"
         aria-hidden="true"
       />
 
@@ -348,8 +372,8 @@ const Onboarding = () => {
         {/* Step Content Card */}
         <Card variant="elevated" className="gradient-border p-6 sm:p-8 bg-dark-900/95 animate-slide-up">
           <div className="flex items-center gap-3 pb-5 mb-6 border-b border-dark-700">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 shadow-md shadow-primary-500/20">
-              <StepIcon className="w-5 h-5 text-white" aria-hidden="true" />
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-dark-800 border border-primary-400/35 text-primary-400">
+              <StepIcon className="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
               <h2 className="text-lg font-semibold text-dark-50">{stepMeta.title}</h2>

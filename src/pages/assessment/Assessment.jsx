@@ -368,8 +368,8 @@ const Assessment = () => {
           <Card className="animate-slide-up">
             <div className="mb-6 pb-4 border-b border-dark-700">
               <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary-500 to-purple-600">
-                  <Icon className="w-6 h-6 text-white" aria-hidden="true" />
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-dark-800 border border-primary-400/35 text-primary-400">
+                  <Icon className="w-6 h-6" aria-hidden="true" />
                 </div>
                 <div>
                   <h2 className="text-xl font-semibold text-dark-50">{step.title}</h2>

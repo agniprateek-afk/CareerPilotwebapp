@@ -24,7 +24,6 @@ import {
   getStudentSkillsList,
 } from '../../data/careerCatalog';
 import {
-  ROADMAPS_BY_CAREER_ID,
   getRoadmapDataByCareerId,
   resolveRoadmapCareerId,
 } from '../../data/roadmaps/index.js';

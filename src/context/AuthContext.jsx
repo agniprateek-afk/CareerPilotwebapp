@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { resolveRoadmapCareerId } from '../data/roadmaps/index.js';
+import { buildInterestList } from '../services/recommendationEngine';
 
 const AuthContext = createContext(null);
 
@@ -40,7 +41,13 @@ const createEmptyStudent = ({ id, name, email, onboardingComplete = false }) => 
     academic: {
       fullName: name || '',
     },
+    interests: {
+      selectedInterests: [],
+      otherInterest: '',
+      interestList: [],
+    },
   },
+  interestList: [],
   selectedCareerId: null,
   roadmapProgress: {},
   roadmapTaskTimestamps: {},
@@ -56,7 +63,15 @@ export const AuthProvider = ({ children }) => {
     const storedUser = readJson(SESSION_KEY, null);
     if (storedUser && storedUser.id) {
       const isolatedRecord = readJson(`${STUDENT_RECORD_PREFIX}${storedUser.id}`, null);
-      setUser(isolatedRecord || storedUser);
+      const activeUser = isolatedRecord || storedUser;
+      const normalizedInterests = buildInterestList(activeUser.onboardingData);
+      setUser({
+        ...activeUser,
+        interestList:
+          Array.isArray(activeUser.interestList) && activeUser.interestList.length > 0
+            ? activeUser.interestList
+            : normalizedInterests,
+      });
     }
     setLoading(false);
   }, []);
@@ -122,12 +137,21 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const saveOnboardingProgress = useCallback((onboardingData, onboardingStep) => {
+    const interestList = buildInterestList(onboardingData);
+    const normalizedOnboardingData = {
+      ...onboardingData,
+      interests: {
+        ...(onboardingData?.interests || {}),
+        interestList,
+      },
+    };
     setUser((prev) => {
       if (!prev) return null;
       const updated = {
         ...prev,
-        name: onboardingData?.academic?.fullName?.trim() || prev.name,
-        onboardingData,
+        name: normalizedOnboardingData?.academic?.fullName?.trim() || prev.name,
+        onboardingData: normalizedOnboardingData,
+        interestList,
         onboardingStep,
       };
       writeStudentRecord(updated);
@@ -136,18 +160,27 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const completeOnboarding = useCallback((onboardingData) => {
+    const interestList = buildInterestList(onboardingData);
+    const normalizedOnboardingData = {
+      ...onboardingData,
+      interests: {
+        ...(onboardingData?.interests || {}),
+        interestList,
+      },
+    };
     setUser((prev) => {
       const base = prev || createEmptyStudent({
-        name: onboardingData?.academic?.fullName?.trim() || 'Student',
+        name: normalizedOnboardingData?.academic?.fullName?.trim() || 'Student',
         onboardingComplete: true,
       });
       const updated = {
         ...base,
-        name: onboardingData?.academic?.fullName?.trim() || base.name,
-        university: onboardingData?.academic?.college?.trim() || base.university,
+        name: normalizedOnboardingData?.academic?.fullName?.trim() || base.name,
+        university: normalizedOnboardingData?.academic?.college?.trim() || base.university,
         onboardingComplete: true,
         onboardingStep: 3,
-        onboardingData,
+        onboardingData: normalizedOnboardingData,
+        interestList,
       };
       writeStudentRecord(updated);
       return updated;

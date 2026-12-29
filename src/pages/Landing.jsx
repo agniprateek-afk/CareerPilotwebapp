@@ -2,371 +2,406 @@ import { useCallback, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
-  ChevronRight,
-  RotateCcw,
+  Compass,
+  FolderGit2,
+  Layers,
+  Map,
+  ShieldCheck,
   Sparkles,
-  Shield,
-  Users,
-  BookOpen,
-  Star,
-  ClipboardCheck,
-  Award,
+  Target,
 } from 'lucide-react';
-import { features, howItWorksSteps, stats } from '../data/features';
+import { features, howItWorksSteps } from '../data/features';
+import { PREDEFINED_CAREERS, getPredefinedCareerById } from '../data/careerCatalog';
 import { useAuth } from '../context/AuthContext';
 import Button from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import Badge from '../components/ui/Badge';
 import { getIcon } from '../components/ui/IconMap';
-import PhoneWebsitePreview from '../components/landing/PhoneWebsitePreview';
-import PilotMascot from '../components/landing/PilotMascot';
-import FlightPathGraphic from '../components/landing/FlightPathGraphic';
+import Reveal from '../components/ui/Reveal';
+import AviationFlightIllustration from '../components/landing/AviationFlightIllustration';
 import FlightPathIntro from '../components/landing/FlightPathIntro';
+import PhoneWebsitePreview from '../components/landing/PhoneWebsitePreview';
 
-const heroPillars = [
+const CONTROL_TOWER_PILLARS = [
   {
-    icon: ClipboardCheck,
-    title: 'Assess',
-    description: 'Discover how prepared you are with a quick AI-powered career assessment.',
+    icon: Compass,
+    title: '1. Calibrate Baseline',
+    description: 'Capture your academic background, technical skills, and career interests in minutes.',
   },
   {
-    icon: Sparkles,
-    title: 'Build skills',
-    description: 'Get tailored growth roadmaps and stay consistent with daily streaks.',
+    icon: Map,
+    title: '2. Follow Flight Paths',
+    description: 'Work through structured phase-by-phase roadmaps with real topics, tasks, and resources.',
   },
   {
-    icon: Award,
-    title: 'Show the world',
-    description: 'Track milestones, build portfolio projects, and land roles that fit your growth.',
+    icon: FolderGit2,
+    title: '3. Ship & Launch',
+    description: 'Complete portfolio projects and transition directly into domain-matched internship platforms.',
   },
 ];
 
-const FeatureCard = ({ feature, index }) => {
+const FeatureCard = ({ feature }) => {
   const Icon = getIcon(feature.icon);
   return (
-    <Card className="card-hover animate-slide-up" style={{ animationDelay: `${index * 80}ms` }}>
-      <div className={`flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${feature.gradient} shadow-md`}>
-        <Icon className="h-6 w-6 text-white" aria-hidden="true" />
+    <Card className="card-hover h-full">
+      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-400/12 border border-primary-400/25 text-primary-400">
+        <Icon className="h-5 w-5" aria-hidden="true" />
       </div>
-      <h3 className="mt-4 text-lg font-semibold text-dark-50">{feature.title}</h3>
+      <h3 className="mt-4 text-base font-semibold text-dark-50">{feature.title}</h3>
       <p className="mt-2 text-sm leading-relaxed text-dark-400">{feature.description}</p>
     </Card>
   );
 };
 
-const StepCard = ({ step, index }) => {
+const StepCard = ({ step }) => {
   const Icon = getIcon(step.icon);
   return (
-    <Card className="relative flex flex-col card-hover animate-slide-up" style={{ animationDelay: `${index * 100}ms` }}>
+    <Card className="relative flex flex-col card-hover h-full">
       <div className="mb-4 flex items-center justify-between">
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 text-white font-mono font-bold text-sm shadow-md shadow-primary-500/20">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-lime-400/15 border border-lime-400/35 text-lime-400 font-mono font-bold text-sm">
           {step.number}
         </div>
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-500/12 text-primary-400">
-          <Icon className="h-5 w-5" aria-hidden="true" />
+        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-400/12 text-primary-400">
+          <Icon className="h-4.5 w-4.5" aria-hidden="true" />
         </div>
       </div>
-      <h3 className="text-lg font-semibold text-dark-50">{step.title}</h3>
+      <h3 className="text-base font-semibold text-dark-50">{step.title}</h3>
       <p className="mt-2 text-sm leading-relaxed text-dark-400">{step.description}</p>
     </Card>
-  );
-};
-
-const StatCard = ({ stat }) => (
-  <Card className="text-center py-6 card-hover animate-fade-in">
-    <div className="text-3xl sm:text-4xl font-display font-extrabold gradient-text">{stat.value}</div>
-    <div className="mt-1.5 text-sm text-dark-400">{stat.label}</div>
-  </Card>
-);
-
-const CareerPathCard = ({ path }) => {
-  const Icon = getIcon(path.icon);
-  return (
-    <Link to="/recommendations" className="block group">
-      <Card className="card-hover h-full">
-        <div className={`flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${path.gradient} mb-4 group-hover:scale-105 transition-transform shadow-md`}>
-          <Icon className="h-6 w-6 text-white" aria-hidden="true" />
-        </div>
-        <h3 className="font-semibold text-dark-50 group-hover:text-primary-400 transition-colors">{path.title}</h3>
-        <p className="mt-1 text-sm text-dark-400">{path.category}</p>
-        <div className="mt-4 flex items-center justify-between text-sm font-medium text-primary-400">
-          <span>Explore path</span>
-          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-        </div>
-      </Card>
-    </Link>
   );
 };
 
 const Landing = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const [flightRunId, setFlightRunId] = useState(1);
-  const [launchingToSignup, setLaunchingToSignup] = useState(false);
-  const primaryEntryPath = user
-    ? user.onboardingComplete === false
-      ? '/onboarding'
-      : '/dashboard'
-    : '/signup';
+  const [flightIntroOpen, setFlightIntroOpen] = useState(false);
 
-  const handlePrimaryCtaClick = () => {
-    if (user) {
-      navigate(primaryEntryPath);
-      return;
-    }
-    setLaunchingToSignup(true);
+  const studentName =
+    user?.onboardingData?.academic?.fullName?.trim() ||
+    user?.name?.trim() ||
+    null;
+
+  const activeCareer = user?.selectedCareerId
+    ? getPredefinedCareerById(user.selectedCareerId)
+    : null;
+
+  const dashboardHref =
+    user && user.onboardingComplete === false ? '/onboarding' : '/dashboard';
+
+  const destinationPath = user ? dashboardHref : '/login';
+
+  const handleLaunchDashboardFlight = () => {
+    setFlightIntroOpen(true);
   };
 
   const handleFlightComplete = useCallback(() => {
-    setLaunchingToSignup(false);
-    navigate('/signup');
-  }, [navigate]);
-
-  const careerPaths = [
-    { title: 'Machine Learning Engineer', category: 'AI / ML', icon: 'Sparkles', gradient: 'from-violet-500 to-purple-600' },
-    { title: 'Full Stack Engineer', category: 'Software', icon: 'Zap', gradient: 'from-blue-500 to-cyan-500' },
-    { title: 'Data Scientist', category: 'Data', icon: 'BarChart3', gradient: 'from-emerald-500 to-teal-500' },
-    { title: 'DevOps Engineer', category: 'Infrastructure', icon: 'Shield', gradient: 'from-amber-500 to-orange-500' },
-    { title: 'Product Manager', category: 'Product', icon: 'Target', gradient: 'from-rose-500 to-pink-500' },
-    { title: 'UX Engineer', category: 'Design', icon: 'MapPin', gradient: 'from-indigo-500 to-violet-500' },
-  ];
+    setFlightIntroOpen(false);
+    navigate(destinationPath);
+  }, [destinationPath, navigate]);
 
   return (
     <div className="relative overflow-hidden">
-      <FlightPathIntro open={launchingToSignup} onComplete={handleFlightComplete} />
-      {/* Luminous Hero Aura (Image 1 inspired) */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[760px] cp-hero-aura" aria-hidden="true" />
+      {flightIntroOpen && (
+        <FlightPathIntro
+          open={flightIntroOpen}
+          onComplete={handleFlightComplete}
+          subtitle={user ? 'DEPARTURE TO CONTROL TOWER' : 'DEPARTURE TO SIGN IN'}
+          arrivalLabel={
+            !user
+              ? 'ARRIVAL · SIGN IN'
+              : user.onboardingComplete === false
+                ? 'ARRIVAL · ONBOARDING'
+                : 'ARRIVAL · DASHBOARD'
+          }
+        />
+      )}
+      {/* Subtle Aviation Ambient Glow */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[620px] cp-hero-aura" aria-hidden="true" />
 
-      {/* Hero Section */}
-      <section className="relative pt-24 pb-14 lg:pt-32 lg:pb-20 px-4 sm:px-6 lg:px-10 xl:px-14">
-        <div className="w-full">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-            {/* Left Side: Phone Preview Card Showing Insides of CareerPilot */}
-            <div className="lg:col-span-4 order-2 lg:order-1">
-              <PhoneWebsitePreview />
-            </div>
+      {/* Welcome / Hero Section */}
+      <section className="relative pt-24 pb-14 lg:pt-28 lg:pb-20 px-4 sm:px-6 lg:px-10">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Copy & CTAs */}
+            <div className="lg:col-span-6 text-left animate-slide-up relative z-10">
+              <div className="inline-flex items-center gap-2 rounded-full border border-dark-700 bg-dark-900/90 px-3.5 py-1.5 text-xs font-medium text-dark-300 mb-6">
+                <span className="h-2 w-2 rounded-full bg-lime-400" />
+                {studentName ? (
+                  <span>
+                    Welcome aboard, <strong className="text-dark-50">{studentName}</strong>
+                    {activeCareer ? ` · ${activeCareer.title} Track` : ''}
+                  </span>
+                ) : (
+                  <span>CareerPilot · Personal Career Control Tower</span>
+                )}
+              </div>
 
-            {/* Center: Hero Headline & CTAs */}
-            <div className="lg:col-span-5 order-1 lg:order-2 text-left animate-slide-up">
-              <Link
-                to="/assessment"
-                className="inline-flex items-center gap-2 rounded-full border border-dark-700 bg-dark-900/80 px-4 py-1.5 text-xs font-medium text-dark-300 hover:border-primary-500/50 hover:text-dark-50 transition-colors mb-6"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-primary-400" />
-                <span>Career feeling uncertain? Start with your baseline</span>
-                <ArrowRight className="w-3.5 h-3.5 text-primary-400" />
-              </Link>
-
-              <h1 className="text-4xl sm:text-5xl xl:text-[3.4rem] font-display font-extrabold tracking-tight leading-[1.08] hero-headline-gradient text-balance">
-                The smarter way to grow your career with AI
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.25rem] font-display font-extrabold tracking-tight leading-[1.08] hero-headline-gradient text-balance">
+                Your Career Journey Starts Here.
               </h1>
 
-              <p className="mt-5 text-base sm:text-lg text-dark-300 max-w-xl leading-relaxed">
-                First, let&apos;s find your baseline. Complete your free career readiness assessment in 5 minutes to see your strengths, close skill gaps, and unlock your personalized growth roadmap.
+              <p className="mt-5 text-base sm:text-lg text-dark-400 max-w-xl leading-relaxed">
+                Discover your potential, build your skills, and navigate your future with AI-powered career guidance.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-5">
+              <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Button
                   type="button"
                   size="lg"
+                  onClick={handleLaunchDashboardFlight}
                   rightIcon={<ArrowRight className="w-4 h-4" />}
-                  onClick={handlePrimaryCtaClick}
                 >
-                  {user ? 'Go to Overview' : 'Get Your Free Career Score'}
+                  Explore My Dashboard
                 </Button>
-                <Link
-                  to="/recommendations"
-                  className="text-sm font-medium text-dark-200 underline decoration-dark-500 underline-offset-4 hover:text-primary-400 hover:decoration-primary-400 transition-colors"
-                >
-                  Explore career paths
+                <Link to="/career-recommendations">
+                  <Button variant="secondary" size="lg" leftIcon={<Compass className="w-4 h-4 text-primary-400" />}>
+                    Explore Career Paths
+                  </Button>
                 </Link>
               </div>
 
-              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-dark-400">
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-dark-400">
                 <span className="flex items-center gap-1.5">
-                  <Shield className="w-3.5 h-3.5 text-primary-400" aria-hidden="true" />
-                  SOC 2 Certified
+                  <Target className="w-3.5 h-3.5 text-primary-400" aria-hidden="true" />
+                  8 Structured Career Tracks
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <Users className="w-3.5 h-3.5 text-primary-400" aria-hidden="true" />
-                  50K+ Students
+                  <Layers className="w-3.5 h-3.5 text-primary-400" aria-hidden="true" />
+                  Phase-by-Phase Roadmaps
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <Star className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
-                  4.9/5 Rating
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <BookOpen className="w-3.5 h-3.5 text-primary-400" aria-hidden="true" />
-                  200+ Resources
+                  <ShieldCheck className="w-3.5 h-3.5 text-lime-400" aria-hidden="true" />
+                  Internship-Ready Projects
                 </span>
               </div>
             </div>
 
-            {/* Right Side: Pilot Man Doll Tipping His Cap */}
-            <div className="lg:col-span-3 order-3 flex justify-center animate-fade-in" style={{ animationDelay: '150ms' }}>
-              <PilotMascot />
+            {/* Right Minimal Aviation Illustration + Full-Screen Beyond-Card Square Waves */}
+            <div className="lg:col-span-6 relative">
+              {/* Background square waves expanding beyond the card across the entire screen after arrow passes Launch */}
+              <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+                <div
+                  className="cp-screen-square-wave absolute inset-0 rounded-2xl border-2"
+                  style={{
+                    borderColor: 'color-mix(in srgb, var(--cp-lime) 68%, transparent)',
+                    boxShadow: '0 0 36px color-mix(in srgb, var(--cp-lime) 24%, transparent)',
+                    animationDelay: '0s',
+                  }}
+                />
+                <div
+                  className="cp-screen-square-wave absolute inset-0 rounded-2xl border-2"
+                  style={{
+                    borderColor: 'color-mix(in srgb, var(--cp-blue) 64%, transparent)',
+                    boxShadow: '0 0 42px color-mix(in srgb, var(--cp-blue) 22%, transparent)',
+                    animationDelay: '0.26s',
+                  }}
+                />
+                <div
+                  className="cp-screen-square-wave absolute inset-0 rounded-2xl border border-dashed"
+                  style={{
+                    borderColor: 'color-mix(in srgb, var(--cp-lime) 52%, transparent)',
+                    animationDelay: '0.52s',
+                  }}
+                />
+                <div
+                  className="cp-screen-square-wave absolute inset-0 rounded-2xl border"
+                  style={{
+                    borderColor: 'color-mix(in srgb, var(--cp-blue) 45%, transparent)',
+                    background:
+                      'radial-gradient(circle at center, transparent 58%, color-mix(in srgb, var(--cp-blue) 8%, transparent) 100%)',
+                    animationDelay: '0.78s',
+                  }}
+                />
+              </div>
+
+              <div className="relative z-10 animate-fade-in" style={{ animationDelay: '120ms' }}>
+                <AviationFlightIllustration activeTrackTitle={activeCareer?.title} />
+              </div>
             </div>
           </div>
 
-          {/* Flight Path Hero Card (Departure to Arrival fast plane animation) */}
-          <div className="mt-12 rounded-2xl border border-dark-700 bg-[#071529] p-5 sm:p-7 shadow-xl">
-            <div className="flex items-center justify-between gap-3 mb-2">
-              <span className="text-[11px] font-mono uppercase tracking-widest text-primary-400">
-                Your Career Flight Plan
-              </span>
-              <button
-                type="button"
-                onClick={() => setFlightRunId((prev) => prev + 1)}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-white/15 bg-white/5 text-xs font-medium text-zinc-200 hover:border-primary-400/50 hover:text-primary-300 transition-colors cursor-pointer"
-              >
-                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                Replay Flight
-              </button>
-            </div>
-            <FlightPathGraphic
-              runId={flightRunId}
-              title="FLIGHT PATH"
-              subtitle="FROM A TO B"
-              departureLabel="DEPARTURE"
-              arrivalLabel="ARRIVAL"
-              compact
-            />
-          </div>
-
-          {/* 3-Step Hero Strip with Chevron Connectors (Image 1) */}
-          <div className="mt-16 rounded-2xl border border-dark-700 bg-dark-900/75 backdrop-blur-md overflow-hidden">
-            <div className="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-dark-700">
-              {heroPillars.map((pillar, idx) => {
-                const Icon = pillar.icon;
-                return (
-                  <div key={pillar.title} className="relative p-6 sm:p-7">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-500/12 border border-primary-500/25 text-primary-400 mb-4">
-                      <Icon className="w-4 h-4" aria-hidden="true" />
-                    </div>
-                    <h3 className="text-base font-semibold text-dark-50">{pillar.title}</h3>
-                    <p className="mt-1.5 text-sm text-dark-400 leading-relaxed">{pillar.description}</p>
-                    {idx < heroPillars.length - 1 && (
-                      <div
-                        className="hidden md:flex absolute -right-3.5 top-1/2 -translate-y-1/2 z-10 h-7 w-7 items-center justify-center rounded-full border border-dark-700 bg-dark-900 text-dark-300 shadow-sm"
-                        aria-hidden="true"
-                      >
-                        <ChevronRight className="w-4 h-4" />
+          {/* 3-Step Flight Deck Strip */}
+          <Reveal className="mt-14 relative z-10">
+            <div className="rounded-2xl border border-dark-700 bg-dark-900/90 overflow-hidden">
+              <div className="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-dark-700">
+                {CONTROL_TOWER_PILLARS.map((pillar) => {
+                  const Icon = pillar.icon;
+                  return (
+                    <div key={pillar.title} className="p-6">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-400/12 border border-primary-400/25 text-primary-400 mb-3.5">
+                        <Icon className="w-4 h-4" aria-hidden="true" />
                       </div>
-                    )}
-                  </div>
-                );
-              })}
+                      <h2 className="text-base font-semibold text-dark-50">{pillar.title}</h2>
+                      <p className="mt-1.5 text-sm text-dark-400 leading-relaxed">
+                        {pillar.description}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* Stats */}
-      <section className="relative py-14 px-4 sm:px-6 lg:px-10 xl:px-14">
-        <div className="w-full">
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-            {stats.map((stat) => (
-              <StatCard key={stat.label} stat={stat} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Features */}
-      <section id="features" className="relative py-16 lg:py-24 px-4 sm:px-6 lg:px-10 xl:px-14">
-        <div className="w-full">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <Badge variant="primary" className="mb-4">Key Features</Badge>
+      {/* Interactive Workspace Preview */}
+      <section className="relative z-10 py-16 px-4 sm:px-6 lg:px-10 border-t border-dark-700/60 bg-dark-900/35">
+        <div className="mx-auto max-w-7xl grid lg:grid-cols-12 gap-10 items-center">
+          <Reveal className="lg:col-span-5">
+            <PhoneWebsitePreview />
+          </Reveal>
+          <Reveal delayMs={80} className="lg:col-span-7 space-y-5">
+            <Badge variant="primary" size="sm">Control Tower Workspace</Badge>
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-dark-50">
-              Everything you need to{' '}
-              <span className="gradient-text">launch your career</span>
+              One workspace for <span className="gradient-text">skills, roadmaps &amp; projects</span>
             </h2>
-            <p className="mt-3 text-dark-400">
-              Powerful tools designed to guide you from confusion to clarity.
+            <p className="text-sm sm:text-base text-dark-400 leading-relaxed max-w-2xl">
+              Track every completed topic with real local-timezone learning streaks, organize portfolio projects by domain, and transition seamlessly into curated internship portals once your flight plan reaches 100%.
             </p>
-          </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid sm:grid-cols-2 gap-4 pt-2">
+              <div className="rounded-2xl border border-dark-700 bg-dark-900 p-4">
+                <p className="text-sm font-semibold text-dark-50">Real Progress Tracking</p>
+                <p className="mt-1 text-xs text-dark-400">
+                  Every topic and assignment updates your phase and overall completion immediately.
+                </p>
+              </div>
+              <div className="rounded-2xl border border-dark-700 bg-dark-900 p-4">
+                <p className="text-sm font-semibold text-dark-50">Domain Internship Launch</p>
+                <p className="mt-1 text-xs text-dark-400">
+                  Completing a roadmap unlocks targeted internship platforms for that exact domain.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Platform Features */}
+      <section id="features" className="relative py-16 lg:py-20 px-4 sm:px-6 lg:px-10">
+        <div className="mx-auto max-w-7xl">
+          <Reveal className="text-center max-w-2xl mx-auto mb-12">
+            <Badge variant="primary" className="mb-3">Capabilities</Badge>
+            <h2 className="text-3xl sm:text-4xl font-display font-bold text-dark-50">
+              Built for deliberate <span className="gradient-text">career navigation</span>
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-dark-400">
+              Everything you need to move from uncertainty to an internship-ready portfolio.
+            </p>
+          </Reveal>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((feature, index) => (
-              <FeatureCard key={feature.title} feature={feature} index={index} />
+              <Reveal key={feature.title} delayMs={index * 50}>
+                <FeatureCard feature={feature} />
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Process */}
-      <section id="how-it-works" className="relative py-16 lg:py-24 px-4 sm:px-6 lg:px-10 xl:px-14 bg-dark-900/40 border-y border-dark-700/60">
-        <div className="w-full">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <Badge variant="outline" className="mb-4">Process</Badge>
+      {/* 4-Step Flight Sequence */}
+      <section id="how-it-works" className="relative py-16 lg:py-20 px-4 sm:px-6 lg:px-10 bg-dark-900/40 border-y border-dark-700/60">
+        <div className="mx-auto max-w-7xl">
+          <Reveal className="text-center max-w-2xl mx-auto mb-12">
+            <Badge variant="outline" className="mb-3">Flight Sequence</Badge>
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-dark-50">
-              Get career-ready in <span className="gradient-text">4 steps</span>
+              Four stages from onboarding to <span className="gradient-text">launch</span>
             </h2>
-            <p className="mt-3 text-dark-400">
-              Our streamlined process takes you from assessment to job offers.
+            <p className="mt-3 text-sm sm:text-base text-dark-400">
+              A clear, structured progression tailored to college students.
             </p>
-          </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          </Reveal>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {howItWorksSteps.map((step, index) => (
-              <StepCard key={step.title} step={step} index={index} />
+              <Reveal key={step.title} delayMs={index * 60}>
+                <StepCard step={step} />
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Career Paths */}
-      <section className="relative py-16 lg:py-24 px-4 sm:px-6 lg:px-10 xl:px-14">
-        <div className="w-full">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <Badge variant="outline" className="mb-4">Career Paths</Badge>
+      {/* 8 Predefined Career Paths */}
+      <section className="relative py-16 lg:py-20 px-4 sm:px-6 lg:px-10">
+        <div className="mx-auto max-w-7xl">
+          <Reveal className="text-center max-w-2xl mx-auto mb-12">
+            <Badge variant="outline" className="mb-3">Predefined Routes</Badge>
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-dark-50">
-              Explore <span className="gradient-text">500+ career paths</span>
+              Explore <span className="gradient-text">8 structured career roadmaps</span>
             </h2>
-            <p className="mt-3 text-dark-400">
-              From ML Engineering to Product Management, find your perfect match.
+            <p className="mt-3 text-sm sm:text-base text-dark-400">
+              Inspect skills, technologies, beginner projects, and complete learning phases for each track.
             </p>
-          </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {careerPaths.map((path) => (
-              <CareerPathCard key={path.title} path={path} />
+          </Reveal>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {PREDEFINED_CAREERS.map((career, index) => (
+              <Reveal key={career.id} delayMs={index * 40}>
+                <Link to={`/explore-career/${career.id}`} className="block group h-full">
+                  <Card className="card-hover h-full flex flex-col justify-between p-5">
+                    <div>
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-primary-400">
+                        {career.category}
+                      </span>
+                      <h3 className="mt-1.5 text-base font-semibold text-dark-50 group-hover:text-primary-400 transition-colors">
+                        {career.title}
+                      </h3>
+                      <p className="mt-2 text-xs text-dark-400 line-clamp-2 leading-relaxed">
+                        {career.shortDescription}
+                      </p>
+                    </div>
+                    <div className="mt-4 pt-3 border-t border-dark-700 flex items-center justify-between text-xs font-medium text-primary-400">
+                      <span>Explore Career</span>
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                    </div>
+                  </Card>
+                </Link>
+              </Reveal>
             ))}
-          </div>
-          <div className="mt-12 text-center">
-            <Link to="/recommendations">
-              <Button variant="outline" size="lg" rightIcon={<ArrowRight className="w-4 h-4" />}>
-                View All Career Paths
-              </Button>
-            </Link>
           </div>
         </div>
       </section>
 
       {/* Final CTA */}
-      <section className="relative py-16 lg:py-24 px-4 sm:px-6 lg:px-10 xl:px-14">
-        <div className="w-full">
-          <Card className="gradient-border p-8 sm:p-12 text-center">
-            <Badge variant="primary" className="mb-5" dot>
-              Ready to start your journey?
+      <section className="relative py-16 lg:py-20 px-4 sm:px-6 lg:px-10">
+        <Reveal className="mx-auto max-w-4xl">
+          <Card className="gradient-border p-8 sm:p-10 text-center">
+            <Badge variant="primary" className="mb-4" dot>
+              Ready for Takeoff
             </Badge>
-            <h2 className="text-3xl sm:text-4xl font-display font-bold text-dark-50">
-              Join 50,000+ students finding their path
+            <h2 className="text-2xl sm:text-3xl font-display font-bold text-dark-50">
+              Open your CareerPilot Control Tower
             </h2>
-            <p className="mt-3 text-base sm:text-lg text-dark-400 max-w-2xl mx-auto">
-              Your dream career is closer than you think. Take the free assessment today.
+            <p className="mt-3 text-sm sm:text-base text-dark-400 max-w-xl mx-auto">
+              Start with onboarding or jump straight into your dashboard to explore roadmaps and projects.
             </p>
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link to={primaryEntryPath}>
-                <Button size="lg" rightIcon={<ArrowRight className="w-4 h-4" />}>
-                  {user ? 'Go to Overview' : 'Get Started Free'}
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
+              {user ? (
+                <Button
+                  type="button"
+                  size="lg"
+                  onClick={handleLaunchDashboardFlight}
+                  leftIcon={<Sparkles className="w-4 h-4" />}
+                  rightIcon={<ArrowRight className="w-4 h-4" />}
+                >
+                  Explore My Dashboard
                 </Button>
-              </Link>
-              <Link to="/dashboard">
+              ) : (
+                <Link to="/signup">
+                  <Button size="lg" leftIcon={<Sparkles className="w-4 h-4" />} rightIcon={<ArrowRight className="w-4 h-4" />}>
+                    Start Free Onboarding
+                  </Button>
+                </Link>
+              )}
+              <Link to="/career-recommendations">
                 <Button variant="secondary" size="lg">
-                  Preview Dashboard
+                  Explore Career Paths
                 </Button>
               </Link>
             </div>
           </Card>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

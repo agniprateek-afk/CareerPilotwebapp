@@ -2,7 +2,7 @@ export const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/features', label: 'Features' },
   { href: '/how-it-works', label: 'How It Works' },
-  { href: '/pricing', label: 'Pricing' },
+  { href: '/career-recommendations', label: 'Career Paths' },
 ];
 
 export const authLinks = [
@@ -14,8 +14,8 @@ export const footerLinks = {
   product: [
     { href: '/features', label: 'Features' },
     { href: '/how-it-works', label: 'How It Works' },
-    { href: '/pricing', label: 'Pricing' },
-    { href: '/careers', label: 'Careers' },
+    { href: '/career-recommendations', label: 'Career Paths' },
+    { href: '/roadmap', label: 'Career Roadmaps' },
   ],
   resources: [
     { href: '/blog', label: 'Blog' },
@@ -38,13 +38,12 @@ export const footerLinks = {
 };
 
 export const sidebarNav = [
-  { href: '/dashboard', label: 'Home', icon: 'Home' },
-  { href: '/roadmap', label: 'My Roadmaps', icon: 'Map' },
-  { href: '/smart-tutor', label: 'Smart Tutor', icon: 'Bot' },
+  { href: '/', label: 'Home', icon: 'Home' },
+  { href: '/dashboard', label: 'Dashboard', icon: 'LayoutDashboard' },
+  { href: '/roadmap', label: 'Career Roadmaps', icon: 'Map' },
   { href: '/projects', label: 'Projects', icon: 'FolderGit2' },
-  { href: '/progress', label: 'My Progress', icon: 'TrendingUp' },
-  { href: '/resources', label: 'Learning Resources', icon: 'BookOpen' },
-  { href: '/profile', label: 'Profile & Settings', icon: 'Settings' },
+  { href: '/smart-tutor', label: 'Smart Tutor', icon: 'Bot' },
+  { href: '/profile', label: 'Profile', icon: 'User' },
 ];
 
 export const userMenuItems = [

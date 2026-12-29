@@ -9,7 +9,11 @@ import {
   Wrench,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { rankCareersForStudent } from '../../data/careerCatalog';
+import {
+  getRecommendedCareersForStudent,
+  rankCareersForStudent,
+} from '../../data/careerCatalog';
+import { extractUserInterestList } from '../../services/recommendationEngine';
 import Button from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import Badge from '../../components/ui/Badge';
@@ -18,30 +22,32 @@ const CareerRecommendations = () => {
   const { user } = useAuth();
   const [searchParams] = useSearchParams();
   const searchQuery = (searchParams.get('q') || '').trim().toLowerCase();
-  const [filterMode, setFilterMode] = useState('all');
+  const [filterMode, setFilterMode] = useState('recommended');
+
+  const interestList = useMemo(() => extractUserInterestList(user), [user]);
 
   const rankedCareers = useMemo(
-    () => rankCareersForStudent(user?.onboardingData),
-    [user?.onboardingData]
+    () => rankCareersForStudent(user?.onboardingData, interestList),
+    [user?.onboardingData, interestList]
   );
 
-  const selectedInterests = user?.onboardingData?.interests?.selectedInterests || [];
-  const otherInterest = user?.onboardingData?.interests?.otherInterest?.trim() || '';
+  const recommendedCareers = useMemo(
+    () => getRecommendedCareersForStudent(user?.onboardingData, interestList),
+    [user?.onboardingData, interestList]
+  );
+
   const studentName = user?.onboardingData?.academic?.fullName || user?.name || 'Student';
-  const hasInterestMatches = rankedCareers.some((career) => career.isDirectInterestMatch);
   const onboardingDone = Boolean(user?.onboardingComplete);
 
   const displayedCareers = useMemo(() => {
-    let list = rankedCareers;
-    if (filterMode === 'matched' && hasInterestMatches) {
-      list = list.filter((career) => career.isDirectInterestMatch);
-    }
+    let list = filterMode === 'recommended' ? recommendedCareers : rankedCareers;
     if (searchQuery) {
       list = list.filter((career) =>
         [
           career.title,
           career.category,
           career.shortDescription,
+          ...(career.domainRequiredSkills || []),
           ...(career.requiredSkills || []),
           ...(career.technologies || []),
         ]
@@ -51,7 +57,7 @@ const CareerRecommendations = () => {
       );
     }
     return list;
-  }, [filterMode, hasInterestMatches, rankedCareers, searchQuery]);
+  }, [filterMode, rankedCareers, recommendedCareers, searchQuery]);
 
   return (
     <section className="relative py-10 sm:py-14 px-4 sm:px-6 lg:px-8 min-h-[calc(100vh-4rem)]">
@@ -94,55 +100,87 @@ const CareerRecommendations = () => {
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="font-medium text-dark-300 flex items-center gap-1.5">
               <Compass className="w-4 h-4 text-primary-400" aria-hidden="true" />
-              Your interests:
+              Your interest list:
             </span>
-            {selectedInterests.length > 0 ? (
-              selectedInterests.map((interest) => (
+            {interestList.length > 0 ? (
+              interestList.map((interest) => (
                 <Badge key={interest} variant="primary" size="sm">
-                  {interest === 'Other' && otherInterest ? `Other: ${otherInterest}` : interest}
+                  {interest}
                 </Badge>
               ))
             ) : (
-              <span className="text-dark-400">No interests selected yet — showing all 8 career paths.</span>
+              <span className="text-dark-400">
+                No interests selected yet — complete onboarding to generate &gt;50% domain matches.
+              </span>
             )}
           </div>
 
-          {hasInterestMatches && (
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() => setFilterMode('all')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
-                  filterMode === 'all'
-                    ? 'cp-btn-primary border-primary-500 font-semibold'
-                    : 'bg-dark-950/60 text-dark-300 border-dark-700 hover:text-dark-50'
-                }`}
-              >
-                All 8 Careers
-              </button>
-              <button
-                type="button"
-                onClick={() => setFilterMode('matched')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
-                  filterMode === 'matched'
-                    ? 'cp-btn-primary border-primary-500 font-semibold'
-                    : 'bg-dark-950/60 text-dark-300 border-dark-700 hover:text-dark-50'
-                }`}
-              >
-                Interest Matches ({rankedCareers.filter((c) => c.isDirectInterestMatch).length})
-              </button>
-            </div>
-          )}
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setFilterMode('recommended')}
+              className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
+                filterMode === 'recommended'
+                  ? 'cp-btn-primary border-primary-500 font-semibold'
+                  : 'bg-dark-950/60 text-dark-300 border-dark-700 hover:text-dark-50'
+              }`}
+            >
+              Recommended (&gt;50%) ({recommendedCareers.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setFilterMode('all')}
+              className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
+                filterMode === 'all'
+                  ? 'cp-btn-primary border-primary-500 font-semibold'
+                  : 'bg-dark-950/60 text-dark-300 border-dark-700 hover:text-dark-50'
+              }`}
+            >
+              All 8 Careers
+            </button>
+          </div>
         </div>
 
         {/* Career Cards Grid */}
+        {displayedCareers.length === 0 ? (
+          <Card className="p-8 text-center max-w-xl mx-auto">
+            <Compass className="w-10 h-10 text-primary-400 mx-auto mb-3" aria-hidden="true" />
+            <h2 className="text-lg font-display font-bold text-dark-50">
+              {searchQuery
+                ? 'No matching careers found'
+                : 'No career domains scored strictly above 50% yet'}
+            </h2>
+            <p className="mt-2 text-sm text-dark-400">
+              {searchQuery
+                ? `No domains matched "${searchQuery}". Try clearing your search or viewing all 8 careers.`
+                : 'Select additional interests or skills in onboarding to reach above 50% match, or browse all 8 career paths below.'}
+            </p>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+              <Link to={onboardingDone ? '/onboarding?edit=1' : '/onboarding'}>
+                <Button size="sm" leftIcon={<Edit3 className="w-4 h-4" />}>
+                  {onboardingDone ? 'Update Interests & Skills' : 'Complete Onboarding'}
+                </Button>
+              </Link>
+              {filterMode === 'recommended' && (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => setFilterMode('all')}
+                >
+                  Browse All 8 Careers
+                </Button>
+              )}
+            </div>
+          </Card>
+        ) : (
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {displayedCareers.map((career) => (
             <Card
               key={career.id}
               variant="elevated"
               className={`flex flex-col h-full card-hover ${
-                career.isDirectInterestMatch ? 'border-primary-500/40' : ''
+                career.isRecommended ? 'border-primary-500/40' : ''
               }`}
             >
               {/* Title & Match Badge */}
@@ -156,11 +194,9 @@ const CareerRecommendations = () => {
                   </h2>
                 </div>
                 <div className="flex flex-col items-end gap-1 shrink-0">
-                  {career.isDirectInterestMatch && (
-                    <Badge variant="success" size="sm">
-                      Interest Match
-                    </Badge>
-                  )}
+                  <Badge variant={career.isRecommended ? 'success' : 'outline'} size="sm">
+                    {career.matchScore}% Match
+                  </Badge>
                   {user?.selectedCareerId === career.id && (
                     <Badge variant="primary" size="sm">
                       Target Career
@@ -233,6 +269,7 @@ const CareerRecommendations = () => {
             </Card>
           ))}
         </div>
+        )}
       </div>
     </section>
   );

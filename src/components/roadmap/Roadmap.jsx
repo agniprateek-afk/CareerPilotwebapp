@@ -191,8 +191,8 @@ const RoadmapInner = ({
       <Card variant="elevated" className="gradient-border p-6 sm:p-8 animate-fade-in">
         <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-5">
           <div className="flex items-start gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-500 to-primary-700 shadow-lg shadow-primary-500/25">
-              <Map className="w-7 h-7 text-white" aria-hidden="true" />
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-dark-800 border border-primary-400/35 text-primary-400">
+              <Map className="w-7 h-7" aria-hidden="true" />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-2">

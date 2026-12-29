@@ -100,6 +100,16 @@ const Dashboard = () => {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
+          <Link to="/progress">
+            <Button variant="ghost" size="sm">
+              My Progress
+            </Button>
+          </Link>
+          <Link to="/resources">
+            <Button variant="ghost" size="sm">
+              Resources
+            </Button>
+          </Link>
           <Link to="/career-recommendations">
             <Button variant="secondary" size="sm" leftIcon={<Compass className="w-4 h-4" />}>
               Explore Careers

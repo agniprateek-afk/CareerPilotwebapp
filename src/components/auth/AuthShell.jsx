@@ -26,8 +26,8 @@ const AuthLogo = () => (
     className="inline-flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-xl"
     aria-label="CareerPilot Home"
   >
-    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 shadow-lg shadow-primary-500/25 transition-transform duration-200 group-hover:scale-105">
-      <svg className="h-5 w-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-dark-800 border border-primary-400/40 text-primary-400 transition-transform duration-200 group-hover:scale-105">
+      <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
       </svg>
     </div>
@@ -45,9 +45,9 @@ const AuthLogo = () => (
 const AuthShell = ({ title, subtitle, children, footer }) => {
   return (
     <section className="relative flex min-h-[calc(100vh-4rem)] items-center justify-center px-4 py-10 sm:px-6 lg:px-8 overflow-hidden">
-      {/* Subtle ambient violet glow */}
+      {/* Subtle ambient aviation blue aura */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(124,58,237,0.16),_transparent_58%)]"
+        className="pointer-events-none absolute inset-0 cp-hero-aura"
         aria-hidden="true"
       />
 

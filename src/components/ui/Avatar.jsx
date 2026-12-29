@@ -38,7 +38,7 @@ const Avatar = forwardRef(({
     if (!name) return 'bg-primary-600';
     const colors = [
       'bg-primary-600',
-      'bg-purple-600',
+      'bg-sky-600',
       'bg-blue-600',
       'bg-cyan-600',
       'bg-emerald-600',
